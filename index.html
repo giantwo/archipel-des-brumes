@@ -250,10 +250,12 @@ button.vert:active{border-image-source:url(ui/b-green-pressed.webp)!important;tr
 #hud .side button{position:relative}
 .mis{display:grid;gap:10px;width:100%;text-align:left}.mi{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}.mi b{font-size:17px}.mi .pgn{grid-column:1}.mi span{font-size:13px;grid-column:1}.mi button{grid-row:1/4;grid-column:2;min-width:92px;min-height:46px!important;border-width:14px 22px!important;border-image-width:14px 22px!important;display:flex;gap:4px;align-items:center;justify-content:center;font-size:18px}.mi button canvas{width:28px;height:28px}.mi.fait{opacity:.6}.mi.coffre{grid-template-columns:48px 1fr auto}.mi.coffre img{width:44px}.mi.coffre button{grid-column:3;grid-row:1}
 @media(max-height:560px){#menu{flex-direction:row}#menu .mg{grid-template-columns:repeat(4,minmax(0,150px));width:auto}}
+#ask img.carte{width:min(250px,58vw,30vh);height:auto;border-radius:14px;box-shadow:0 4px 0 #10294733}
 </style>
 <div id="ov" hidden><div class="in" id="in"></div></div>
 
 <script src="kit2.js"></script>
+<script src="lumis3.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -277,7 +279,7 @@ let voix=null;
 if(window.speechSynthesis){const f=()=>{voix=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang))||null};f();speechSynthesis.addEventListener?.('voiceschanged',f)}
 
 const hsh=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5;return s-Math.floor(s)};
-const IM={},KITLOAD=Promise.all(Object.entries(KIT).map(([k,u])=>new Promise(r=>{const i=new Image;i.onload=()=>{IM[k]=i;r()};i.onerror=r;i.src=u})));
+Object.assign(KIT,window.LUK||{});Object.assign(KM,window.LUM_M||{});const IM={},KITLOAD=Promise.all(Object.entries(KIT).map(([k,u])=>new Promise(r=>{const i=new Image;i.onload=()=>{IM[k]=i;r()};i.onerror=r;i.src=u})));
 const PEAU=['#ffdcb8','#fec388','#e9a468','#c67f4b','#93573a','#673c2b'],CHEV=['#3a2c33','#7d4426','#c9502a','#f2cf7c','#e9e6ee','#2f5fa8','#e0669a'];
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),HC={};
 /* tête : peau et cheveux recolorés */
@@ -992,7 +994,8 @@ const EMB=[
 const dessLumi=(i,q=1.5)=>CV(208,236,c=>{c.translate(4,38);const L=LUM[i],k=FAM[L.f].c,t=DES[L.e](c,k),[x,y]=Array.isArray(t)?t:[100,t];c.save();c.translate(x,y+3);EMB[L.f](c);c.restore()},q);
 const cadre=cv=>{const g=cv.getContext('2d'),{width:w,height:h}=cv,d=g.getImageData(0,0,w,h).data;let a=w,b=h,x=0,y=0;for(let j=0;j<h;j+=2)for(let i=0;i<w;i+=2)if(d[(j*w+i)*4+3]>20){if(i<a)a=i;if(i>x)x=i;if(j<b)b=j;if(j>y)y=j}const o=document.createElement('canvas');a=Math.max(0,a-2);b=Math.max(0,b-2);o.width=Math.min(w,x+3)-a;o.height=Math.min(h,y+3)-b;o.getContext('2d').drawImage(cv,-a,-b);return o};
 /* dessinés seulement quand on en a besoin */
-for(let i=4;i<100;i++){let im=null;const g=()=>im||(im=cadre(dessLumi(i)));Object.defineProperty(IM,'L'+i,{get:g});Object.defineProperty(KM,'L'+i,{get:()=>({w:g().width/3,h:g().height/3})});let v=null;Object.defineProperty(LUM[i],'c',{get:()=>v||(v=CV(150,135,c=>{const m=cadre(dessLumi(i,3)),q=Math.min(150/m.width,135/m.height);c.drawImage(m,75-m.width*q/2,67.5-m.height*q/2,m.width*q,m.height*q)},2))})}
+for(let i=4;i<104;i++){const D=LUD[i];LUM[i]=LUM[i]||{};delete LUM[i].c;Object.assign(LUM[i],{n:D.n,d:D.d,f:D.f,e:D.e,id:D.id,es:D.es,po:D.po,fl:D.fl});Object.defineProperty(IM,'L'+i,{get:()=>IM['N'+i],configurable:true});Object.defineProperty(KM,'L'+i,{get:()=>KM['N'+i],configurable:true});let v=null;Object.defineProperty(LUM[i],'c',{get:()=>v||(v=pic('L'+i,150,135)),configurable:true})}
+['Lagon Lumineux','Hautes Glaces','Îles Célestes','Bois Clairs','Terres de Feu','Brumes Anciennes'].forEach((n,i)=>FAM[i].n=n);
 const LIT=LUM.map((_,l)=>({n:LUM[l].n,w:1,h:1,cost:[0,0,0],t:78,go:'lumi',lum:l,f(c,o={},t=0){const p=I(.5,.5);el(c,p[0],p[1]+4,37,18,'#e0563c',LN);el(c,p[0],p[1],29,13,'#ffd9a8',LN,2);const h=o.hv>t?Math.abs(Math.sin(t/110))*9:Math.sin(t/500+l)*1.2;fit2s(c,'L'+l,p[0],p[1]+6-h,58);if(o.hv>t)coeurs(c,p[0],p[1]-62,t)}}));
 const coeur=(c,x,y,q)=>{c.save();c.translate(x,y);c.scale(q,q);c.beginPath();c.moveTo(0,9);c.bezierCurveTo(-16,-3,-8,-14,0,-5);c.bezierCurveTo(8,-14,16,-3,0,9);ink(c,'#f2496a',LN,2.4);c.restore()};
 const coeurs=(c,x,y,t)=>{for(let i=0;i<3;i++){const u=(t/900+i/3)%1;c.globalAlpha=1-u;coeur(c,x-16+i*16,y-u*34,.9+u*.3);c.globalAlpha=1}};
@@ -1117,7 +1120,7 @@ const avecM=f=>{if(maiP?.ok)return f();$('charge').hidden=false;maiB().then(()=>
 setTimeout(()=>maiB().then(()=>{maiP.ok=window.maiOK=1},()=>{}),4000);
 const auj=()=>new Date().toDateString();
 const migre=()=>{const h=G.ch;if(!h.v2){if(!h.mur)h.mur=8;if(!h.sol)h.sol=6;h.v2=1}};
-const FAMK=['soleil','glace','vent','fleur','feu','lune'],FAMC=['Soleil','Glace','Vent','Fleur','Feu','Lune'],FAMN=FAMC.map(n=>'Le refuge '+n);
+const FAMK=['soleil','glace','vent','fleur','feu','lune'],FAMC=['Lagon','Glaces','Îles','Bois','Feu','Brumes'],FAMN=['Le Lagon Lumineux','Les Hautes Glaces','Les Îles Célestes','Les Bois Clairs','Les Terres de Feu','Les Brumes Anciennes'];
 const famL=f=>LUM.map((L,i)=>i).filter(i=>i>3&&LUM[i].f==f);
 const ouvert=f=>G.lum.some(l=>l>3&&LUM[l].f==f);
 const IX=n=>MEU.findIndex(d=>d.n==n);
@@ -1125,7 +1128,7 @@ const TINT=['#ffc93c','#7fc4ee','#6fd0b0','#f59ac0','#ff8a4a','#9a86e0'];
 const CHR=f=>({mur:9,tint:TINT[f],sol:[6,7,6,7,6,7][f],it:[{k:IX('Cabane'),x:2,y:0,r:0},{k:IX('Gamelle'),x:4,y:0,r:0},{k:IX('Bol d’eau'),x:4,y:1,r:0},{k:IX('Fenêtre'),m:1,u:3.5,z:110},{k:IX('Plante'),x:6,y:3,r:0,g:3},{k:IX('Plante'),x:0,y:3,r:0,g:3}],nd:{}});
 const refuge=f=>{const R2=G.ch.rooms||(G.ch.rooms={});return R2[f]||(R2[f]=CHR(f))};
 /* 16 nids : quatre coins de quatre. La place d'un Lumi dépend de son numéro. */
-const nids=(f,ch)=>{const L=famL(f),Z=[[0,0],[5,0],[0,5],[5,5]],N=L.slice(0,16).map((i,e)=>{const z=Z[e>>2];return{k:1000,e,i,f,x:z[0]+(e&1),y:z[1]+(e>>1&1),r:0,rm:ch}});
+const nids=(f,ch)=>{const L=famL(f),Z=[[0,0],[5,0],[0,5],[5,5]],N=L.map((i,e)=>{const z=e<16?Z[e>>2]:[3,3];return{k:1000,e,i,f,x:z[0]+(e<16?e&1:0),y:z[1]+(e<16?e>>1&1:0),r:0,rm:ch}});
  const key=auj()+'|'+tp();if(ch.nk!==key){ch.nk=key;ch.nd={};mix(L.filter(i=>G.lum.includes(i)&&i!==G.comp)).slice(0,R(1,2)).forEach(i=>ch.nd[i]=R(0,2))}
  N.forEach(n=>Object.defineProperty(n,'l',{get(){return G.lum.includes(n.i)&&G.comp!==n.i?n.i:null}}));return N};
 /* un dessin du kit posé sur son emprise : centré, le pied sur le coin avant */
@@ -1168,8 +1171,8 @@ MEU.push({n:'Interrupteur',m:1,cost:[0,0,1],t:40,go:'nuit',f(c){sprC(c,'h_interr
 /* ---------- la maison : le plan ---------- */
 function maison(){avecM(()=>FAMK.some((_,f)=>ouvert(f))?planM():chambre(null))}
 function planM(){G.ch=G.ch||CH0();migre();ret=null;screen('Ma maison',0,'<div class="plan"><img id="pv" alt="La maison des Lumis"><div id="pc"></div></div>','mai pla');$('pv').src=KIT.h_vue;
- const carte=(img,nom,txt,ok,f)=>{const b=document.createElement('button');if(!ok)b.className='non';const i=new Image;i.src=KIT[img];i.alt='';const t=document.createElement('b');t.textContent=ok?nom:'?';const s=document.createElement('span');s.textContent=txt;b.append(i,t,s);b.onclick=()=>{if(!ok){beep(330);return say('',['Trouve un Lumi '+nom+' !'])}beep(523);f()};return b};
- const n0=G.lum.filter(l=>l<4).length;$('pc').append(carte('h_m_salon','Salon',n0+'/4',1,()=>chambre(null)),...FAMK.map((k,f)=>{const n=famL(f).filter(i=>G.lum.includes(i)).length;return carte('h_m_'+k,FAMC[f],n+'/16',ouvert(f),()=>chambre(f))}));
+ const carte=(img,nom,txt,ok,f)=>{const b=document.createElement('button');if(!ok)b.className='non';const i=new Image;i.src=KIT[img];i.alt='';const t=document.createElement('b');t.textContent=ok?nom:'?';const s=document.createElement('span');s.textContent=txt;b.append(i,t,s);b.onclick=()=>{if(!ok){beep(330);return say('',['Trouve d’abord un Lumi de ce pays !'])}beep(523);f()};return b};
+ const n0=G.lum.filter(l=>l<4).length;$('pc').append(carte('h_m_salon','Salon',n0+'/4',1,()=>chambre(null)),...FAMK.map((k,f)=>{const n=famL(f).filter(i=>G.lum.includes(i)).length;return carte('h_m_'+k,FAMC[f],n+'/'+famL(f).length,ouvert(f),()=>chambre(f))}));
  speak('Où veux-tu aller ?')}
 /* ---------- petits dessins de nourriture ---------- */
 const DESS={
@@ -1364,9 +1367,9 @@ PB.duo=()=>{const d=tire('duo'+G.an,DUO[G.an]),K=d=>d[2]?'im':d[0].includes('(')
 function visiteur(){if(!pret()||tool!=null||nuit>.2||G.vis||(G.vt??-9)+2>tp()&&G.vt!=null)return;const M=manquants();if(!M.length)return;const H2=HID.map((h,i)=>[h,i]).filter(([h])=>fogAt(h.x,h.y)<0&&!lum0(h));if(!H2.length)return;G.vis={l:pick(M),h:pick(H2)[1]};save();say('Basile',['Un nouveau Lumi se cache sur l’île !'])}
 
 /* ---------- l'album ---------- */
-function fiche(l){const e=equipe(),d=LUM[l],f=FAM[d.f];boite(d.n,clone(d.c),[...(d.d?[d.d]:[]),f.p],[...(l===G.comp?[]:[['Viens avec moi !',()=>{const v=G.comp,o=G.ch?.it.find(o=>o.k==100+l);if(o)o.k=100+v;G.comp=l;walkers();beep(523,659,784);save();album()},'vert']]),...(e.includes(l)?[]:[['Dans l’équipe !',()=>{G.eq=[l,...(G.eq||[]).filter(x=>x!==l)].slice(0,2);beep(523,659);save();album()}]]),['Fermer']])}
+function fiche(l){const e=equipe(),d=LUM[l],f=FAM[d.f];boite(d.n,d.id?Object.assign(new Image,{src:'cartes/'+d.id+'.webp',alt:d.n,className:'carte'}):clone(d.c),[...(d.id?[]:d.d?[d.d]:[]),f.p],[...(l===G.comp?[]:[['Viens avec moi !',()=>{const v=G.comp,o=G.ch?.it.find(o=>o.k==100+l);if(o)o.k=100+v;G.comp=l;walkers();beep(523,659,784);save();album()},'vert']]),...(e.includes(l)?[]:[['Dans l’équipe !',()=>{G.eq=[l,...(G.eq||[]).filter(x=>x!==l)].slice(0,2);beep(523,659);save();album()}]]),['Fermer']])}
 function album(){const ks=Object.entries(G.st),nL=G.lum.length;
- screen('Mes Lumis',0,`<div class="book"><h2>${nL} Lumi${nL>1?'s':''} sur 100</h2><div class="pgn"><i style="width:${nL}%"></i></div><h2>Mon équipe de nuit</h2><div class="lum eqp" id="le"></div><h2>Tous les Lumis</h2><div class="lum" id="lu"></div><h2>Mes progrès</h2><div>${ks.length?ks.map(([k,[a,b]])=>`<div class="bar"><span>${k}</span><i style="--w:${Math.round(a/b*100)}%"></i><span>${a} sur ${b}</span></div>`).join(''):'Joue pour voir tes progrès.'}</div></div>`);
+ screen('Mes Lumis',0,`<div class="book"><h2>${nL} Lumi${nL>1?'s':''} sur ${LUM.length}</h2><div class="pgn"><i style="width:${nL/LUM.length*100}%"></i></div><h2>Mon équipe de nuit</h2><div class="lum eqp" id="le"></div><h2>Tous les Lumis</h2><div class="lum" id="lu"></div><h2>Mes progrès</h2><div>${ks.length?ks.map(([k,[a,b]])=>`<div class="bar"><span>${k}</span><i style="--w:${Math.round(a/b*100)}%"></i><span>${a} sur ${b}</span></div>`).join(''):'Joue pour voir tes progrès.'}</div></div>`);
  const carte=(l,h)=>{const b=document.createElement(h?'button':'div'),t=document.createElement('b');if(!h)b.className='q';t.textContent=h?LUM[l].n:'???';b.append(pic('L'+l,90,84),t);if(h)b.onclick=()=>fiche(l);return b};
  $('le').append(...equipe().map(l=>carte(l,1)));const J=$('lu'),own=[...G.lum],reste=LUM.map((_,i)=>i).filter(i=>!G.lum.includes(i));J.append(...own.map(l=>carte(l,1)));
  /* les autres arrivent par petits paquets, pour ne pas bloquer l'écran */
@@ -1638,7 +1641,7 @@ function parents(){const d=document.createElement('div');d.className='par';const
 /* ---------- le menu ---------- */
 function menu(go){let m=$('menu');if(!m){m=document.createElement('div');m.id='menu';document.body.append(m)}keys.clear?.();path=[];
  const c=(img,t,st,f,cl='')=>`<button class="mc ${cl}" data-f="${f}"><img src="${img}" alt=""><b>${t}</b><span>${st}</span>${f=='mis'&&misPret()?'<i class="pt"></i>':''}</button>`;
- const nL=G.lum.length;m.innerHTML=`<img class="ml" src="ui/logo.webp" alt="L'Archipel des Lumis"><div class="mg">${c('ui/i-play.webp','Jouer','Retourne sur ton île','jou','or')}${c('ui/i-quests.webp','Missions','Trois défis par jour','mis')}${c('ui/i-lumi.webp','Mes Lumis',nL+' sur 100','lum')}${c('ui/i-home.webp','Ma maison','Tes Lumis t’attendent','mai')}</div>`;m.hidden=false;
+ const nL=G.lum.length;m.innerHTML=`<img class="ml" src="ui/logo.webp" alt="L'Archipel des Lumis"><div class="mg">${c('ui/i-play.webp','Jouer','Retourne sur ton île','jou','or')}${c('ui/i-quests.webp','Missions','Trois défis par jour','mis')}${c('ui/i-lumi.webp','Mes Lumis',nL+' sur '+LUM.length,'lum')}${c('ui/i-home.webp','Ma maison','Tes Lumis t’attendent','mai')}</div>`;m.hidden=false;
  const fer=()=>{m.hidden=true;hud()};
  m.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{beep(523);const f=b.dataset.f;if(f=='jou'){fer();go?.()}else if(f=='mis')missions(()=>menu(go));else{fer();go?.();go=null;if(f=='lum'){ret=null;album()}else maison()}});speak('Que veux-tu faire ?')}
 /* ---------- missions du jour ---------- */
