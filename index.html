@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L'Archipel des Brumes</title>
+<title>L'Archipel des Lumis</title>
 <meta name="claude:search" content="Jeu éducatif de maths en français pour les 7 à 10 ans, de la 2e à la 5e primaire. On crée son personnage, puis on reconstruit librement un village sur une île dévastée par une tempête, en vue isométrique illustrée. Des mini-jeux de calcul rapportent les matériaux, et on retrouve des créatures appelées Lumis. City-builder doux, jeu de village.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -57,11 +57,11 @@ canvas{display:block}
 <div id="hud" hidden>
   <div id="res"></div><button id="goal" aria-live="polite"><b id="gMain"></b><span id="gSub"></span></button><button id="jbr" hidden></button>
   <div class="side l">
-    <button id="bCar" aria-label="Mes Lumis et mes progrès" title="Mes Lumis"><img data-k="u_livre" alt=""></button>
-    <button id="bJeu" aria-label="Aller à un mini-jeu" title="Mini-jeux"><img data-k="u_carte" alt=""></button>
+    <button id="bCar" aria-label="Mes Lumis et mes progrès" title="Mes Lumis"><img src="ui/i-journal.webp" alt=""></button>
+    <button id="bJeu" aria-label="Aller à un mini-jeu" title="Mini-jeux"><img src="ui/i-map.webp" alt=""></button>
   </div>
   <div class="side r">
-    <button id="bSet" aria-label="Réglages" title="Réglages"><img data-k="u_reg" alt=""></button>
+    <button id="bSet" aria-label="Réglages" title="Réglages"><img src="ui/i-settings.webp" alt=""></button>
     <button id="bSon" aria-label="Couper le son" title="Son"><img class="on" data-k="u_son" alt=""><span class="off" style="display:none"><img data-k="u_son" alt=""></span></button>
   </div>
   <div id="bar"><div id="conf" hidden><button id="cNo">Annuler</button><button id="cRo">Tourner</button><button id="cOk" class="vert">Construire ici</button></div><div class="tabs"><button id="tB">Bâtiments</button><button id="tD">Décorer</button></div><div id="cards"></div></div>
@@ -84,7 +84,7 @@ canvas{display:block}
 </style>
 <div id="ask" hidden role="dialog" aria-modal="true"></div>
 <div id="charge">Un instant…</div>
-<div id="title"><img id="logo" alt="L'archipel des brumes"><img id="kids" alt=""><section><p>Tu es en quelle année ?</p><div class="row" id="years"></div><div class="row" style="margin-top:12px" id="contR"><button id="cont" class="vert">Continuer</button></div></section></div>
+<div id="title"><img id="logo" alt="L'Archipel des Lumis"><img id="kids" alt=""><section><p>Tu es en quelle année ?</p><div class="row" id="years"></div><div class="row" style="margin-top:12px" id="contR"><button id="cont" class="vert">Continuer</button></div></section></div>
 <button id="toast" hidden aria-live="polite"><span id="tImg"></span><span id="tTxt"></span></button>
 <button id="act" hidden>Jouer</button>
 
@@ -198,6 +198,48 @@ button img[data-k]{width:40px;height:40px;object-fit:contain;display:block;point
 .lum div{background:#d8ecec;border-radius:12px;padding:10px;text-align:center;font-size:15px}.lum canvas{width:96px;height:96px;margin:auto}.lum .q canvas{filter:brightness(0);opacity:.3}
 .bar{display:grid;grid-template-columns:8.5em 1fr 6em;gap:10px;align-items:center;font-size:15px;padding:4px 0}
 .bar i{height:14px;background:#d8ecec;border-radius:7px;overflow:hidden}.bar i::before{content:"";display:block;height:100%;width:var(--w);background:var(--sea)}
+
+/* ---------- UI Art Kit : L'Archipel des Lumis ---------- */
+:is(#ask,#ov header,#hud,#title,.row,#conf,#rd,#adu,#toast) button{border:0;border-style:solid;border-width:22px 34px 24px 34px;border-image:url(ui/b-cream.webp) 44 82 48 82 fill / 22px 34px 24px 34px stretch;background:none!important;box-shadow:none;border-radius:0;padding:0 2px;min-height:50px;color:#102947}
+:is(#ask,#ov header,#hud,#title,.row,#conf,#rd,#adu,#toast) button:active{transform:translateY(2px);box-shadow:none;filter:brightness(.95)}
+button.vert{border:0;border-style:solid;border-width:22px 34px 24px 34px;border-image:url(ui/b-cream.webp) 44 82 48 82 fill / 22px 34px 24px 34px stretch;background:none!important;box-shadow:none;border-radius:0;border-image-source:url(ui/b-green.webp)!important;color:#fff!important;text-shadow:0 2px 0 #2b6a07,0 0 3px #2b6a07;min-height:58px;padding:0 6px}
+button.vert:active{border-image-source:url(ui/b-green-pressed.webp)!important;transform:translateY(2px);box-shadow:none}
+:is(#ask,#ov header,#hud,#title,.row,#conf,#rd,#adu) button:disabled,button.vert:disabled,#ask button.non{border-image-source:url(ui/b-disabled.webp)!important;opacity:.75;color:#4a5568!important;text-shadow:none}
+#title #years button{border-image-source:url(ui/b-gold.webp);border-width:18px 22px 20px 22px;border-image-width:18px 22px 20px 22px;padding:0;min-height:68px;min-width:0}
+#title #years b{font-size:clamp(20px,4vw,30px)}#title #years span{font-size:12px}
+#title #cont{min-width:220px}
+#hud .side button{border-width:14px;border-image:url(ui/t-cream.webp) 74 75 78 75 fill / 14px 14px 16px 14px stretch;width:62px;height:62px;padding:0;min-height:0}
+#hud .side.l button{border-image-source:url(ui/t-blue.webp)}
+#hud .side img,#hud .side .on,#hud .side .off img{width:40px!important;height:40px!important;display:block;margin:auto}
+#hud #goal{border-width:14px 20px;border-image:url(ui/resource-bar.webp) 52 60 52 60 fill / 14px 20px stretch;color:#fff;padding:2px 10px 4px;min-height:0}
+#hud #goal b{color:#fff}
+#hud .tabs button{border:3px solid #102947;border-bottom:0;border-image:none;border-radius:16px 16px 0 0;background:#8f5a33!important;color:#fff;min-height:44px;padding:4px 14px}#hud .tabs button.on{background:var(--wood)!important}
+@media(max-width:700px){#hud .side button{width:52px;height:52px;border-width:12px}#hud .side img{width:32px!important;height:32px!important}}
+/* cartes et tuiles */
+#cards button,#rc button,#pc button,.side button,#ch button,.lum button,.ch button,#adu button{border:0;border-style:solid;background:none!important;box-shadow:none;border-radius:0;border-width:16px;border-image:url(ui/t-cream.webp) 74 75 78 75 fill / 16px 16px 18px 16px stretch;padding:2px}
+#cards button.on,#rc button.on,#ch button.go{border-image-source:url(ui/t-selected.webp)}
+#pc button.non{border-image-source:url(ui/t-locked.webp)}
+.side.l button{border-image-source:url(ui/t-blue.webp)}
+.side button{width:64px;height:64px;padding:0}.side img{width:42px!important;height:42px!important}
+#ch button.non,#ch button:disabled{border-image-source:url(ui/t-locked.webp)}
+/* boutons qui gardent leur style */
+.tabs button,#jbr{border:3px solid #102947;border-image:none;border-radius:16px 16px 0 0}
+.tabs button{background:#8f5a33!important}.tabs button.on{background:var(--wood)!important}
+/* panneaux */
+#ask>div,.ask,#toast,#title section,.book,#adu{border:0;border-style:solid;border-width:30px;border-image:url(ui/t-cream.webp) 74 75 78 75 fill / 30px 30px 32px 30px stretch;background:none!important;border-radius:0}
+#ask>div{padding:6px 10px;width:min(470px,100%)}
+#ask h2{background:url(ui/ribbon.webp) center/100% 100% no-repeat;padding:10px 50px 24px;margin:-8px 0 0;min-width:240px;max-width:100%;color:#5a2e0e;font-size:clamp(19px,5.6vw,28px);line-height:1.15;white-space:nowrap}
+#toast{border-width:20px;border-image-width:20px 20px 22px 20px;padding:0 8px}
+.ask{padding:2px 6px}
+/* ressources */
+#res div{border:0;border-style:solid;border-width:14px 22px;border-image:url(ui/resource-bar.webp) 52 60 52 60 fill / 14px 22px stretch;background:none;box-shadow:none;color:#fff;padding:0 4px 0 0;border-radius:0}
+#res span{color:#ffe9b8}
+/* accueil */
+#title{background:#04b5c9 url(ui/bg.webp) center/cover}
+#logo{width:min(520px,80vw,52vh);margin:1vh 0 0;filter:drop-shadow(0 6px 4px #10294766)}
+#title section{width:min(700px,100%);padding:0 6px 6px;border-bottom-width:30px}
+#title p{color:#102947}
+@media(max-width:600px){#title section{border-width:22px;border-image-width:22px}}
 </style>
 <div id="ov" hidden><div class="in" id="in"></div></div>
 
@@ -1019,7 +1061,7 @@ function chambre(rid){if(!maiP?.ok)return avecM(()=>chambre(rid));G.ch=G.ch||CH0
    tableau(){o.n=((o.n||0)+1)%4;beep(587);save()},heure(){const t=new Date(),x='Il est '+hm(t.getHours(),t.getMinutes())+'.';say('',[x])},
    lumi(){const l=d.lum;boite(LUM[l].n,clone(LUM[l].c),[],[['Câlin',()=>{o.hv=performance.now()+2000;joy=o.hv;beep(659,784,880)}],['Viens avec moi !',()=>{const v=G.comp;G.comp=l;if(v<4)o.k=100+v;else ch.it.splice(ch.it.indexOf(o),1);hv=performance.now()+1800;joy=hv;fan();say(LUM[l].n,['On y va !']);save()},'vert']])}};
   Object.assign(A,{
-   coffre(){o.op=now+2600;const j=auj();if(o.tp===j){beep(330);return say('',['Vide ! Reviens demain.'])}o.tp=j;joy=now+1200;fan();if(Math.random()<.34&&acheter(MEU.findIndex(x=>x.n==pick(['Plante','Guirlande','Tableau'])),1))return say('',['Surprise ! Une décoration !']);const i=R(0,2);G.res[i]+=2;say('',['Surprise ! +'+qty(2,i)]);barre();save()},
+   coffre(){o.op=now+2600;const j=auj();if(o.tp===j){beep(330);return say('',['Vide ! Reviens demain.'])}o.tp=j;joy=now+1200;fan();if(Math.random()<.34&&acheter(pick(['Plante','Guirlande','Tableau'].map(n=>MEU.findIndex(x=>x.n==n)).filter(k=>k>=0)),1))return say('',['Surprise ! Une décoration !']);const i=R(0,2);G.res[i]+=2;say('',['Surprise ! +'+qty(2,i)]);barre();save()},
    musique(){if(o.mu){o.mu=0;act=null;return}const A2=pick(AIRS),N=A2[1].split(' ').slice(0,15),B=430;let z=0;o.mu=1;N.forEach(n=>{const[p,q]=n.split(':');setTimeout(()=>{if(o.mu&&$('rm'))ding(HZ[p],.12)},z*B);z+=+(q||1)});const T=z*B+300;act={k:'danse',t:now+T};setTimeout(()=>o.mu=0,T);[...ch.it,...NI].forEach(x=>{if(DF(x.k).lum!=null||x.e!=null)x.hv=now+T});say('',[A2[0]+' !'])},
    lire(){ret=ici;album()},carte(){ret=null;leave0();$('bJeu').onclick()},
    heure(){question('L’heure',PB.heure,3,ok=>{faute=ok?0:1;gagneF(R(0,has(1)?2:1),ici)},ici)},
@@ -1537,7 +1579,7 @@ function home(){mode='title';pan=[0,0];$('title').hidden=false;$('hud').hidden=t
 $('years').append(...[1,2,3,4,5,6].map(n=>{const b=document.createElement('button');b.innerHTML=`<b>${ord(n)}</b>primaire`;b.onclick=()=>start(n);return b}));
 $('cont').onclick=()=>start();
 const boot=d=>{try{const s=d&&d.hid&&d.px?d:JSON.parse(localStorage.getItem(KEY));if(s&&s.px){G=Object.assign(fresh(),s);G.c0??=G.comp}else{const v=JSON.parse(localStorage.getItem('brumes2'));if(v)G.st=v.st||{}}}catch(e){}size();addEventListener('resize',size);home();$('charge').hidden=true;requestAnimationFrame(loop)};
-KITLOAD.then(()=>{LUM.slice(0,4).forEach((l,i)=>l.c=pic('L'+i,150,135));document.querySelectorAll('img[data-k]').forEach(e=>e.src=KIT[e.dataset.k]);paintGround();$('logo').src=KIT.logo;$('kids').src=KIT.kids;document.body.style.setProperty('--scene',`url(${KIT.scene})`);for(const i of[0,1,2])document.body.style.setProperty('--d'+i,`url(${KIT['d'+i]})`);
+KITLOAD.then(()=>{LUM.slice(0,4).forEach((l,i)=>l.c=pic('L'+i,150,135));document.querySelectorAll('img[data-k]').forEach(e=>e.src=KIT[e.dataset.k]);paintGround();$('logo').src='ui/logo.webp';$('kids').src='ui/kids.webp';document.body.style.setProperty('--scene',`url(${KIT.scene})`);for(const i of[0,1,2])document.body.style.setProperty('--d'+i,`url(${KIT['d'+i]})`);
  const hot=window.claude?.hot;hot?.snapshot?.(()=>REAL||G);hot?.ready?hot.ready(boot):boot(hot?.data)});
 if(location.hash=='#test')window.__t={get fant(){return fant},get path(){return path},defense,regleNuit,attaque,album,fiche,LUM,DUO,borne,JEU,abimer,reparer,degats,casse,niveau,rayon,get adulte(){return adulte},set adulte(v){adulte=v},visiteur,equipe,manquants,get nuit(){return nuit},DF,TALK,jeu,ordre,filets,question,PB,MOTS,PHR,TRI,LIS,tire,regle,FOG,fogAt,get pan(){return pan},get G(){return G},set(o){Object.assign(G,o);if(o.x!=null){G.px=o.x+.5;G.py=o.y+.5}restat();hud()},M,S,free,pontQ,calc,shopQ,ASK,meet,ponton,barque,marche,ecole,plan,finish,suggest,canBuild,get mode(){return mode},goTo,draw,HID,lumHere,canPut,place,setTool,I,get WK(){return WK},BAT,reach,target,get OB(){return OB},get view(){return view},get z(){return z},get cand(){return cand}};
 }
