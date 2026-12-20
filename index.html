@@ -532,6 +532,7 @@ function draw(){
  for(let i=0;i<24;i++){const a=hsh(i,3)*GW-GX,b=hsh(i,8)*GH-GY,q=Math.sin(s/60+i)*6;cx.globalAlpha=.5+.3*Math.sin(s/50+i*2);cx.beginPath();cx.moveTo(a-16+q,b);cx.quadraticCurveTo(a-8+q,b-6,a+q,b);cx.quadraticCurveTo(a+8+q,b+6,a+16+q,b);ink(cx,0,'#a6e6ea',3)}cx.globalAlpha=1;
  if(GK==K){const t=cx.getTransform();cx.setTransform(1,0,0,1,Math.round(t.e-GX*K),Math.round(t.f-GY*K));cx.drawImage(ground,0,0);cx.setTransform(t)}else cx.drawImage(ground,-GX,-GY,GW,GH);
  if(G.m>=3){const b=I(19.3,21.6);ds(spr('boat',180,170,90,140,c=>kimg(c,'peche',0,22,1.1)),b[0],b[1]+Math.sin(s/35)*3)}
+ if(mode=='play'&&isB())lueur();
  if(mode=='play'&&isB()&&gh){const b0=BAT[tool-100],b={w:rot?b0.h:b0.w,h:rot?b0.w:b0.h},ok=canBuild(tool-100,...gh)==1,[x,y]=gh;pl(cx,[I(x,y),I(x+b.w,y),I(x+b.w,y+b.h),I(x,y+b.h)],ok?'#fff9':'#d9573e88',ok?'#fff':'#d9573e',5)}
  if(mode=='play'&&tool!=null&&!isB()&&hov){const ok=canPut(...hov)==1;pl(cx,[I(hov[0],hov[1]),I(hov[0]+1,hov[1]),I(hov[0]+1,hov[1]+1),I(hov[0],hov[1]+1)],ok?'#ffffff88':'#d9573e77',ok?'#fff':'#d9573e',3)}
  const L=ST.filter(o=>fogAt(o.x,o.y)<0||o.t=='debris'&&0).map(o=>({o}));
@@ -642,11 +643,11 @@ const reach=(bl,x0=G.x,y0=G.y)=>{const seen=new Set([x0+','+y0]),q=[[x0,y0]],tch
 const allOk=(bl,r)=>{const t=r||reach(bl);return OB.every(o=>o===moving||o.t=='debris'||!TALK[o.t]||t.tch.has(o))};
 function canPut(x,y){if(tool==-1)return G.deco.some(d=>d.x==x&&d.y==y)||S[x+','+y]?.t=='bat'?1:0;if(!land(x,y)||fogAt(x,y)>=0||!['g','s'].includes(M[y][x])||G.deco.some(d=>d.x==x&&d.y==y)||heroAt(x,y))return 0;
  if(!DECO[tool].flat){if(who(x,y))return 3;if(!allOk((i,j)=>i==x&&j==y))return 2}return 1}
-function canBuild(k,x,y){const b0=BAT[k],b={w:rot?b0.h:b0.w,h:rot?b0.w:b0.h},inn=(i,j)=>i>=x&&j>=y&&i<x+b.w&&j<y+b.h;for(let j=y;j<y+b.h;j++)for(let i=x;i<x+b.w;i++){const o=S[i+','+j];if(!M[j]?.[i]||!['g','s'].includes(M[j][i])||(o&&o!==moving)||fogAt(i,j)>=0||heroAt(i,j)||G.deco.some(d=>d.x==i&&d.y==j))return 0}
+function canBuild(k,x,y){const b0=BAT[k],b={w:rot?b0.h:b0.w,h:rot?b0.w:b0.h},inn=(i,j)=>i>=x&&j>=y&&i<x+b.w&&j<y+b.h;for(let j=y-1;j<=y+b.h;j++)for(let i=x-1;i<=x+b.w;i++){const o=S[i+','+j];if(inn(i,j)?NB.has(i+','+j):o&&o.t=='bat'&&o!==moving)return 0}for(let j=y;j<y+b.h;j++)for(let i=x;i<x+b.w;i++){const o=S[i+','+j];if(!M[j]?.[i]||!['g','s'].includes(M[j][i])||(o&&o!==moving)||fogAt(i,j)>=0||heroAt(i,j)||G.deco.some(d=>d.x==i&&d.y==j))return 0}
  for(let j=y-1;j<y+b.h+2;j++)for(let i=x-1;i<x+b.w+2;i++)if(M[j]?.[i]&&M[j][i]!='w'&&fogAt(i,j)>=0)return 4;
  const r=reach(inn);let front=0;if(rot){for(let j=y;j<y+b.h;j++)if(r.seen.has((x+b.w)+','+j))front=1}else for(let i=x;i<x+b.w;i++)if(r.seen.has(i+','+(y+b.h)))front=1;return front&&allOk(inn,r)?1:2}
 /* propose tout de suite une bonne place, près du héros */
-const suggest=k=>{let best=null,bd=99;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const d=Math.hypot(x+BAT[k].w/2-G.px,y+BAT[k].h/2-G.py+1.5)+(G.bat.some(o=>x<o.x+BAT[o.k].w+1&&y<o.y+BAT[o.k].h+1&&x+BAT[k].w+1>o.x&&y+BAT[k].h+1>o.y)?7:0);if(d<bd&&canBuild(k,x,y)==1){bd=d;best=[x,y]}}return best};
+const suggest=k=>{let best=null,bd=99;const RD=routeD();for(let y=0;y<H;y++)for(let x=0;x<W;x++){const pf=porte({k,x,y,r:rot}),dr=RD[pf+'']??30,d=Math.hypot(x+BAT[k].w/2-G.px,y+BAT[k].h/2-G.py+1.5)*.45+dr*1.2+(G.bat.some(o=>x<o.x+BAT[o.k].w+2&&y<o.y+BAT[o.k].h+2&&x+BAT[k].w+2>o.x&&y+BAT[k].h+2>o.y)?5:0);if(d<bd&&canBuild(k,x,y)==1){bd=d;best=[x,y]}}return best};
 function place(x,y){
  if(isB()){const b=BAT[tool-100];gh=[x-(b.w>2?1:0),y-(b.h>1?1:0)];beep(440);conf();return}
  const r=canPut(x,y);
@@ -659,13 +660,13 @@ function place(x,y){
 const note2=t=>{$('gSub').textContent=t;$('gSub').hidden=false};
 function conf(){const on=isB()&&mode=='play';$('conf').hidden=!on;$('cards').parentNode.classList.toggle('slim',on);if(!on)return;const r=gh?canBuild(tool-100,...gh):0;$('cOk').disabled=r!=1;$('cNo').hidden=G.m<8&&!moving;$('cOk').textContent=moving?'Poser':'Construire';note2(r==1?(moving?'':'Ça coûte '+costT(BAT[tool-100].cost)+'. ')+'Touche l’herbe pour changer de place.':r==2?'Ça bloque le passage.':r==4?'Trop près de la brume.':'Pas de place ici.')}
 $('cOk').onclick=()=>{if(!gh)return;const k=tool-100,[x,y]=gh;if(has(k)&&!moving)return setTool(null);if(canBuild(k,x,y)!=1)return nope();
- if(moving){const b=G.bat.find(b=>b.k==k);b.x=x;b.y=y;b.r=rot;setTool(null);settle();beep(523,784);save();return}
+ if(moving){const b=G.bat.find(b=>b.k==k);b.x=x;b.y=y;b.r=rot;setTool(null);restat();relier(b);settle();beep(523,784);save();return}
  if(nb()>=3)plan(k,()=>finish(k,x,y));else finish(k,x,y)};
 $('cNo').onclick=()=>setTool(null);
 $('cRo').onclick=()=>{rot=1-rot;beep(440);if(gh&&canBuild(tool-100,...gh)!=1){const q=moving?null:suggest(tool-100);if(q)gh=q}conf()};
 /* écarte les habitants qui se tenaient sur le chantier */
 function settle(){restat();WK.forEach(w=>{if(!free(w.x,w.y)||!free(w.fx,w.fy)){const[x,y]=spot();Object.assign(w,{x,y,fx:x,fy:y,t:1})}});paintGround();hud()}
-function finish(k,x,y){const b=BAT[k];const rr0=rot;setTool(null);rot=rr0;b.cost.forEach((c,i)=>G.res[i]-=c);G.bat.push({k,x,y,r:rot});born=[k,tick];if(G.proj==k)G.proj=null;const z=FOG.findIndex(f=>f[4]==nb());if(z>=0)chasse(z);settle();fan();save();
+function finish(k,x,y){const b=BAT[k];const rr0=rot;setTool(null);rot=rr0;b.cost.forEach((c,i)=>G.res[i]-=c);G.bat.push({k,x,y,r:rot});born=[k,tick];restat();relier(G.bat.at(-1));if(G.proj==k)G.proj=null;const z=FOG.findIndex(f=>f[4]==nb());if(z>=0)chasse(z);settle();fan();save();
  rot=0;say('Basile',[nb()==1?'Regarde : la brume s’en va !':nb()==10?'Plus de brume ! On voit toute l’île !':pick(['La brume recule !','Encore un peu de brume en moins !','Et hop, la brume s’en va !']),b.ok])}
 let born=[-1,0];
 function setTool(t){tool=t;hov=null;gh=null;moving=null;rot=0;path=[];if(isB()){gh=suggest(t-100);if(gh){const b=BAT[t-100],a=I(gh[0]+b.w/2,gh[1]+b.h/2),h=I(G.px,G.py);pan=[a[0]-h[0],a[1]-h[1]]}}hud()}
@@ -695,7 +696,7 @@ const MI=[
  {t:'Pose le marché !',ok:()=>has(1),go:()=>{const n=BAT[1].cost.map((c,i)=>Math.max(G.res[i],c));G.res=n;setTool(101)}},
  {t:'Va voir Odile !',ok:()=>G.ses[2]>0,at:()=>host(2)},
  {t:'Qui se cache là ?',ok:()=>G.lum.length>1,at:()=>HID.find(o=>o.z==0&&lum0(o))},
- {t:'Pose des fleurs !',ok:()=>G.deco.length>0,go:()=>{G.res[1]=Math.max(1,G.res[1]);tab='D';setTool(1)}}];
+ {t:'Pose des fleurs !',ok:()=>G.deco.some(d=>d.k),go:()=>{G.res[1]=Math.max(1,G.res[1]);tab='D';setTool(1)}}];
 const goals=()=>{const pl=G.proj!=null&&!has(G.proj)?BAT[G.proj]:null;
  if(tool===-1)return['Que veux-tu bouger ?','Touche-le.'];
  if(isB())return[G.m<8&&MI[G.m].go?MI[G.m].t:'Où ?','Touche l’herbe pour changer de place.'];if(tool!=null)return[G.m==7?MI[7].t:DECO[tool].n,'Ça coûte '+costT(DECO[tool].cost)+'. Touche l’herbe.'];
@@ -1578,9 +1579,27 @@ const DEMO=()=>({...fresh(),m:8,lum:[0,1,2]});
 function home(){mode='title';pan=[0,0];$('title').hidden=false;$('hud').hidden=true;$('contR').hidden=!G.me;REAL=G;load(DEMO())}
 $('years').append(...[1,2,3,4,5,6].map(n=>{const b=document.createElement('button');b.innerHTML=`<b>${ord(n)}</b>primaire`;b.onclick=()=>start(n);return b}));
 $('cont').onclick=()=>start();
-const boot=d=>{try{const s=d&&d.hid&&d.px?d:JSON.parse(localStorage.getItem(KEY));if(s&&s.px){G=Object.assign(fresh(),s);G.c0??=G.comp}else{const v=JSON.parse(localStorage.getItem('brumes2'));if(v)G.st=v.st||{}}}catch(e){}size();addEventListener('resize',size);home();$('charge').hidden=true;requestAnimationFrame(loop)};
+const boot=d=>{try{const s=d&&d.hid&&d.px?d:JSON.parse(localStorage.getItem(KEY));if(s&&s.px){G=Object.assign(fresh(),s);G.c0??=G.comp;try{urbanise()}catch(e){console.warn(e)}}else{const v=JSON.parse(localStorage.getItem('brumes2'));if(v)G.st=v.st||{}}}catch(e){}size();addEventListener('resize',size);home();$('charge').hidden=true;requestAnimationFrame(loop)};
 KITLOAD.then(()=>{LUM.slice(0,4).forEach((l,i)=>l.c=pic('L'+i,150,135));document.querySelectorAll('img[data-k]').forEach(e=>e.src=KIT[e.dataset.k]);paintGround();$('logo').src='ui/logo.webp';$('kids').src='ui/kids.webp';document.body.style.setProperty('--scene',`url(${KIT.scene})`);for(const i of[0,1,2])document.body.style.setProperty('--d'+i,`url(${KIT['d'+i]})`);
  const hot=window.claude?.hot;hot?.snapshot?.(()=>REAL||G);hot?.ready?hot.ready(boot):boot(hot?.data)});
+
+/* ---------- urbanisme ---------- */
+/* les grands dessins (barque, ponton) débordent de leur case : on ne construit pas tout près */
+const NB=new Set();[[19,18],[16,19],[14,19]].forEach(([x,y])=>{for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)NB.add((x+i)+','+(y+j))});
+/* la case devant la porte : à gauche du dessin (côté y) ou, tourné, à droite (côté x) */
+const porte=b=>{const B=BAT[b.k],w=b.r?B.h:B.w,h=b.r?B.w:B.h;return b.r?[b.x+w,b.y+(h-1>>1)]:[b.x+(w-1>>1),b.y+h]};
+const estRoute=(x,y)=>M[y]?.[x]=='d'||G.deco.some(d=>!d.k&&d.x==x&&d.y==y);
+const passe=(x,y)=>M[y]?.[x]&&['g','s'].includes(M[y][x])&&fogAt(x,y)<0&&(!S[x+','+y]||S[x+','+y].t=='debris')&&!G.deco.some(d=>d.k&&d.x==x&&d.y==y);
+/* distance de chaque case au réseau de routes (le ponton compte comme route) */
+const routeD=()=>{const D={},Q=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(estRoute(x,y)){D[x+','+y]=0;Q.push([x,y])}while(Q.length){const[a,b]=Q.shift(),n=D[a+','+b]+1;for(let d=0;d<4;d++){const i=a+DX[d],j=b+DY[d],k=i+','+j;if(!(k in D)&&passe(i,j)){D[k]=n;Q.push([i,j])}}}return D};
+/* le chemin se trace tout seul de la porte jusqu'à la route la plus proche */
+function relier(b){const p=porte(b),D=routeD();let c=p,n=0;if(D[c+'']==null)return;const add=[];while(D[c+'']>0&&n++<80){if(!estRoute(...c))add.push(c);const d=[0,1,2,3].map(d=>[c[0]+DX[d],c[1]+DY[d]]).filter(q=>D[q+'']!=null).sort((u,v)=>D[u+'']-D[v+''])[0];if(!d||D[d+'']>=D[c+''])break;c=d}if(D[c+'']==0&&!estRoute(...c))add.push(c);add.forEach(([x,y])=>G.deco.push({k:0,x,y}));if(add.length){restat();paintGround()}}
+let lu=null;function lueur(){const k=tool-100,cle=[k,rot,nb(),G.deco.length,moving?.k].join();if(!lu||lu.cle!=cle){const RD=routeD(),A=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(canBuild(k,x,y)==1)A.push([x,y,RD[porte({k,x,y,r:rot})+'']??99]);const m=Math.min(99,...A.map(a=>a[2])),C=new Set();A.filter(a=>a[2]<=Math.max(4,m+2)).forEach(([x,y])=>{const B=BAT[k],w=rot?B.h:B.w,h=rot?B.w:B.h;for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)C.add(i+','+j)});lu={cle,C:[...C].map(s=>s.split(',').map(Number))}}
+ cx.save();cx.globalAlpha=.42+Math.sin(tick/9)*.1;for(const[x,y]of lu.C)pl(cx,[I(x,y),I(x+1,y),I(x+1,y+1),I(x,y+1)],'#fff7b0',0);cx.restore()}
+/* une seule fois : on range les villages déjà construits */
+function urbanise(){if(G.urb)return;restat();const tous=[...G.bat].sort((a,b)=>a.k-b.k);let bouge=0;
+ for(const b of tous){G.bat=G.bat.filter(o=>o!==b);restat();rot=b.r||0;const px=G.px,py=G.py;G.px=G.py=-9;let ok=canBuild(b.k,b.x,b.y)==1;if(!ok){let best=null,bd=1e9;for(const r of[0,1]){rot=r;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(canBuild(b.k,x,y)==1){const d=Math.hypot(x-b.x,y-b.y)+r*.5;if(d<bd){bd=d;best=[x,y,r]}}}if(best){[b.x,b.y,b.r]=best;bouge++}}G.px=px;G.py=py;G.bat.push(b);restat()}
+ rot=0;for(const b of G.bat)relier(b);G.urb=1;restat();if(bouge)G.urbMsg=1}
 if(location.hash=='#test')window.__t={get fant(){return fant},get path(){return path},defense,regleNuit,attaque,album,fiche,LUM,DUO,borne,JEU,abimer,reparer,degats,casse,niveau,rayon,get adulte(){return adulte},set adulte(v){adulte=v},visiteur,equipe,manquants,get nuit(){return nuit},DF,TALK,jeu,ordre,filets,question,PB,MOTS,PHR,TRI,LIS,tire,regle,FOG,fogAt,get pan(){return pan},get G(){return G},set(o){Object.assign(G,o);if(o.x!=null){G.px=o.x+.5;G.py=o.y+.5}restat();hud()},M,S,free,pontQ,calc,shopQ,ASK,meet,ponton,barque,marche,ecole,plan,finish,suggest,canBuild,get mode(){return mode},goTo,draw,HID,lumHere,canPut,place,setTool,I,get WK(){return WK},BAT,reach,target,get OB(){return OB},get view(){return view},get z(){return z},get cand(){return cand}};
 }
 </script>
