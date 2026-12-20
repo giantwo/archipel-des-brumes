@@ -62,7 +62,7 @@ canvas{display:block}
   </div>
   <div class="side r">
     <button id="bSet" aria-label="Réglages" title="Réglages"><img src="ui/i-settings.webp" alt=""></button>
-    <button id="bSon" aria-label="Couper le son" title="Son"><img class="on" data-k="u_son" alt=""><span class="off" style="display:none"><img data-k="u_son" alt=""></span></button>
+    <button id="bZm" class="zm" aria-label="Voir plus loin" title="Dézoomer">−</button><button id="bZp" class="zm" aria-label="Voir de plus près" title="Zoomer">+</button><button id="bSon" aria-label="Couper le son" title="Son"><img class="on" data-k="u_son" alt=""><span class="off" style="display:none"><img data-k="u_son" alt=""></span></button>
   </div>
   <div id="bar"><div id="conf" hidden><button id="cNo">Annuler</button><button id="cRo">Tourner</button><button id="cOk" class="vert">Construire ici</button></div><div class="tabs"><button id="tB">Bâtiments</button><button id="tD">Décorer</button></div><div id="cards"></div></div>
 </div>
@@ -240,6 +240,7 @@ button.vert:active{border-image-source:url(ui/b-green-pressed.webp)!important;tr
 #title section{width:min(700px,100%);padding:0 6px 6px;border-bottom-width:30px}
 #title p{color:#102947}
 @media(max-width:600px){#title section{border-width:22px;border-image-width:22px}}
+#hud .side button.zm{font:900 34px/1 Nunito,system-ui,sans-serif;color:#102947}#hud .side button.zm:disabled{opacity:.45}
 </style>
 <div id="ov" hidden><div class="in" id="in"></div></div>
 
@@ -481,8 +482,12 @@ const cv=$('g'),cx=cv.getContext('2d');let mode='title',mv=null,path=[],after=nu
 let z=1,K=1,ground=null,GK=1,sp={},ST=[];
 const GX=H*48+60,GY=80,GW=(W+H)*48+120,GH=(W+H)*24+200;
 /* écrans très fins : jusqu'à 3 points par pixel, sans dépasser 5,5 millions de points */
+let UZ=1,zT=0;const uzMin=b=>Math.min(1,Math.max(.24,Math.min(innerWidth/2500,(innerHeight-60)/1350))/b);
+/* plus on dézoome, plus la caméra se place au milieu de l'île */
+const zCam=p=>{if(UZ>=1)return p;const m=uzMin(z/UZ),t=m<1?Math.min(1,(1-UZ)/(1-m)):0,c=I(14.5,11.5);return[p[0]+(c[0]-p[0])*t,p[1]+(c[1]-p[1])*t]};
+const zoomer=f=>{const a=UZ;UZ=Math.max(.05,Math.min(1.6,UZ*f));if(UZ==a)return;clearTimeout(zT);zT=setTimeout(()=>{size();$('bZm')&&($('bZm').disabled=UZ<=uzMin(z/UZ)+.001,$('bZp').disabled=UZ>=1.6)},40)};
 let FIN=3;const DPR=(w=innerWidth,h=innerHeight)=>Math.min(FIN,devicePixelRatio||1,Math.max(1,Math.sqrt(5.5e6/(w*h))));
-function size(){const d=DPR();z=Math.max(.62,Math.min(1.25,Math.min(innerWidth/800,innerHeight/660)));cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d);K=z*d;sp={};paintGround()}
+function size(){const d=DPR();z=Math.max(.62,Math.min(1.25,Math.min(innerWidth/800,innerHeight/660)));UZ=Math.max(uzMin(z),Math.min(1.6,UZ));z*=UZ;cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d);K=z*d;sp={};paintGround()}
 /* motif du kit, aplati comme le sol vu de biais */
 const mot=(g,k,c,a=.5,b=.3)=>{if(!IM[k])return c;const p=g.createPattern(IM[k],'repeat');p.setTransform(new DOMMatrix([a,0,0,b,0,0]));return p};let eau=null;
 function paintGround(){eau=null;GK=Math.min(K,Math.sqrt(15.5e6/(GW*GH)));const c=document.createElement('canvas');c.width=GW*GK;c.height=GH*GK;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.scale(GK,GK);g.translate(GX,GY);const Tg=mot(g,'tg','#8fd158',.62,.42),Ts=mot(g,'ts','#f7dfa4',.6,.4),Tp=mot(g,'tp','#e8cfae',.27,.16);g.lineJoin='round';
@@ -526,7 +531,7 @@ function paint(o){const i=o.t,s=calmMotion?0:tick;
 const bul=(x,y,a)=>{const b=calmMotion?0:Math.sin(tick/9)*7;cx.save();cx.translate(x,y);cx.rotate(a);cx.translate(b,0);pl(cx,[[24,0],[-2,-21],[-2,-9],[-22,-9],[-22,9],[-2,9],[-2,21]],'#ffc93c',LN,4);cx.restore()};
 function draw(){
  const px=G.px-.5,py=G.py-.5,s=calmMotion?0:tick;
- const c0=mode=='title'?I(14.5,11.5,-innerHeight*.14/z):I(px+.5,py+.5,20),e=mode=='title'||calmMotion?1:.16;
+ const c0=mode=='title'?I(14.5,11.5,-innerHeight*.14/z):zCam(I(px+.5,py+.5,20)),e=mode=='title'||calmMotion?1:.16;
  cam[0]+=(c0[0]-cam[0])*e;cam[1]+=(c0[1]-cam[1])*e;const vw=innerWidth/z,vh=innerHeight/z,ox=Math.round((vw/2-cam[0]-pan[0])*K)/K,oy=Math.round((vh/2-cam[1]-pan[1]-(mode!='title'?24:0))*K)/K;cx.imageSmoothingQuality='high';view=[ox,oy];
  cx.setTransform(K,0,0,K,0,0);cx.lineJoin=cx.lineCap='round';cx.fillStyle='#2c98ac';cx.fillRect(0,0,vw+2,vh+2);if(IM.te){if(!eau){const c=document.createElement('canvas');c.width=Math.round(330*K);c.height=Math.round(230*K);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(IM.te,0,0,c.width,c.height);eau=cx.createPattern(c,'repeat')}const ex=Math.round(ox*K+s*.12*K),ey=Math.round(oy*K);cx.setTransform(1,0,0,1,ex,ey);cx.fillStyle=eau;cx.fillRect(-ex,-ey,cv.width,cv.height);cx.setTransform(K,0,0,K,0,0)}cx.translate(ox,oy);
  for(let i=0;i<24;i++){const a=hsh(i,3)*GW-GX,b=hsh(i,8)*GH-GY,q=Math.sin(s/60+i)*6;cx.globalAlpha=.5+.3*Math.sin(s/50+i*2);cx.beginPath();cx.moveTo(a-16+q,b);cx.quadraticCurveTo(a-8+q,b-6,a+q,b);cx.quadraticCurveTo(a+8+q,b+6,a+16+q,b);ink(cx,0,'#a6e6ea',3)}cx.globalAlpha=1;
@@ -634,7 +639,11 @@ addEventListener('pointerup',e=>{const p=pd,st=ptr;pd=null;ptr=null;if(!p||mode!
  if(tool===-1){const o=hitO(o=>o.t=='bat');if(o)return place(o.x,o.y)}if(tool!=null)return place(...t);
  const o=hitO(o=>TALK[o.t]);if(o&&o.t!='debris')return goTo(o.x,o.y);if(o){goal=null;goTo(o.x,o.y);return}
  if(fogAt(...t)>=0){beep(300);return say('Basile',[G.m<8?'C’est la brume ! Elle partira bientôt.':'Construis pour chasser la brume !'])}if(free(...t))return goTo(...t);let b=null,bd=3;for(let y=t[1]-2;y<=t[1]+2;y++)for(let x=t[0]-2;x<=t[0]+2;x++)if(free(x,y)){const d=Math.hypot(x-t[0],y-t[1]);if(d<bd){bd=d;b=[x,y]}}if(b)goTo(...b)});
-addEventListener('pointercancel',()=>{pd=null;ptr=null});
+addEventListener('pointercancel',()=>{pd=null;ptr=null});const PT=new Map();let pinch=0;
+cv.addEventListener('wheel',e=>{if(mode!='play')return;e.preventDefault();zoomer(e.deltaY>0?.88:1.14)},{passive:false});
+cv.addEventListener('pointerdown',e=>{PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size==2){const[a,b]=[...PT.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);pd=null;ptr=null;path=[]}});
+cv.addEventListener('pointermove',e=>{if(!PT.has(e.pointerId))return;PT.set(e.pointerId,[e.clientX,e.clientY]);if(PT.size==2&&pinch){const[a,b]=[...PT.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(Math.abs(d/pinch-1)>.06){zoomer(d/pinch);pinch=d}pd=null;ptr=null}});
+const ptFin=e=>{PT.delete(e.pointerId);if(PT.size<2)pinch=0};addEventListener('pointerup',ptFin);addEventListener('pointercancel',ptFin);
 
 /* ---------- construire et décorer ---------- */
 /* outil : null, -1 ranger/déplacer, 0-6 décoration, 100+k bâtiment */
@@ -1568,7 +1577,7 @@ $('bSet').onclick=()=>{if(!idle())return;screen('Réglages',0,`<div class="book"
  $('mod').onclick=()=>creator();espace();
  const yr=()=>$('an2').replaceChildren(...[1,2,3,4,5,6].map(n=>{const b=document.createElement('button');b.textContent=ord(n);if(G.an==n)b.className='go';b.onclick=()=>{G.an=n;save();yr()};return b}));yr();
  let sure=0;$('rst').onclick=e=>{if(!sure){sure=1;e.target.textContent='Sûr ? Touche encore';return}G=fresh();save();leave();home()}};
-$('bSon').onclick=()=>{son=!son;if(!son)window.speechSynthesis?.cancel();const b=$('bSon');b.querySelector('.on').style.display=son?'':'none';b.querySelector('.off').style.display=son?'none':'';b.setAttribute('aria-label',son?'Couper le son':'Remettre le son');b.blur()};
+$('bZm').onclick=()=>zoomer(.7);$('bZp').onclick=()=>zoomer(1/.7);$('bSon').onclick=()=>{son=!son;if(!son)window.speechSynthesis?.cancel();const b=$('bSon');b.querySelector('.on').style.display=son?'':'none';b.querySelector('.off').style.display=son?'none':'';b.setAttribute('aria-label',son?'Couper le son':'Remettre le son');b.blur()};
 $('act').onclick=()=>{if(cand&&mode=='play'){last0=cand;TALK[cand.t](cand)}};
 
 /* ---------- démarrage ---------- */
