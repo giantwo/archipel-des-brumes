@@ -31,6 +31,13 @@ canvas{display:block}
 #ask .ilg button{display:grid;justify-items:center;gap:0;flex:1 1 170px;max-width:240px;min-height:0;padding:0 2px}
 .ilg button b{font:800 20px/1.1 "Baloo 2",Nunito,sans-serif}.ilg button span{font:700 13px/1.2 Nunito,sans-serif}
 #ask .ilg .ici{filter:grayscale(.5);opacity:.75}
+#cards,#rc,.ray{touch-action:pan-y;overscroll-behavior-x:contain}
+#ask>div{position:relative}#ask .fx{position:absolute;top:6px;right:6px;width:44px;height:44px;min-height:0;padding:0;border-radius:50%!important;font:800 22px/1 Nunito,sans-serif;border:3px solid var(--ink)!important;border-image:none!important;background:#fff6df!important;color:var(--ink);z-index:2}
+#ro{left:50%!important;top:64px!important;transform:translateX(-50%)!important}
+#conf button{white-space:nowrap}
+body:has(#conf:not([hidden])) #toast{display:none!important}
+@media(max-width:560px){#conf{gap:4px;padding-left:4px;padding-right:4px}#conf button{font-size:17px!important;min-height:50px!important;border-width:18px 18px 20px 18px!important;flex:1 1 0;max-width:150px}}
+@media(max-width:560px){#cNo span,#cRo span{display:none}#cNo,#cRo{max-width:70px!important}#cOk{flex:2 1 0!important;max-width:220px!important}}
 </style>
 </head>
 <body>
@@ -74,7 +81,7 @@ canvas{display:block}
     <button id="bSet" aria-label="Réglages" title="Réglages"><img src="ui/i-settings.webp" alt=""></button>
     <button id="bZm" class="zm" aria-label="Voir plus loin" title="Dézoomer">−</button><button id="bZp" class="zm" aria-label="Voir de plus près" title="Zoomer">+</button><button id="bSon" aria-label="Couper le son" title="Son"><img class="on" data-k="u_son" alt=""><span class="off" style="display:none"><img data-k="u_son" alt=""></span></button>
   </div>
-  <div id="bar"><div id="conf" hidden><button id="cNo">Annuler</button><button id="cRo">Tourner</button><button id="cOk" class="vert">Construire ici</button></div><div class="tabs"><button id="tB">Bâtiments</button><button id="tD">Décorer</button></div><div id="cards"></div></div>
+  <div id="bar"><div id="conf" hidden><button id="cNo" aria-label="Annuler">✕<span> Annuler</span></button><button id="cRo" aria-label="Retourner">↔<span> Retourner</span></button><button id="cOk" class="vert">Construire ici</button></div><div class="tabs"><button id="tB">Bâtiments</button><button id="tD">Décorer</button></div><div id="cards"></div></div>
 </div>
 
 <style>
@@ -599,7 +606,7 @@ function paint(o){const i=o.t,s=calmMotion?0:tick;
  if(i=='voile'){const p=I(o.x+.5,o.y+.5);ds(spr('voile',220,240,110,200,c=>{el(c,0,6,60,14,'#1d2b4430');kimg(c,'voilier',0,14,1.45)}),p[0]-6,p[1]+(calmMotion?0:Math.sin(s/30)*3));return}
  if(i=='debris')return sml('deb',debrisD,o);if(i=='tronc')return sml('tro',tronc,o);
  if(i=='panneau')return sml('sg',signD,o);if(i=='arbre')return sml('t'+o.v,treeD(o.v),o);if(i=='deco')return sml('d'+o.k,DECO[o.k].f,o);
- if(i=='cache'){const n=(o.i+o.z)%4;if(lumHere(o)&&!calmMotion){const p=I(o.x+.5,o.y+.5),u=Math.max(0,Math.sin(s/38))**.5;cx.save();cx.translate(p[0]+6,p[1]-20-u*26);fit2(cx,'L'+quiLa(o),46,44);cx.restore();sml('c'+n,CA[n],o,Math.sin(s/4)*2*(u>0));if(u>.6)for(const q of[-26,30])kimg(cx,'etoile',p[0]+q,p[1]-44-u*12,.4);return}return sml('c'+n,CA[n],o)}
+ if(i=='cache'){const n=(o.i+o.z)%4;if(lumHere(o)&&!calmMotion){const p=I(o.x+.5,o.y+.5),u=Math.max(0,Math.sin(s/38))**.5;cx.save();cx.translate(p[0]+6,p[1]-20-u*26);fit2(cx,'L'+quiLa(o),46,44);cx.restore();if(!lum0(o)&&G.vis){const f=Math.max(0,(G.vis.r??VIST)/VIST);cx.beginPath();cx.arc(p[0]+34,p[1]-58,11,0,6.283);cx.fillStyle='#fff6dfee';cx.fill();cx.lineWidth=3;cx.strokeStyle=LN;cx.stroke();cx.beginPath();cx.moveTo(p[0]+34,p[1]-58);cx.arc(p[0]+34,p[1]-58,8,-1.571,-1.571+f*6.283);cx.closePath();cx.fillStyle=f<.25?'#e0563c':'#ffc93c';cx.fill()}sml('c'+n,CA[n],o,Math.sin(s/4)*2*(u>0));if(u>.6)for(const q of[-26,30])kimg(cx,'etoile',p[0]+q,p[1]-44-u*12,.4);return}return sml('c'+n,CA[n],o)}
  const p=I(o.x+.5,o.y+.5);cx.save();cx.translate(p[0],p[1]+3);const hx=I(G.px,G.py)[0];cx.scale(hx<p[0]?-.37:.37,.37+Math.sin(s/25+o.x)*.004);doll(cx,PNJ[o.o],{});cx.restore()}
 const bul=(x,y,a)=>{const b=calmMotion?0:Math.sin(tick/9)*7;cx.save();cx.translate(x,y);cx.rotate(a);cx.translate(b,0);pl(cx,[[24,0],[-2,-21],[-2,-9],[-22,-9],[-22,9],[-2,9],[-2,21]],'#ffc93c',LN,4);cx.restore()};
 function draw(){
@@ -690,7 +697,7 @@ function loop(now){const dt=Math.min(50,now-last);last=now;acc+=dt;while(acc>16)
  if(mode!='over')WK.forEach(w=>walk(w,dt));if(mode=='play'&&tick%10==0)check();
  if(mode=='play'){if(rain>0)rain-=dt;else if(Math.random()<dt/90000)rain=14000;
   update(dt)}
- allege(dt);tempsNuit(dt);if(mode=='play'&&tick%60==0&&$('ask').hidden&&$('toast').hidden)visiteur();if(mode!='over'&&mode!='title')draw();actB();river&&river(dt);requestAnimationFrame(loop)}
+ allege(dt);tempsNuit(dt);visTemps(dt);if(mode=='play'&&tick%60==0&&$('ask').hidden&&$('toast').hidden)visiteur();if(mode!='over'&&mode!='title')draw();actB();river&&river(dt);requestAnimationFrame(loop)}
 const actB=()=>{const b=$('act'),on=mode=='play'&&cand&&tool==null;b.hidden=!on;if(on){const p=I(cand.x+cand.w/2,cand.y+cand.h/2,(cand.hit?.[1]||60)+4);b.style.transform=`translate(${(p[0]+view[0])*z}px,${Math.max((p[1]+view[1])*z,$('jbr').getBoundingClientRect().bottom+b.offsetHeight+8)}px) translate(-50%,-100%)`;b.textContent=cand.t=='cache'?'Coucou ?':cand.t=='bat'&&(cand.k!=1||G.m>7)?casse(cand.k)?'Réparer':'Entrer':'Jouer'}};
 const KD={ArrowUp:0,z:0,w:0,ArrowRight:1,d:1,ArrowDown:2,s:2,ArrowLeft:3,q:3,a:3};
 const kd=e=>KD[e.key]??KD[e.key.toLowerCase()];
@@ -703,11 +710,13 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey)return;const d=kd(e);
 addEventListener('keyup',e=>keys.delete(kd(e)));addEventListener('blur',()=>keys.clear());
 const wpos=e=>[e.clientX/z-view[0],e.clientY/z-view[1]],tile=([a,b])=>[Math.floor((a/48+b/24)/2),Math.floor((b/24-a/48)/2)];
 let pd=null;
-cv.addEventListener('pointerdown',e=>{if(mode!='play')return;document.activeElement?.blur?.();pd={x:e.clientX,y:e.clientY,p:[...pan],m:0,t:performance.now()};if(tool==null)ptr={x:e.clientX,y:e.clientY,on:0}});
-cv.addEventListener('pointermove',e=>{if(mode!='play')return;hov=tile(wpos(e));if(!pd)return;const a=e.clientX-pd.x,b=e.clientY-pd.y;if(Math.hypot(a,b)>9)pd.m=1;if(tool!=null&&pd.m)pan=[Math.max(-900,Math.min(900,pd.p[0]-a/z)),Math.max(-600,Math.min(600,pd.p[1]-b/z))];if(ptr){ptr.x=e.clientX;ptr.y=e.clientY;if(pd.m)ptr.on=1}});
+cv.addEventListener('pointerdown',e=>{if(mode!='play')return;document.activeElement?.blur?.();pd={x:e.clientX,y:e.clientY,p:[...pan],m:0,t:performance.now()};if(tool==null)ptr={x:e.clientX,y:e.clientY,on:0};
+ if(isB()&&gh){const t=tile(wpos(e)),b=BAT[tool-100],w=rot?b.h:b.w,h=rot?b.w:b.h;if(t[0]>=gh[0]-1&&t[1]>=gh[1]-1&&t[0]<=gh[0]+w&&t[1]<=gh[1]+h)pd.g=[t[0]-gh[0],t[1]-gh[1]]}});
+cv.addEventListener('pointermove',e=>{if(mode!='play')return;hov=tile(wpos(e));if(!pd)return;const a=e.clientX-pd.x,b=e.clientY-pd.y;if(Math.hypot(a,b)>9&&!pd.m){pd.m=1;if(tool==null&&!(ptr&&ptr.on)){pd.pan=1;ptr=null}}
+ if(pd.g&&pd.m){const t=tile(wpos(e)),n=[t[0]-pd.g[0],t[1]-pd.g[1]];if(n+''!=gh+''){gh=n;conf()}}else if((tool!=null||pd.pan)&&pd.m)pan=[Math.max(-1400,Math.min(1400,pd.p[0]-a/z)),Math.max(-1000,Math.min(1000,pd.p[1]-b/z))];if(ptr){ptr.x=e.clientX;ptr.y=e.clientY;if(pd.m)ptr.on=1}});
 /* garder le doigt posé : le personnage suit le doigt */
-setInterval(()=>{if(ptr&&pd&&performance.now()-pd.t>230)ptr.on=1},60);
-addEventListener('pointerup',e=>{const p=pd,st=ptr;pd=null;ptr=null;if(!p||mode!='play')return;if(tool!=null?p.m:st&&st.on)return save();const w=wpos(e),t=tile(w);
+setInterval(()=>{if(ptr&&pd&&!pd.m&&performance.now()-pd.t>260)ptr.on=1},60);
+addEventListener('pointerup',e=>{const p=pd,st=ptr;pd=null;ptr=null;if(!p||mode!='play')return;if(tool!=null?p.m:p.pan||st&&st.on)return save();const w=wpos(e),t=tile(w);
  const hitO=f=>{for(let i=ST.length;i--;){const o=ST[i];if(!o.hit||!f(o)||fogAt(o.x,o.y)>=0)continue;const c=I(o.x+o.w/2,o.y+o.h/2),q=o.w*o.h>1?30:14;if(Math.abs(w[0]-c[0])<o.hit[0]/2&&w[1]<c[1]+q&&w[1]>c[1]-o.hit[1])return o}};
  if(tool===-1){const o=hitO(o=>o.t=='bat');if(o)return place(o.x,o.y)}if(tool!=null)return place(...t);
  const o=hitO(o=>TALK[o.t]);if(o&&o.t!='debris')return goTo(o.x,o.y);if(o){goal=null;goTo(o.x,o.y);return}
@@ -740,7 +749,7 @@ function place(x,y){
   c.forEach((n,i)=>G.res[i]-=n);G.nc=(G.nc||0)+1;G.deco.push({k:tool,x,y});beep(523,784)}
  restat();paintGround();hud();save()}
 const note2=t=>{$('gSub').textContent=t;$('gSub').hidden=false};
-function conf(){const on=isB()&&mode=='play';$('conf').hidden=!on;$('cards').parentNode.classList.toggle('slim',on);if(!on)return;const r=gh?canBuild(tool-100,...gh):0;$('cOk').disabled=r!=1;$('cNo').hidden=G.m<8&&!moving;$('cOk').textContent=moving?'Poser':'Construire';note2(r==1?(moving?'':'Ça coûte '+costT(BAT[tool-100].cost)+'. ')+'Touche l’herbe pour changer de place.':r==2?'Ça bloque le passage.':r==4?'Trop près de la brume.':'Pas de place ici.')}
+function conf(){const on=isB()&&mode=='play';$('conf').hidden=!on;$('cards').parentNode.classList.toggle('slim',on);if(!on)return;const r=gh?canBuild(tool-100,...gh):0;$('cOk').disabled=r!=1;$('cNo').hidden=G.m<2&&!moving;$('cOk').textContent=moving?'✓ Poser':'✓ Construire';note2(r==1?(moving?'':'Ça coûte '+costT(BAT[tool-100].cost)+'. ')+'Fais-le glisser, ou touche l’herbe pour changer de place.':r==2?'Ça bloque le passage.':r==4?'Trop près de la brume.':'Pas de place ici.')}
 $('cOk').onclick=()=>{if(!gh)return;const k=tool-100,[x,y]=gh;if(has(k)&&!moving)return setTool(null);if(canBuild(k,x,y)!=1)return nope();
  if(moving){const b=G.bat.find(b=>b.k==k);b.x=x;b.y=y;b.r=rot;setTool(null);restat();relier(b);settle();beep(523,784);save();return}
  if(nb()>=3)plan(k,()=>finish(k,x,y));else finish(k,x,y)};
@@ -781,7 +790,7 @@ const MI=[
  {t:'Pose des fleurs !',ok:()=>G.deco.some(d=>d.k),go:()=>{G.res[1]=Math.max(1,G.res[1]);tab='D';setTool(1)}}];
 const goals=()=>{const pl=G.proj!=null&&!has(G.proj)?BAT[G.proj]:null;
  if(tool===-1)return['Que veux-tu bouger ?','Touche-le.'];
- if(isB())return[G.m<8&&MI[G.m].go?MI[G.m].t:'Où ?','Touche l’herbe pour changer de place.'];if(tool!=null)return[G.m==7?MI[7].t:DECO[tool].n,'Ça coûte '+costT(DECO[tool].cost)+'. Touche l’herbe.'];
+ if(isB())return[G.m<8&&MI[G.m].go?MI[G.m].t:'Où ?','Fais-le glisser, ou touche l’herbe pour changer de place.'];if(tool!=null)return[G.m==7?MI[7].t:DECO[tool].n,'Ça coûte '+costT(DECO[tool].cost)+'. Touche l’herbe.'];
  if(G.m<8)return[MI[G.m].t,''];
  if(G.abi?.length)return[duD(G.abi[0]),'Les lapins l’ont abîmé'+(/^la /.test(laD(G.abi[0]))||G.abi[0]==5?'e.':'.')];if(!G.vh&&has(0))return['Entre dans ta maison !',''];if(alogee().length&&has(0))return['Amène '+LUM[alogee()[0]].n+' chez toi !',''];
  const hid=HID.some(h=>fogAt(h.x,h.y)<0&&lumHere(h)),lu=hid?'Un Lumi se cache sur l’île !':'';
@@ -895,7 +904,7 @@ function marche(){let r=0;faute=0;const N=tier(2)?2:1,round=()=>{const ess=!G.tm
  /* la barre se remplit comme un trou à boucher */
  const bar=()=>{const t=$('tir'),tot=rend?q.pay:q.tot,H=[];const add=(v,c,x)=>{const s=document.createElement('span');s.className=c;s.style.width=v/tot*100+'%';s.textContent=x;H.push(s)};if(rend)add(q.tot,'px',err||G.an<4?euro(q.tot):'prix');h.forEach(c=>add(c,'co',c<100?c+' c':c/100+' €'));if(sum()<but){const s=document.createElement('span');s.className='vi';s.textContent='?';H.push(s)}t.replaceChildren(...H)};bar();
  $('tir').onclick=()=>{if(!done&&h.length){h.pop();beep(300);bar()}};
- const set=[5000,2000,1000,500,200,100,50,20,10,5].filter(c=>c<=Math.max(but,100)&&(c>=100||(but%100&&c>=(but%10?5:10))));
+ const set=[5000,2000,1000,500,200,100,50,20,10,5].filter(c=>c>=100||(but%100&&c>=(but%10?5:10)));
  $('tray').append(...set.map(c=>{const b=document.createElement('button');b.className='coin'+(c>=500?' n':c<100?' c':'')+(ess&&c==200?' hint':'');b.textContent=c<100?c+' c':c/100+' €';b.onclick=()=>{if(done)return;
   if(sum()+c>but){nope();err++;if(!ess)faute++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('msg').textContent=err<3?'Trop ! Essaie plus petit.':rend?`De ${euro(q.tot)} à ${euro(q.pay)}, il faut ${euro(but)}.`:`Il faut ${euro(but)} en tout.`;return}
   h.push(c);beep(660);bar();if(sum()<but){$('msg').textContent=help();return}
@@ -948,7 +957,8 @@ function plan(k,done){const a=G.an,C=8,L=6,w=R(2,a==1?3:a==2?5:a==6?8:6),h=R(2,a
 let ret=null;
 /* petite fenêtre : titre, image, contenu, boutons [texte, action, classe] */
 function boite(nom,art,mid,btns){const q=$('ask'),box=document.createElement('div'),h=document.createElement('h2'),row=document.createElement('div');row.className='row';h.textContent=nom.replace(/ ([!?])/g,' $1');
- row.append(...btns.map(([t,f,c])=>{const e=document.createElement('button');e.className=c||'';e.append(...[].concat(t));e.onclick=()=>{q.hidden=true;f&&f()};return e}));box.append(h,...(art?[art]:[]),...[].concat(mid||[]).map(m=>typeof m=='string'?Object.assign(document.createElement('p'),{textContent:m.replace(/ ([!?])/g,' $1')}):m),row);q.replaceChildren(box);q.hidden=false}
+ row.append(...btns.map(([t,f,c])=>{const e=document.createElement('button');e.className=c||'';e.append(...[].concat(t));e.onclick=()=>{q.hidden=true;f&&f()};return e}));const ci=btns.findIndex(b=>!b[1]);if(ci>=0){const x=document.createElement('button');x.className='fx';x.setAttribute('aria-label','Fermer');x.textContent='✕';x.onclick=()=>{q.hidden=true};box.append(x)}
+ box.append(h,...(art?[art]:[]),...[].concat(mid||[]).map(m=>typeof m=='string'?Object.assign(document.createElement('p'),{textContent:m.replace(/ ([!?])/g,' $1')}):m),row);q.replaceChildren(box);q.hidden=false}
 const puces=a=>{const d=document.createElement('div');d.className='pu';a.forEach((n,i)=>{if(!n)return;const s=document.createElement('span');s.append(ico(i),String(n));d.append(s)});return d};
 function achat(nom,art,cost,oui,back){const miss=cost.map((c,i)=>Math.max(0,c-G.res[i]));
  if(miss.some(c=>c)){speak('Il te manque '+costT(miss)+'. Joue pour en gagner !');return boite(nom,art,['Il te manque :',puces(miss),'Joue pour en gagner !'],[...miss.flatMap((n,i)=>n?[[[ico(i),'Gagner '+['du bois','des coquillages','des pièces'][i]],()=>{if(i==2&&!has(1))return say('Basile',['Construis d’abord le marché !']);jeu(i,back)},'vert ga']]:[]),['Plus tard']])}
@@ -1073,12 +1083,12 @@ const tail=(o)=>{const d=DF(o.k);return o.r?[d.h,d.w]:[d.w,d.h]};
 /* un mur : m=1 à droite (le long de x), m=0 à gauche (le long de y) */
 const murT=(c,m,u,z)=>{const p=m?I(u,0,z):I(0,u,z);c.translate(p[0],p[1]);c.transform(1,m?.5:-.5,0,1,0,0)};
 function chambre(rid){if(!maiP?.ok)return avecM(()=>chambre(rid));if(rid!=null)G.nm=(G.nm||0)+1;G.ch=G.ch||CH0();migre();RW=7;RH=rid==null?6:7;ici=()=>chambre(rid);G.vh=1;let deco=0,act=null,ap=null,hv=0,tb=0,sel=null,drag=null,run=1,hp=[3.5,RH-1.5],way=[],lk=1,wk=0,vw2=0,vh2=0,q=1,ox=0,oy=0,lt=performance.now(),joy=0;
- screen(rid==null?'Ma maison':FAMN[rid],0,`<canvas id="rm" aria-label="Ta chambre"></canvas><div id="ro" hidden><button id="rT">Tourner</button><button id="rR">Ranger</button><button id="rO" aria-label="C’est bon">OK</button></div><div id="rb"><div class="msg" id="rm2"></div><div class="tabs" id="rt"></div><div id="rc"></div><div id="rd"><button id="rP">Plan</button><button id="rD" class="vert">Décorer</button></div></div>`,'mai');
+ screen(rid==null?'Ma maison':FAMN[rid],0,`<canvas id="rm" aria-label="Ta chambre"></canvas><div id="ro" hidden><button id="rT">↔ Retourner</button><button id="rR">Ranger</button><button id="rO" aria-label="C’est bon">OK</button></div><div id="rb"><div class="msg" id="rm2"></div><div class="tabs" id="rt"></div><div id="rc"></div><div id="rd"><button id="rP">Plan</button><button id="rD" class="vert">Décorer</button></div></div>`,'mai');
  const nu=document.createElement('canvas'),cvs=$('rm'),c=cvs.getContext('2d'),hd=$('in').querySelector('header'),rs=document.createElement('span');rs.className='rs';hd.insertBefore(rs,$('quit'));
  const ch=rid==null?G.ch:refuge(rid),NI=rid==null?[]:nids(rid,ch),occ=(x,y,me)=>NI.some(n=>n.x==x&&n.y==y)||ch.it.some(o=>{const d=DF(o.k);if(o===me||d.m||d.flat)return 0;const[w,h]=tail(o);return x>=o.x&&y>=o.y&&x<o.x+w&&y<o.y+h});
  const ok=(o,x,y)=>{const[w,h]=tail(o);if(x<0||y<0||x+w>RW||y+h>RH)return false;if(DF(o.k).flat)return !ch.it.some(p=>p!==o&&DF(p.k).flat&&(()=>{const[a,b]=tail(p);return x<p.x+a&&y<p.y+b&&p.x<x+w&&p.y<y+h})());for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(occ(i,j,o))return false;return true};
  const fitR=()=>{const r=cvs.getBoundingClientRect(),d=DPR();vw2=r.width;vh2=r.height;cvs.width=vw2*d;cvs.height=vh2*d;q=Math.min(vw2/(RW*48+RH*48+(vw2<vh2?-70:40)),vh2/((RW+RH)*24+HM+50));ox=vw2/2/q-(RW-RH)*24;oy=(vh2/q+HM-(RW+RH)*24)/2+6;return d};
- let D=fitR();const onR=()=>{if($('rm'))D=fitR();else removeEventListener('resize',onR)};addEventListener('resize',onR);
+ let D=fitR();const onR=()=>{if($('rm'))D=fitR();else removeEventListener('resize',onR)};addEventListener('resize',onR);try{const ro=new ResizeObserver(()=>{if(!$('rm'))return ro.disconnect();const r=cvs.getBoundingClientRect();if(Math.abs(r.width-vw2)>.5||Math.abs(r.height-vh2)>.5)D=fitR()});ro.observe(cvs)}catch(_){}
  const free2=(x,y)=>x>=0&&y>=0&&x<RW&&y<RH&&!occ(x,y);
  const dehors=()=>{if(!free2(Math.floor(hp[0]),Math.floor(hp[1]))){way=[];for(let r=0;r<8;r++)for(let y=0;y<RH;y++)for(let x=0;x<RW;x++)if(free2(x,y)&&Math.hypot(x+.5-hp[0],y+.5-hp[1])<r){hp=[x+.5,y+.5];return}}};dehors();
  const aller=(tx,ty)=>{const a=[Math.floor(hp[0]),Math.floor(hp[1])],Q=[a],fr={[a+'']:null};let e=null;while(Q.length){const p=Q.shift();if(p[0]==tx&&p[1]==ty){e=p;break}for(let d=0;d<4;d++){const n=[p[0]+DX[d],p[1]+DY[d]];if(!(n+''in fr)&&free2(...n)){fr[n+'']=p;Q.push(n)}}}if(!e)return;way=[];while(e){way.unshift([e[0]+.5,e[1]+.5]);e=fr[e+'']}way.shift()};
@@ -1108,12 +1118,12 @@ function chambre(rid){if(!maiP?.ok)return avecM(()=>chambre(rid));if(rid!=null)G
   const LA=ch.it.filter(o=>DF(o.k).go=='lumiere'),ON=LA.filter(o=>o.on!==0),al=Math.min(.78,(ch.nuit?.58:LA.length&&!ON.length?.32:0)+(act&&act.k=='dodo'?.22:0));
   if(al>0){nu.width=cvs.width;nu.height=cvs.height;const n=nu.getContext('2d');n.setTransform(D*q,0,0,D*q,0,0);n.translate(ox,oy);n.beginPath();[I(0,0,HM),I(RW,0,HM),I(RW,0,-14),I(RW,RH,-14),I(0,RH,-14),I(0,RH,HM)].forEach((p,i)=>i?n.lineTo(...p):n.moveTo(...p));n.closePath();n.fillStyle=`rgba(16,24,70,${al})`;n.fill();n.globalCompositeOperation='destination-out';for(const o of ON){const p=DF(o.k).m?(o.m?I(o.u,0,o.z):I(0,o.u,o.z)):I(o.x+.5,o.y+.5,70),R0=DF(o.k).m?150:240,g=n.createRadialGradient(p[0],p[1],10,p[0],p[1],R0);g.addColorStop(0,'rgba(0,0,0,.95)');g.addColorStop(1,'rgba(0,0,0,0)');n.fillStyle=g;n.fillRect(p[0]-R0,p[1]-R0,R0*2,R0*2)}c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(nu,0,0);c.restore()}
   if(act&&act.t&&now>act.t)fin();
-  if(sel&&$('ro')){const d=DF(sel.k);let p;if(d.m){p=sel.m?I(sel.u,0,sel.z+50):I(0,sel.u,sel.z+50)}else{const[w,h]=tail(sel);p=I(sel.x+w/2,sel.y+h/2,d.t)}const b=$('ro');b.style.transform=`translate(${Math.max(110,Math.min(vw2-110,(p[0]+ox)*q))}px,${Math.max(66,(p[1]+oy)*q)+cvs.offsetTop}px) translate(-50%,-100%)`}
+  if(sel&&$('ro')){const d=DF(sel.k);let p;if(d.m){p=sel.m?I(sel.u,0,sel.z+50):I(0,sel.u,sel.z+50)}else{const[w,h]=tail(sel);p=I(sel.x+w/2,sel.y+h/2,d.t)}const b=$('ro');if(b.dataset.fixe)return requestAnimationFrame(loop);b.style.transform=`translate(${Math.max(110,Math.min(vw2-110,(p[0]+ox)*q))}px,${Math.max(66,(p[1]+oy)*q)+cvs.offsetTop}px) translate(-50%,-100%)`}
   requestAnimationFrame(loop)};
  /* ---- gestes ---- */
  const pos=e=>{const r=cvs.getBoundingClientRect();return[(e.clientX-r.left)/q-ox,(e.clientY-r.top)/q-oy]},cas=([a,b])=>[(a/48+b/24)/2,(b/24-a/48)/2];
  const mur=([a,b])=>{const m=a>=0?1:0,u=Math.abs(a)/48;return{m,u,z:u*24-b}};
- const touche=p=>{for(const o of[...(deco?[]:NI),...ch.it].reverse()){const d=DF(o.k);if(d.m){const w=mur(p);if(w.m==o.m&&Math.abs(w.u-o.u)<.85&&Math.abs(w.z-o.z)<40)return o}else if(!d.flat){const[w,h]=tail(o),k=I(o.x+w/2,o.y+h/2);if(Math.abs(p[0]-k[0])<(w+h)*21&&p[1]<k[1]+(w+h)*11&&p[1]>k[1]-d.t+22)return o}}const t=cas(p);return ch.it.find(o=>{if(!DF(o.k).flat)return 0;const[w,h]=tail(o);return t[0]>=o.x&&t[1]>=o.y&&t[0]<o.x+w&&t[1]<o.y+h})};
+ const touche=p=>{let best=null,bd=1e9;for(const o of[...(deco?[]:NI),...ch.it]){const d=DF(o.k);if(d.m){const w=mur(p);if(w.m==o.m&&Math.abs(w.u-o.u)<1&&Math.abs(w.z-o.z)<52){const e=Math.abs(w.u-o.u)*40+Math.abs(w.z-o.z);if(e<bd){bd=e;best=o}}}else if(!d.flat){const[w,h]=tail(o),k=I(o.x+w/2,o.y+h/2),top=k[1]-(d.t||80)-14,bot=k[1]+(w+h)*13;if(Math.abs(p[0]-k[0])<(w+h)*26+6&&p[1]<bot&&p[1]>top){const e=Math.hypot(p[0]-k[0],(p[1]-(top+bot)/2)*.6)-(o.x+o.y)*2;if(e<bd){bd=e;best=o}}}}if(best)return best;const t=cas(p);return ch.it.find(o=>{if(!DF(o.k).flat)return 0;const[w,h]=tail(o);return t[0]>=o.x&&t[1]>=o.y&&t[0]<o.x+w&&t[1]<o.y+h})};
  const aide=()=>$('rm2')&&($('rm2').textContent=sel?(DF(sel.k).lum!=null?'Où dort '+DF(sel.k).n+' ? Touche une place.':'Fais-le glisser, ou touche où le mettre.'):deco?'Touche un objet pour le bouger.':'Touche les objets pour jouer !');
  const choisir=o=>{sel=o;$('ro').hidden=!o;aide();if(o){$('rT').hidden=!!DF(o.k).m||DF(o.k).lum!=null;$('rR').hidden=DF(o.k).lum!=null||!!DF(o.k).fixe}};
  /* pose au plus près de l'endroit voulu */
@@ -1346,7 +1356,7 @@ PB.lis=()=>{const q=tire('l'+G.an,LIS[G.an]),s={h:G.an<3?'Relis doucement.':'Rel
 /* le jeu choisit : maths et français alternent au hasard, sans jamais oublier un sujet.
    Le jeu tiré reste le même tant qu'il n'est pas fini : sortir ne permet pas d'en changer. */
 const puise=(cle,L)=>{const b=G.bag||(G.bag={});if(!b[cle]?.length)b[cle]=mix(L);return b[cle].pop()};
-const prochain=i=>{const p=G.pro||(G.pro=[]);const rv=G.rv||{},du=Object.keys(rv).filter(k=>rv[k]<=Date.now()&&!p.includes(k));if(!p[i]&&du.length){p[i]=du[0];save()}if(!p[i]){p[i]=puise('s'+i,['m','f'])=='m'?puise('k'+i,['m','+'])=='m'?'m':puise('x',['frites','sacs','bateaux','heure','parts']):puise('f',['lettres','filets','phrases','lis','mots','duo']);save()}return p[i]};
+const prochain=i=>{const p=G.pro||(G.pro=[]);const rv=G.rv||{},du=Object.keys(rv).filter(k=>rv[k]<=Date.now()&&!p.includes(k));if(!p[i]&&du.length){p[i]=du[0];save()}if(!p[i]){p[i]=puise('s'+i,['m','f'])=='m'?puise('k'+i,['m','+'])=='m'?'m':puise('x',['frites','sacs','bateaux','heure','parts','probleme','nombres','probleme']):puise('f',['lettres','filets','phrases','lis','mots','duo']);save()}return p[i]};
 const fait=i=>{if(G.pro)G.pro[i]=null};
 function jeu(i,back){const m=()=>{ret=back||null;[ponton,barque,marche][i]()};if(G.m<8)return m();const j=prochain(i);
  if(j=='m')return m();JC=j;if(j=='filets')return adapte(j,()=>filets(i,back))();if(j=='lettres'||j=='phrases')return adapte(j,()=>ordre(i,back,j=='lettres'))();
@@ -1427,7 +1437,8 @@ const DUO={1:IMG1,
 PB.duo=()=>{const d=tire('duo'+G.an,DUO[G.an]),K=d=>d[2]?'im':d[0].includes('(')?'v':d[0].slice(0,5),A=DUO[G.an].filter(e=>e[1]!=d[1]),k=K(d);return{q:d[0]||'Quel est ce mot ?',p:d[2]?[vue(d[2],100,88)]:null,v:d[1],w:[...mix(A.filter(d=>K(d)==k)),...mix(A.filter(d=>K(d)!=k))].map(d=>d[1]).slice(0,2),h:'Relis doucement.',s:'Choisir le bon mot'}};
 
 /* ---------- de nouveaux Lumis viennent se cacher sur l'île ---------- */
-function visiteur(){if(!pret()||tool!=null||nuit>.2||G.vis||(G.vt??-9)+2>tp()&&G.vt!=null)return;const M=manquants();if(!M.length)return;const H2=HID.map((h,i)=>[h,i]).filter(([h])=>fogAt(h.x,h.y)<0&&!lum0(h));if(!H2.length)return;G.vis={l:lumiIle(M),h:pick(H2)[1]};save();say('Basile',['Un nouveau Lumi se cache sur l’île !'])}
+function visiteur(){if(!pret()||tool!=null||nuit>.2||G.vis||(G.vt??-9)+4>tp()&&G.vt!=null||Math.random()<.5)return;const M=manquants();if(!M.length)return;const H2=HID.map((h,i)=>[h,i]).filter(([h])=>fogAt(h.x,h.y)<0&&!lum0(h));if(!H2.length)return;G.vis={l:lumiIle(M),h:pick(H2)[1],r:VIST};G.vt=tp();save();say('Basile',['Un Lumi est arrivé sur l’île !','Va vite le chercher avant qu’il reparte !'])}
+const VIST=120000;function visTemps(dt){const v=G.vis;if(!v||mode!='play'||!$('ov').hidden||!$('ask').hidden)return;v.r=(v.r??VIST)-dt;if(v.r<=0){const n=LUM[v.l].n;G.vis=null;G.vt=tp();save();say('Basile',[n+' est reparti'+(LUM[v.l].g=='f'?'e':'')+'…','Un autre Lumi viendra plus tard.'])}}
 
 /* ---------- l'album ---------- */
 function fiche(l){const e=equipe(),d=LUM[l],f=FAM[d.f];boite(d.n,d.id?Object.assign(new Image,{src:'cartes/'+d.id+'.webp',alt:d.n,className:'carte'}):clone(d.c),[...(d.id?[]:d.d?[d.d]:[]),f.p],[...(l===G.comp?[]:[['Viens avec moi !',()=>{const v=G.comp,o=G.ch?.it.find(o=>o.k==100+l);if(o)o.k=100+v;G.comp=l;walkers();beep(523,659,784);save();album()},'vert']]),...(e.includes(l)?[]:[['Dans l’équipe !',()=>{G.eq=[l,...(G.eq||[]).filter(x=>x!==l)].slice(0,2);beep(523,659);save();album()}]]),['Fermer']])}
@@ -1468,7 +1479,7 @@ function scene(titre,aide,o){screen(titre,0,`<canvas id="arc" tabindex="0" aria-
   etinc(x,y,n=12,k='#ffe27a'){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=50+Math.random()*170;S.PAR.push({x,y,u:Math.cos(a)*v,v:Math.sin(a)*v-50,t:0,d:450+Math.random()*350,k,r:2+Math.random()*4})}},
   finir(f,d=1500){if(S.fini)return;S.fini=1;setTimeout(()=>{if($('arc')===cvs){ret=null;leave0();f()}},d)}};
  const taille=()=>{const r=cvs.getBoundingClientRect();S.D=DPR();S.W=r.width;S.H=r.height;cvs.width=r.width*S.D;cvs.height=r.height*S.D;o.taille?.(S)};taille();
- const onR=()=>{if($('arc')===cvs)taille();else removeEventListener('resize',onR)};addEventListener('resize',onR);
+ const onR=()=>{if($('arc')===cvs)taille();else removeEventListener('resize',onR)};addEventListener('resize',onR);try{const ro=new ResizeObserver(()=>{if($('arc')!==cvs)return ro.disconnect();const r=cvs.getBoundingClientRect();if(Math.abs(r.width-S.W)>.5||Math.abs(r.height-S.H)>.5)taille()});ro.observe(cvs)}catch(_){}
  let g=null;const pos=e=>{const r=cvs.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
  cvs.onpointerdown=e=>{e.preventDefault();cvs.setPointerCapture?.(e.pointerId);const p=pos(e);if(o.appui)return o.appui(...p,S);g={p,m:0}};
  cvs.onpointermove=e=>{if(!g)return;const p=pos(e),dx=p[0]-g.p[0],dy=p[1]-g.p[1];if(Math.hypot(dx,dy)>(o.pas||26)){g.m=1;const d=Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0);g.p=p;o.glisse?.(d,S)}};
@@ -1504,7 +1515,7 @@ function defense(essai){if(!arcP?.ok)return avec(()=>defense(essai));const a=G.a
  const maison=r=>{r.x=r.fx=5;r.y=r.fy=7;r.t=1;r.mange=0};
  const fam=l=>l==null?0:LUM[l].f;
  const S=scene('La nuit des lapins','Le village, la nuit. Rallume les lanternes et évite les lapins.',{
-  taille(S){const h0=62,W=S.W,Hh=S.H-h0-10;pays=W>Hh*1.05;cw=pays?15:11;ch=pays?11:15;s=Math.min((W-16)/cw,(Hh-6)/ch,66);ox=(W-cw*s)/2;oy=h0+(Hh-ch*s)/2;
+  taille(S){const h0=62,W=S.W,Hh=S.H-h0-10;pays=W>Hh*1.05;cw=pays?15:11;ch=pays?11:15;s=Math.min((W-16)/(cw+.3),(Hh-6)/(ch+.7),66);ox=(W-cw*s)/2;oy=h0+(Hh-ch*s)/2+s*.35;
    fond=CV(W,S.H,c=>{plein(c,'q_d_l',W,S.H,.5,.6);rr(c,ox-6,oy-6,cw*s+12,ch*s+12,16,'#f0cd98cc',LN,4);for(let y=0;y<15;y++)for(let x=0;x<11;x++){const p=xy(x,y);if((x+y)%2&&ou(x,y)){c.fillStyle='#d9a76655';c.fillRect(p[0]-s/2,p[1]-s/2,s,s)}}
     /* les blocs : vrais bâtiments du village sur les grands, haies ailleurs */
     const B=[[1,1,2,2],[4,1,3,2],[8,1,2,2],[1,12,2,2],[4,12,3,2],[8,12,2,2]],K=G.bat.map(b=>b.k);for(let y=0;y<15;y++)for(let x=0;x<11;x++)if(!ou(x,y)&&!B.some(b=>x>=b[0]&&y>=b[1]&&x<b[0]+b[2]&&y<b[1]+b[3])){const p=xy(x,y);mid(c,'q_haie',p[0],p[1],s*1.06)}
@@ -1581,7 +1592,7 @@ function livraison(essai){const a=G.an,CO=7,LG=9,BUT=a<3?4:5,VI={1:.55,2:.65,3:.
  const rate=(S,t)=>{V--;beep(247,196,147);if(t=='Plouf !')plouf={x:ox+(H.x+.5)*s,y:oy+(H.y+.5)*s,t:S.t};S.etinc(ox+(H.x+.5)*s,oy+(H.y+.5)*s,14,t=='Plouf !'?'#bfefff':'#ffd75a');S.dire(t,1300);if(V<=0)return S.finir(()=>finJeu(2,essai,1,ok+(ok>1?' clients servis.':' client servi.')));Object.assign(H,{x:3,y:8,sx:3,sy:8,t:1});inv=700;chaud=CH};
  const va=(d)=>{if(H.t<1&&H.t<.6||S.fini)return;const bx=K[H.y]=='eau'&&d%2==0?Math.round(H.x):H.x,x=bx+X4[d],y=H.y+Y4[d];if(y<0||y>8)return;if(X4[d])H.reg=X4[d];const nx=K[y]=='eau'?Math.max(-.4,Math.min(CO-.6,x)):Math.max(0,Math.min(CO-1,Math.round(x)));H.sx=H.x;H.sy=H.y;H.x=d%2==0&&K[y]=='eau'&&K[H.y]=='eau'?H.x:nx;H.y=y;H.t=0;beep(392+(8-y)*30)};
  const S=scene('La livraison','Traverse les chemins et la rivière, puis donne les frites au client.',{
-  taille(S){s=Math.min(S.W/CO,(S.H-72)/LG,82);ox=(S.W-CO*s)/2;oy=64+(S.H-70-LG*s)/2;fond=CV(S.W,S.H,c=>{plein(c,'q_d_f',S.W,S.H,.5,.5);c.save();c.beginPath();c.roundRect(ox,oy,CO*s,LG*s,S.W-CO*s>20?16:0);c.clip();K.forEach((k,y)=>{if(k!='eau')bande(c,k=='herbe'?'q_t_herbe':'q_t_chemin',ox,oy+y*s,CO*s,s,y*s*1.7)});for(const y of[1,4,5,8])ln(c,[[ox,oy+y*s],[ox+CO*s,oy+y*s]],'#7a5a3466',3);c.restore()},S.D)},
+  taille(S){s=Math.min(S.W/CO,(S.H-72)/LG,82);ox=(S.W-CO*s)/2;oy=64+(S.H-70-LG*s)/2;fond=CV(S.W,S.H,c=>{plein(c,'q_d_f',S.W,S.H,.5,.5);c.save();c.beginPath();c.roundRect(ox,oy,CO*s,LG*s,S.W-CO*s>20?16:0);c.clip();K.forEach((k,y)=>{if(k!='eau')bande(c,k=='herbe'?'q_t_herbe':'q_t_chemin',ox,oy+y*s,CO*s,s,y*s*1.7)});for(let y=0;y<9;y++){c.fillStyle=K[y]=='eau'?'#0d4f7a40':'#5a3e2230';c.fillRect(ox,oy+(y+1)*s-s*.07,CO*s,s*.07)}for(const y of[1,4,5,8])ln(c,[[ox,oy+y*s],[ox+CO*s,oy+y*s]],'#7a5a3466',3);c.restore()},S.D)},
   glisse(d){va(d)},tape(x,y){const dx=x-(ox+(H.x+.5)*s),dy=y-(oy+(H.y+.5)*s);va(Math.abs(dx)>Math.abs(dy)*1.1&&Math.abs(dx)>s*.5?(dx>0?1:3):dy>s*.6?2:0)},touche(e,d){if(d!=null){if(!e.repeat)va(d);return 1}if(e.key==' '){va(0);return 1}},
   maj(dt,S){if(inv>0)inv-=dt;if(H.y<8&&(chaud-=dt)<=0)return rate(S,'Les frites sont froides !');if(H.t<1)H.t=Math.min(1,H.t+dt/140);for(const q of LA)if(q)q.L=q.L.map(u=>u+q.v*dt/1000);const q=LA[H.y];
    if(q&&q.k=='eau'&&H.t>=1){const b=q.L.find(u=>{const x=X(q,u);return H.x+.5>x+.02&&H.x+.5<x+q.l-.02});if(b==null)return rate(S,'Plouf !');H.x+=q.v*dt/1000;H.sx=H.x;if(H.x<-.7||H.x>CO-.3)return rate(S,'Plouf !')}
@@ -1591,7 +1602,7 @@ function livraison(essai){const a=G.an,CO=7,LG=9,BUT=a<3?4:5,VI={1:.55,2:.65,3:.
    /* clients et friterie */
    const A=oy+s*.92;for(let i=0;i<CO;i++)if(i!=cl&&i%2)kimg(c,'fleurs',ox+(i+.5)*s,A,s*.4/KM.fleurs.h);const bx=ox+(cl+.5)*s;pied(c,'q_k'+(ok%3+1),bx,A,s*.88);const haut=()=>{if(H.y>0)mid(c,'q_fl',bx,A-s*1.05-Math.abs(Math.sin(now/250))*5,s*.42)};
    const f=vueBat2(2);c.drawImage(f,ox+3.5*s-s*1.95,oy+8*s-s*.25,s*1.35,s*1.22);
-   const E=[];LA.forEach((q,y)=>{if(!q)return;const Y=oy+(y+1)*s-s*.14;q.L.forEach(u=>{const x=ox+X(q,u)*s;if(x>ox+CO*s||x+q.l*s<ox)return;if(q.k=='eau'){c.drawImage(IM.q_tronc,x,Y-s*.64,q.l*s,s*.72)}else E.push([y,()=>{c.save();c.translate(x+q.l*s/2,Y+s*.04);if(q.k=='crabe')pied(c,'q_crabe',0,-Math.abs(Math.sin(now/130+u))*3,s*.62);else pied(c,'q_'+q.k,0,q.k=='mouton'?-Math.abs(Math.sin(now/110+u))*s*.06:0,s*(q.k=='mouton'?.84:.8),q.v<0);c.restore()}])})});
+   const E=[];LA.forEach((q,y)=>{if(!q)return;const Y=oy+(y+1)*s-s*.14;q.L.forEach(u=>{const x=ox+X(q,u)*s;if(x>ox+CO*s||x+q.l*s<ox)return;if(q.k=='eau'){el(c,x+q.l*s/2,Y-s*.06,q.l*s*.5,s*.12,'#0a3d5c44');c.drawImage(IM.q_tronc,x,Y-s*.64,q.l*s,s*.72)}else E.push([y,()=>{c.save();c.translate(x+q.l*s/2,Y+s*.04);el(c,0,0,q.l*s*.42,s*.1,'#1d2b4438');if(q.k=='crabe')pied(c,'q_crabe',0,-Math.abs(Math.sin(now/130+u))*3,s*.62);else pied(c,'q_'+q.k,0,q.k=='mouton'?-Math.abs(Math.sin(now/110+u))*s*.06:0,s*(q.k=='mouton'?.84:.8),q.v<0);c.restore()}])})});
    E.push([H.y+.1,()=>{if(inv>0&&(now/90|0)%2)return;const t=H.t,x=ox+(H.sx+(H.x-H.sx)*t+.5)*s,y=oy+(H.sy+(H.y-H.sy)*t+.9)*s-Math.sin(t*3.14)*s*.3;el(c,x,oy+(H.sy+(H.y-H.sy)*t+.9)*s,s*.24,s*.08,'#1d2b4433');perso(c,x,y,s*1.02,{g:H.reg<0,w:t<1?t*6:0});mid(c,'q_frites',x+H.reg*s*.3,y-s*.42,s*.46)}]);E.sort((a,b)=>a[0]-b[0]).forEach(e=>e[1]());
    if(plouf){const u=(S.t-plouf.t)/650;if(u<1){c.globalAlpha=1-u*u;mid(c,'q_plouf',plouf.x,plouf.y-s*.1,s*(.8+u*.5));c.globalAlpha=1}}c.restore();haut();if(S.W-CO*s>20)rr(c,ox,oy,CO*s,LG*s,16,0,LN,4);barre(c,S);vies(c,V,28,31);mid(c,'q_frites',128,31,38);texte(c,ok+'/'+BUT,166,32,22);{const w=Math.min(150,S.W-320),u=chaud/CH;if(w>40){rr(c,212,22,w,18,9,'#102947','#fff6df',2);rr(c,214,24,(w-4)*u,14,7,u>.5?'#ffb03c':u>.25?'#ff8a3c':'#9fc6e8')}}}});
  S.dire('Traverse et trouve le client !',2600);if(window.__t)expo(S,{va,HERO:H,LANE:LA,X,K,get cl(){return cl},get ok(){return ok},vies:()=>V})}
@@ -1824,7 +1835,7 @@ function livres(essai){let lv=0,G2,P,B,Tg,pas=0,tot=0,s=50,ox=0,oy=0,att=0,T=0,h
  const mur=(x,y)=>G2[y]?.[x]=='#',liv=(x,y)=>B.findIndex(b=>b[0]==x&&b[1]==y),cib=(x,y)=>Tg.some(t=>t[0]==x&&t[1]==y);
  const va=(d,S)=>{if(att)return;const x=P[0]+X4[d],y=P[1]+Y4[d];if(mur(x,y))return nope();const i=liv(x,y);if(i>=0){const u=x+X4[d],v=y+Y4[d];if(mur(u,v)||liv(u,v)>=0)return nope();hist.push([[...P],B.map(b=>[...b])]);B[i]=[u,v];beep(330,392)}else hist.push([[...P],B.map(b=>[...b])]);P=[x,y];pas++;tot++;
   if(B.every(b=>cib(...b))){lv++;yes();S.flash=.6;att=1;S.dire(lv<RAYONS.length?'Rangé ! Au suivant.':'Tous les livres sont rangés !',1400);setTimeout(()=>{att=0;if(lv>=RAYONS.length)S.finir(()=>finJeu(7,essai,tot<75?3:tot<110?2:1,'Cinq étagères rangées en '+tot+' pas !'),300);else{charge();taille(S)}},1100)}};
- const taille=S=>{const W=G2[0].length,H=G2.length;s=Math.min((S.W-20)/W,(S.H-170)/H,84);ox=(S.W-W*s)/2;oy=72+(S.H-150-H*s)/2};
+ const taille=S=>{const W=G2[0].length,H=G2.length;s=Math.min((S.W-20)/W,(S.H-170)/(H+.5),84);ox=(S.W-W*s)/2;oy=72+s*.5+(S.H-150-(H+.5)*s)/2};
  const S=scene('Les livres','Pousse les livres sur les étoiles.',{bas:'<div class="cmd" id="cmd"><button aria-label="Annuler"><img alt="" src="'+KIT.q_fg+'"></button><button aria-label="Recommencer"><img alt="" src="'+KIT.q_fr+'"></button></div>',
   taille,glisse(d,S){va(d,S)},tape(x,y,S){const i=Math.floor((x-ox)/s)-P[0],j=Math.floor((y-oy)/s)-P[1];if(Math.abs(i)+Math.abs(j)==1)va(i?(i>0?1:3):(j>0?2:0),S);else if(i||j)va(Math.abs(i)>Math.abs(j)?(i>0?1:3):(j>0?2:0),S)},touche(e,d,S){if(d!=null){va(d,S);return 1}},
   maj(dt){T+=dt},
@@ -1865,6 +1876,253 @@ Object.assign(NOTION,{potager:'Le potager',recette:'Les recettes',calcul:'Le cal
 const EDUB={3:['potager','Compte et partage les légumes !',1],4:['recette','Recettes et parts de gâteau !',2],5:['calcul','Calcule avec la maîtresse !',0],7:['livre','Lis et trouve la bonne réponse !',1]};
 function eduB(k){const[j,t,i]=EDUB[k];speak(BAT[k].n+'. '+t+' C’est gratuit.');boite(BAT[k].n,vueBat(k),[t,'Gratuit ! Tu gagnes des '+['bûches','coquillages','pièces'][i]+'.'],[['Jouer !',()=>{JC=j;question(NOTION[j],adapte(j,PB[j]),j=='livre'?2:3,(ok,f)=>{faute=f||0;gagneF(i,null)},null)},'vert'],['Sortir',null,'sort']])}
 [3,4,5,7].forEach(k=>delete JEU[k]);
+/* ---------- glisser les rangées d'objets au doigt ---------- */
+{let g=null;const SEL='#cards,#rc,.ray';
+ addEventListener('pointerdown',e=>{const el=e.target.closest?.(SEL);if(!el||el.scrollWidth<=el.clientWidth+2)return;g={el,x:e.clientX,y:e.clientY,s:el.scrollLeft,m:0,v:0,t:performance.now(),lx:e.clientX}},true);
+ addEventListener('pointermove',e=>{if(!g)return;const dx=e.clientX-g.x;if(!g.m&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(e.clientY-g.y))g.m=1;if(g.m){g.el.scrollLeft=g.s-dx;const n=performance.now();g.v=(e.clientX-g.lx)/Math.max(1,n-g.t);g.t=n;g.lx=e.clientX}},true);
+ addEventListener('pointerup',()=>{if(!g)return;const d=g;g=null;if(!d.m)return;let v=d.v*16;const f=()=>{if(Math.abs(v)<.4)return;d.el.scrollLeft-=v;v*=.93;requestAnimationFrame(f)};f();const k=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',k,{capture:true,once:true});setTimeout(()=>removeEventListener('click',k,true),80)},true);
+ addEventListener('pointercancel',()=>{g=null},true)}
+/* ---------- plus de variété : des mots, des phrases et des calculs fabriqués par le jeu ---------- */
+/* évite de reposer une question vue il y a peu */
+const VU=[];const frais=f=>{let q;for(let i=0;i<12;i++){q=f();const k=(q.q||'')+'|'+q.v;if(!VU.includes(k)){VU.push(k);if(VU.length>40)VU.shift();break}}return q};
+const voy=t=>/^[aeéèêiîoôuœ]/i.test(t);
+const w3=(v,L)=>[...new Set(L.filter(x=>x!==v&&x!=null&&x!==''))];
+/* les mots qui ont une image : clé, mot, genre */
+const IMV='i0 pomme f,i1 poire f,i3 chou m,i4 tomate f,i5 fromage m,i6 poisson m,i7 crevette f,pain pain m,croissant croissant m,tarte tarte f,gaufre gaufre f,citrouille citrouille f,sapin sapin m,pommier pommier m,buisson buisson m,rocher rocher m,caisse caisse f,voilier bateau m,barque barque f,mouette mouette f,crabe crabe m,lanterne lanterne f,etoile étoile f,tonneau tonneau m,banc banc m,lampe lampadaire m,bouee bouée f,coffre coffre m,xm3 maison f,xw3 moulin m,panneau panneau m'.split(',').map(t=>{const[k,n,g]=t.split(' ');return{k,n,g}});
+const unU=o=>(o.g=='f'?'une ':'un ')+o.n;
+/* les personnages : nom, genre */
+const GENS=[['Basile','m'],['Maïté','f'],['Gust','m'],['Odile','f'],['Kartié','f'],['Duplo','m']];
+const ilE=p=>p[1]=='f'?'elle':'il';
+
+/* ---- conjugaison : présent, imparfait, futur, conditionnel, subjonctif, passé simple, participe ---- */
+const TERM={pres:['e','es','e','ons','ez','ent'],imp:['ais','ais','ait','ions','iez','aient'],fut:['ai','as','a','ons','ez','ont'],subj:['e','es','e','ions','iez','ent']};
+/* irréguliers : présent, radical de l'imparfait, radical du futur, subjonctif, passé simple (il, ils), participe, auxiliaire être */
+const VB={être:['suis es est sommes êtes sont','ét','ser','sois sois soit soyons soyez soient','fut furent','été'],
+ avoir:['ai as a avons avez ont','av','aur','aie aies ait ayons ayez aient','eut eurent','eu'],
+ aller:['vais vas va allons allez vont','all','ir','aille ailles aille allions alliez aillent','alla allèrent','allé',1],
+ faire:['fais fais fait faisons faites font','fais','fer','fasse fasses fasse fassions fassiez fassent','fit firent','fait'],
+ prendre:['prends prends prend prenons prenez prennent','pren','prendr','prenne prennes prenne prenions preniez prennent','prit prirent','pris'],
+ venir:['viens viens vient venons venez viennent','ven','viendr','vienne viennes vienne venions veniez viennent','vint vinrent','venu',1],
+ pouvoir:['peux peux peut pouvons pouvez peuvent','pouv','pourr','puisse puisses puisse puissions puissiez puissent','put purent','pu'],
+ voir:['vois vois voit voyons voyez voient','voy','verr','voie voies voie voyions voyiez voient','vit virent','vu'],
+ partir:['pars pars part partons partez partent','part','partir','parte partes parte partions partiez partent','partit partirent','parti',1],
+ dire:['dis dis dit disons dites disent','dis','dir','dise dises dise disions disiez disent','dit dirent','dit'],
+ mettre:['mets mets met mettons mettez mettent','mett','mettr','mette mettes mette mettions mettiez mettent','mit mirent','mis'],
+ vouloir:['veux veux veut voulons voulez veulent','voul','voudr','veuille veuilles veuille voulions vouliez veuillent','voulut voulurent','voulu'],
+ lire:['lis lis lit lisons lisez lisent','lis','lir','lise lises lise lisions lisiez lisent','lut lurent','lu']};
+const IR=['finir','choisir','grandir','remplir','bâtir'];
+function conj(v,t,p){const X=VB[v];
+ if(t=='pp')return X?X[5]:IR.includes(v)?v.slice(0,-1):v.slice(0,-2)+'é';
+ if(X){if(t=='pres')return X[0].split(' ')[p];if(t=='subj')return X[3].split(' ')[p];if(t=='ps')return X[4].split(' ')[p<3?0:1];if(t=='imp')return X[1]+TERM.imp[p];if(t=='fut')return X[2]+TERM.fut[p];return X[2]+TERM.imp[p]}
+ const r=v.slice(0,-2),ir=IR.includes(v),g=e=>r+(!ir&&/g$/.test(r)&&/^[ao]/.test(e)?'e':'')+e;
+ if(t=='pres')return ir?r+['is','is','it','issons','issez','issent'][p]:g(TERM.pres[p]);
+ if(t=='imp')return ir?r+'iss'+TERM.imp[p]:g(TERM.imp[p]);if(t=='fut')return v+TERM.fut[p];if(t=='cond')return v+TERM.imp[p];
+ if(t=='subj')return r+(ir?'iss':'')+TERM.subj[p];return ir?r+(p<3?'it':'irent'):p<3?g('a'):r+'èrent'}
+/* passé composé, accordé avec le sujet quand l'auxiliaire est être */
+const etreV=v=>!!VB[v]?.[6];
+const pc=(v,p,g)=>conj(etreV(v)?'être':'avoir','pres',p)+' '+conj(v,'pp')+(etreV(v)?(g=='f'?'e':'')+(p>2?'s':''):'');
+const fv=(v,t,p,g)=>t=='pc'?pc(v,p,g):conj(v,t,p);
+/* compléments qui vont avec chaque verbe */
+const CPL={jouer:['au ballon','sur la plage','aux cartes'],chanter:['une chanson','très fort','sous la pluie'],manger:['une pomme','des frites','du pain'],regarder:['la mer','les étoiles','le phare'],porter:['un sac','les planches','un panier'],ranger:['la cabane','les outils','le bateau'],nager:['dans le lagon','près du ponton','très vite'],réparer:['la barque','le ponton','le toit'],dessiner:['un bateau','une maison','le phare'],ramasser:['des coquillages','du bois','des pommes'],écouter:['la radio','les mouettes','une histoire'],aimer:['les frites','la mer','les gaufres'],danser:['sur la place','avec Tiktak','toute la nuit'],
+ finir:['le puzzle','le travail','le gâteau'],choisir:['un livre','une glace','un bonnet'],remplir:['le seau','le panier','la caisse'],bâtir:['une cabane','un mur','un château de sable'],grandir:['vite','chaque année','très vite'],
+ être:['au marché','sur la plage','dans la maison'],avoir:['un vélo','un chapeau','un ballon'],aller:['au marché','à la plage','au phare'],faire:['un gâteau','du vélo','une promenade'],prendre:['le bateau','une photo','le train'],venir:['à la fête','au port','au marché'],pouvoir:['venir','nager','jouer dehors'],voir:['le phare','un dauphin','la lune'],partir:['en mer','à l’école','en vacances'],dire:['bonjour','merci','la vérité'],mettre:['un bonnet','la table','des bottes'],vouloir:['une glace','jouer','partir'],lire:['un livre','une histoire','le journal']};
+const VER1='jouer chanter manger regarder porter ranger nager réparer dessiner ramasser écouter aimer danser finir choisir remplir bâtir'.split(' ');
+const VERI='être avoir aller faire prendre venir pouvoir voir partir dire mettre vouloir lire'.split(' ');
+const VER=[...VER1,...VERI];
+/* sujets : texte, personne, genre */
+const PRO=[['je',0],['tu',1],['il',2,'m'],['elle',2,'f'],['nous',3],['vous',4],['ils',5,'m'],['elles',5,'f']];
+const SUJN=[...GENS.map(([n,g])=>[n,2,g]),['les enfants',5,'m'],['les loutres',5,'f'],['Basile et Gust',5,'m'],['Maïté et Odile',5,'f'],['les Lumis',5,'m']];
+const sv=(s,f)=>s[0]=='je'&&voy(f)?'j’'+f:s[0]+' '+f;
+const que=s=>voy(s[0])?'qu’'+s[0]:'que '+s[0];
+const ADV={pres:['','Aujourd’hui, ','En ce moment, '],imp:['Avant, ','Autrefois, '],fut:['Demain, ','Bientôt, ','L’an prochain, '],pc:['Hier, ','Ce matin, '],cond:['Avec plus de temps, ','S’il faisait beau, '],ps:['Ce jour-là, ','Soudain, ']};
+/* une conjugaison à trouver : sujet, temps, réponse et deux erreurs proches */
+function qConj(T,VL=VER){const t=pick(T),v=pick(VL);let s=pick(t=='ps'||(t=='pc'&&etreV(v))?SUJN:Math.random()<.6?PRO:SUJN);
+ if(s[0]=='je'&&voy(fv(v,t,0)))s=PRO[1];const p=s[1],g=s[2],a=fv(v,t,p,g);
+ const o=[0,1,2,3,4,5].filter(k=>k!=p).map(k=>fv(v,t,k,g)),u=['pres','imp','fut','cond','pc'].filter(x=>x!=t).map(x=>fv(v,x,p,g));
+ const w=w3(a,[...mix(o.filter(x=>x.slice(0,3)==a.slice(0,3))),...mix(u),...o]).slice(0,2);
+ return{q:capI((t=='subj'?'Il faut '+que(s):pick(ADV[t])+s[0])+' … ('+v+')'),v:a,w,s:'Conjuguer'}}
+
+/* ---- mots : pluriels, féminins, contraires, synonymes, familles ---- */
+const PLU='cheval chevaux m,journal journaux m,animal animaux m,bateau bateaux m,oiseau oiseaux m,château châteaux m,gâteau gâteaux m,chapeau chapeaux m,jeu jeux m,feu feux m,bijou bijoux m,caillou cailloux m,chou choux m,genou genoux m,hibou hiboux m,clou clous m,trou trous m,nez nez m,souris souris f,bras bras m,prix prix m,noix noix f,crabe crabes m,pomme pommes f,travail travaux m,festival festivals m,œil yeux m,pneu pneus m,sac sacs m,fleur fleurs f,voilier voiliers m,tuyau tuyaux m,rideau rideaux m,lapin lapins m,maison maisons f,canal canaux m,cheveu cheveux m,jouet jouets m'.split(',').map(t=>t.split(' '));
+const FEM='roi reine,lion lionne,boulanger boulangère,chanteur chanteuse,acteur actrice,directeur directrice,ami amie,voisin voisine,cousin cousine,marchand marchande,pêcheur pêcheuse,coiffeur coiffeuse,danseur danseuse,chat chatte,chien chienne,loup louve,cheval jument,coq poule,frère sœur,oncle tante,prince princesse,maître maîtresse,champion championne,fermier fermière,infirmier infirmière,musicien musicienne,magicien magicienne,héros héroïne,instituteur institutrice,garçon fille'.split(',').map(t=>t.split(' '));
+const CTR='grand petit,chaud froid,jour nuit,haut bas,ouvert fermé,gentil méchant,propre sale,content triste,vide plein,lourd léger,long court,jeune vieux,rapide lent,facile difficile,monter descendre,entrer sortir,allumer éteindre,gagner perdre,acheter vendre,rire pleurer,dedans dehors,avant après,devant derrière,toujours jamais,beaucoup peu,mouillé sec,clair sombre,fort faible,riche pauvre,large étroit,poli impoli,début fin,ami ennemi,courageux peureux,ancien moderne,sucré salé,premier dernier,remplir vider,ajouter enlever,oublier retenir,doux rugueux,lever baisser,s’endormir se réveiller,sourire grimacer,dur mou'.split(',').map(t=>{const i=t.lastIndexOf(' '),j=t.indexOf(' ');return t.startsWith('s’')||t.includes(' se ')?[t.slice(0,t.indexOf(' se ')),t.slice(t.indexOf(' se ')+1)]:[t.slice(0,j),t.slice(j+1)]});
+const SYN='casser briser,peur crainte,commencer débuter,immense gigantesque,habitation logement,joli beau,content heureux,bateau navire,regarder observer,finir terminer,crier hurler,triste malheureux,effrayer terrifier,étrange bizarre,cadeau présent,chemin sentier,docteur médecin,vélo bicyclette,faute erreur,calme tranquille,gentil aimable,malin rusé,aider secourir,trouver découvrir,réparer arranger,rapide véloce,maison demeure,parler bavarder,vite rapidement,sale crasseux,peureux craintif,brave courageux'.split(',').map(t=>t.split(' '));
+const FAMV='arriver arrivée,construire construction,détruire destruction,protéger protection,découvrir découverte,partir départ,nager natation,chanter chanson,danser danse,jardiner jardinage,laver lavage,réparer réparation,inventer invention,sauter saut,lire lecture,écrire écriture,dessiner dessin,peindre peinture,courir course,choisir choix,commencer commencement,payer paiement,vendre vente,acheter achat,nettoyer nettoyage,ranger rangement,ouvrir ouverture,fermer fermeture,mélanger mélange,pêcher pêche,voler vol,crier cri'.split(',').map(t=>t.split(' '));
+const qMot=(L,f,o)=>{const[a,b]=pick(L);return{q:f(a),v:b,w:w3(b,mix(L.map(x=>x[1]))).slice(0,2),...o}};
+const pl1=n=>PLU.find(x=>x[0]==n)?.[1]||(n.endsWith('eau')?n+'x':n+'s');
+const low=t=>/^(Le|La|Les|Mon) /.test(t)?t[0].toLowerCase()+t.slice(1):t,qe=n=>voy(n)?'qu’'+n:'que '+n;
+const qPlu=()=>{const[n,p,g]=pick(PLU);const fx=[n+'s',n+'x',n.endsWith('al')?n.slice(0,-2)+'aux':n.endsWith('ail')?n.slice(0,-3)+'aux':n+'es',n.endsWith('aux')?n:n.replace(/(.)$/,'$1s')];return{q:(g=='f'?'une ':'un ')+n+', des … ?',v:p,w:w3(p,mix(fx)).slice(0,2),s:'Le pluriel'}};
+const qFem=()=>{const[m,f]=pick(FEM);return{q:'un '+m+', une … ?',v:f,w:w3(f,mix([m+'e',m+'esse',m.replace(/eur$/,'euse'),m.replace(/eur$/,'rice'),m+'ne'])).slice(0,2),s:'Le féminin'}};
+const qCtr=n=>qMot(CTR.slice(0,n),a=>`Le contraire de « ${a} » ?`,{s:'Les contraires'});
+const qSyn=()=>{const[a,b]=pick(SYN),c=CTR.find(x=>x[0]==a||x[1]==a);return{q:`Même sens que « ${a} » ?`,v:b,w:w3(b,[...(c?[c[0]==a?c[1]:c[0]]:[]),...mix(SYN.map(x=>x[1]))]).slice(0,2),s:'Les synonymes'}};
+const qFam=()=>qMot(FAMV,a=>`Le nom de « ${a} » ?`,{s:'Familles de mots'});
+const qImg=()=>{const o=pick(IMV),A=mix(IMV.filter(x=>x!==o));return{q:'Quel est ce mot ?',p:[vue(o.k,100,88)],v:o.n,w:[A[0].n,A[1].n],s:'Lire des mots'}};
+/* le mot juste : la moitié des questions vient de la liste d'origine, l'autre est fabriquée */
+const duo0=PB.duo;
+const fixW=q=>{const t=q.q,v=q.v;let m;const allF=x=>[...new Set(['pres','imp','fut','cond','subj'].flatMap(t=>[0,1,2,3,4,5].map(p=>conj(x,t,p))))];
+ if((m=t.match(/^un (.+), des … \?$/)))q.w=w3(v,[m[1],m[1]+'s',m[1]+'x',v.replace(/x$/,'s')]).slice(0,2);
+ else if((m=t.match(/^un (.+), une … \?$/)))q.w=w3(v,[m[1]+'e',m[1]+'esse',m[1]+'ne',...mix(FEM.map(f=>f[1]))]).slice(0,2);
+ else if((m=t.match(/\(([a-zéèêâîôûç]+)\)$/))&&(VER.includes(m[1])||/er$/.test(m[1]))){const F=allF(m[1]).filter(x=>x!=v);q.w=w3(v,[...mix(F.filter(x=>x.slice(0,3)==v.slice(0,3))),...mix(F)]).slice(0,2)}
+ else if(/^Le contraire/.test(t))q.w=w3(v,mix(CTR.map(x=>x[1]))).slice(0,2);else if(/^Même sens/.test(t))q.w=w3(v,mix(SYN.map(x=>x[1]))).slice(0,2);else if(/^Le nom de/.test(t))q.w=w3(v,mix(FAMV.map(x=>x[1]))).slice(0,2);return q};
+PB.duo=()=>{const a=G.an;if(Math.random()<.3)return fixW(duo0());const L={1:[qImg],2:[qImg,()=>qCtr(14),qPlu,qFem],3:[qPlu,qFem,()=>qCtr(30),()=>qConj(['pres'],[...VER1,'être','avoir','aller','faire'])],4:[qPlu,qFem,()=>qCtr(45),qSyn,qFam,()=>qConj(['pres','fut','imp'])],5:[qSyn,qFam,()=>qCtr(45),()=>qConj(['fut','imp','pc'])],6:[qSyn,qFam,()=>qConj(['cond','subj','ps','pc'])]}[a];
+ return{h:'Relis doucement.',s:'Choisir le bon mot',...frais(()=>pick(L)())}};
+
+/* ---- accords : le nom et l'adjectif ---- */
+const ADJ={petit:'petit petite petits petites',grand:'grand grande grands grandes',joli:'joli jolie jolis jolies',blanc:'blanc blanche blancs blanches',noir:'noir noire noirs noires',vert:'vert verte verts vertes',rond:'rond ronde ronds rondes',gros:'gros grosse gros grosses',beau:'beau belle beaux belles',lourd:'lourd lourde lourds lourdes',content:'content contente contents contentes',gentil:'gentil gentille gentils gentilles',heureux:'heureux heureuse heureux heureuses',neuf:'neuf neuve neufs neuves',rouge:'rouge rouge rouges rouges'};
+const ACC='maison maisons f petit grand joli blanc neuf,barque barques f petit vert neuf lourd,lanterne lanternes f petit rond joli rouge,caisse caisses f lourd gros petit,bateau bateaux m grand blanc vert neuf,coffre coffres m lourd gros petit,rocher rochers m gros noir rond,ballon ballons m rond petit vert rouge,mouette mouettes f blanc petit content,crabe crabes m petit rouge content,loutre loutres f content gentil heureux,chat chats m noir gentil gros,poule poules f blanc gros content,étoile étoiles f petit blanc joli'.split(',').map(t=>t.split(' '));
+function qAcc(){const[n,pl,g,...A]=pick(ACC),a=pick(A),F=ADJ[a].split(' '),P=Math.random()<.5,i=(g=='f'?1:0)+(P?2:0);
+ const t=P?`Les ${pl} sont _.`:(voy(n)?'L’'+n:(g=='f'?'La ':'Le ')+n)+' est _.';return[t,F[i],0,...w3(F[i],[...mix(F),...mix(Object.values(ADJ).map(x=>x.split(' ')[i]))]).slice(0,2)]}
+/* les homophones */
+const HOM4=[['Lou _ un nouveau vélo.','a','à','as'],['Il va _ la plage.','à','a','as'],['Elle _ faim.','a','à','as'],['Maïté _ réparé le ponton.','a','à','as'],['C’est la barque _ Gust.','à','a','as'],['Le phare _ allumé.','est','et','ai'],['Basile _ Odile jouent.','et','est','ai'],['La mer _ calme.','est','et','ai'],['Je prends du pain _ du fromage.','et','est','ai'],['Les crabes _ rouges.','sont','son','sons'],['Il range _ bateau.','son','sont','sons'],['Elles _ au marché.','sont','son','sons'],['Elle cherche _ bonnet.','son','sont','sons'],['Ce soir, _ mange des frites.','on','ont','onts'],['Ils _ faim.','ont','on','onts'],['Les Lumis _ trouvé un coffre.','ont','on','onts'],['Demain, _ part en mer.','on','ont','onts']];
+const HOM5=[...HOM4,['_ est la lanterne ?','Où','Ou','Houx'],['Tu veux une pomme _ une poire ?','ou','où','houx'],['Je sais _ se cache Tiktak.','où','ou','houx'],['Basile range _ outils.','ses','ces','c’est'],['Regarde _ étoiles !','ces','ses','c’est'],['Odile vend _ légumes.','ses','ces','c’est'],['Il _ lave les mains.','se','ce','ceux'],['Elles _ promènent sur la plage.','se','ce','ceux'],['J’aime _ livre.','ce','se','ceux'],['_ mon ami.','C’est','S’est','Ses'],['Il _ caché sous le lit.','s’est','c’est','ses'],['Elle _ réveillée tôt.','s’est','c’est','ses'],['Ils rangent _ jouets.','leurs','leur','l’heure'],['Je _ donne du pain.','leur','leurs','l’heure'],['Je cherche _ bottes.','mes','mais','met'],['Il fait froid, _ il sort.','mais','mes','met'],['Elle _ son manteau.','met','mes','mais'],['Il _ venir demain.','peut','peu','peux'],['Il reste un _ de pain.','peu','peut','peux']];
+/* -er ou -é : « il va manger », « il a mangé » */
+function qEr(){const v=pick(VER1.filter(v=>!IR.includes(v))),s=pick(SUJN.filter(n=>n[1]==2)),c=pick(CPL[v]),inf=v,pp=conj(v,'pp'),ez=v.slice(0,-2)+'ez';
+ return Math.random()<.5?[`${s[0]} va _ ${c}.`,inf,0,pp,ez]:[`${s[0]} a _ ${c}.`,pp,0,inf,ez]}
+/* participe avec avoir : « les planches qu'elle a réparées » */
+const PPA={réparer:['barques f','lanternes f','bateaux m','cabanes f'],ramasser:['pommes f','coquillages m','planches f'],porter:['caisses f','paniers m','planches f'],ranger:['outils m','caisses f','paniers m'],dessiner:['bateaux m','cabanes f','lanternes f'],laver:['barques f','bateaux m','paniers m']};
+function qPPA(){const v=pick(Object.keys(PPA)),[n,g]=pick(PPA[v]).split(' '),s=pick(GENS),pp=v.slice(0,-2)+'é',a=pp+(g=='f'?'es':'s');return[`Les ${n} que ${s[0]} a _`,a,0,...w3(a,mix([pp,pp+'s',pp+'es',pp+'e',v])).slice(0,2)]}
+/* une phrase avec un verbe à conjuguer */
+function qPhr(T){const t=pick(T),v=pick(VER),s=pick(t=='ps'||t=='pc'||t=='cond'?SUJN:[...SUJN,...PRO.filter(p=>p[0]!='je')]),a=fv(v,t,s[1],s[2]),c=pick(CPL[v]);
+ const deb=t=='subj'?'Il faut '+que(s):t=='cond'?`Si ${s[0]} ${conj('pouvoir','imp',s[1])}, ${s[1]==2?ilE([0,s[2]]):s[1]==5?(s[2]=='f'?'elles':'ils'):s[0]}`:pick(ADV[t])+s[0];
+ const u=['pres','imp','fut','cond','subj'].filter(x=>x!=t).map(x=>fv(v,x,s[1],s[2]));return[capI(deb)+' _ '+c+'.',a,0,...w3(a,mix(u)).slice(0,2)]}
+/* plus de mots à compléter, avec image, pour les deux premières années */
+const MOT1=[['une t_rte','a','tarte','o','i'],['un r_cher','o','rocher','a','i'],['un c_ffre','o','coffre','a','i'],['une b_rque','a','barque','o','u'],['un sa_in','p','sapin','b','d'],['une _omme','p','i0','b','d'],['une _ouée','b','bouee','p','d'],['une ca_sse','i','caisse','a','o'],['un ba_c','n','banc','m','r'],['un mou_in','l','xw3','r','n'],['une _oire','p','i1','b','t'],['un _rabe','c','crabe','g','t']];
+const MOT2=[['un ro_er','ch','rocher','j','g'],['un p_neau','an','panneau','en','on'],['un t_neau','on','tonneau','an','ou'],['une m_ette','ou','mouette','o','oi'],['une c_sse','ai','caisse','è','é'],['une b_ée','ou','bouee','o','u'],['une citr_ille','ou','citrouille','o','u'],['un cr_ssant','oi','croissant','ou','o'],['un pomm_','ier','pommier','é','er'],['une gau_re','f','gaufre','ph','v'],['une lant_rne','e','lanterne','é','è'],['un b_isson','u','buisson','ou','o'],['une t_mate','o','i4','au','eau'],['un poiss_','on','i6','an','in']];
+const mots0=PB.mots;
+PB.mots=()=>{const a=G.an;if(Math.random()<.3)return mots0();
+ const L={1:()=>pick(MOT1),2:()=>pick(MOT2),3:()=>pick([qAcc,qAcc,()=>qPhr(['pres']),()=>{const[n,p]=pick(PLU);return[`Il y a trois _.`,p,0,...w3(p,[n,n+'s',n+'x',p+'s']).slice(0,2)]}])(),
+  4:()=>pick([()=>{const[t,v,a,b]=pick(HOM4);return[t,v,0,a,b]},()=>qPhr(['fut','imp']),qAcc])(),5:()=>pick([()=>{const[t,v,a,b]=pick(HOM5);return[t,v,0,a,b]},qEr,()=>qPhr(['pc','fut'])])(),6:()=>pick([()=>qPhr(['subj','cond']),qPPA,()=>{const[t,v,a,b]=pick(HOM5);return[t,v,0,a,b]},()=>qPhr(['ps'])])()}[a];
+ return frais(()=>{const[t,v,p,x,y]=L();return{q:t.replace('_','\u2009___\u2009'),p:p?[vue(p,90,80)]:null,v,w:[x,y],h:a<3?'Dis le mot tout haut.':'Relis la phrase tout haut.',b:t.replace('_',v),s:'Choisir le bon mot'}})};
+
+/* ---- de nouvelles phrases à remettre dans l'ordre, fabriquées au départ ---- */
+const SUJ1=[...GENS.map(([n,g])=>[n,2,g]),['Le petit crabe',2,'m'],['La grande mouette',2,'f'],['Mon ami Gust',2,'m'],['Les deux loutres',5,'f'],['Les enfants',5,'m'],['Les Lumis',5,'m']];
+const PHG={1:()=>{const s=pick(GENS),v=pick(VER1),c=pick(CPL[v]);return`${s[0]} ${conj(v,'pres',2)} ${c}.`},
+ 2:()=>{const s=pick(SUJ1),v=pick(VER1),c=pick(CPL[v]);return`${s[0]} ${conj(v,'pres',s[1])} ${c}.`},
+ 3:()=>{const s=pick(SUJ1),v=pick([...VER1,'aller','faire','voir','prendre']),c=pick(CPL[v].filter(c=>!/^(un|une|des|du) /.test(c))),f=conj(v,'pres',s[1]);
+  if(!c)return PHG[2]();return Math.random()<.5?`${s[0]} ${voy(f)?'n’':'ne '}${f} pas ${c}.`:`Est-ce ${qe(low(s[0]))} ${f} ${c}\u00a0?`},
+ 4:()=>{const t=pick(['fut','imp','pc']),s=pick(SUJ1),v=pick(VER),c=pick(CPL[v]);return`${pick({fut:['Demain,','Bientôt,'],imp:['Avant,','Autrefois,'],pc:['Hier,','Ce matin,']}[t])} ${low(s[0])} ${fv(v,t,s[1],s[2])} ${c}.`},
+ 5:()=>{const s=pick(SUJ1),v=pick(VER),c=pick(CPL[v]),t=pick(['pres','pc']);return`${s[0]} ${fv(v,t,s[1],s[2])} ${c} ${pick(t=='pc'?['avant la tempête.','pendant les vacances.','après le goûter.','quand la nuit est tombée.']:['quand le soleil se lève.','parce qu’il fait beau.','avant la tempête.','après le goûter.','pendant que Gust pêche.'])}`},
+ 6:()=>{const s=pick(SUJ1),v=pick(VER),c=pick(CPL[v]),pr=s[1]==5?(s[2]=='f'?'elles':'ils'):s[2]=='f'?'elle':'il',lw=low(s[0]);
+  return Math.random()<.5?`Si ${lw} ${conj('avoir','imp',s[1])} le temps, ${pr} ${conj(v,'cond',s[1])} ${c}.`:`Il faut ${qe(lw)} ${conj(v,'subj',s[1])} ${c}.`}};
+for(let a=1;a<=6;a++){const S=new Set(PHR[a]);for(let k=0;k<200&&S.size<PHR[a].length+40;k++)S.add(PHG[a]().split(' ').join('|'));PHR[a]=[...S]}
+
+/* ---- de nouveaux filets ---- */
+const gen=(f,n)=>{const S=new Set();for(let k=0;k<n*8&&S.size<n;k++)S.add(f());return[...S]};
+const tps=(t,ps)=>()=>{const v=pick(VER),s=pick(t=='ps'?SUJN.filter(n=>/^[a-zé]/.test(n[0])||n[1]==2):PRO.filter(p=>!(p[0]=='je'&&voy(fv(v,t,0))))),f=fv(v,t,s[1],s[2]);return(s[0]=='je'&&voy(f)?'j’'+f:s[0]+' '+f)};
+TRI[1].push({q:'Qu’est-ce que tu entends ?',f:['on','an'],m:[['ballon','bonbon','pont','crayon','savon','melon','citron'],['maman','orange','dent','enfant','éléphant','lanterne:lanterne','banc:banc']]},
+ {q:'Qu’est-ce que tu entends ?',f:['ch','j'],m:[['chat','cheval','chou:i3','vache','niche','chapeau','bouche'],['jardin','jupe','joli','juin','pyjama','jaune','jouet']]},
+ {q:'Qu’est-ce que tu entends ?',f:['é','è'],m:[['bébé','café','épée','été','vélo','étoile:etoile'],['mère','père','fête','chèvre','forêt','tête']]},
+ {q:'Qu’est-ce que tu entends ?',f:['f','v'],m:[['fleurs:fleurs','fromage:i5','gaufre:gaufre','café','girafe','fée'],['vélo','bateau:voilier','cheval','lavabo','valise','avion']]},
+ {q:'Qu’est-ce que tu entends ?',f:['b','p'],m:[['banc:banc','barque:barque','bouée:bouee','robe','bébé','bol'],['pomme:i0','poire:i1','pain:pain','sapin:sapin','soupe','pirate']]});
+TRI[2].push({q:'Un ou une ?',f:['un','une'],m:[IMV.filter(o=>o.g=='m').map(o=>o.n+':'+o.k),IMV.filter(o=>o.g=='f').map(o=>o.n+':'+o.k)]},
+ {q:'Un seul ou plusieurs ?',f:['un seul','plusieurs'],m:[IMV.map(o=>(o.g=='f'?pick(['la ','une ','ma ']):pick(['le ','un ','mon ']))+o.n).map(t=>t.replace(/^(la|le) ([aeéèiouœ])/,'l’$2').replace(/^ma ([aeéèiouœ])/,'mon $1')),IMV.map(o=>pick(['les ','des ','mes '])+pl1(o.n))]},
+ {q:'Qu’est-ce que tu entends ?',f:['gn','ill'],m:[['montagne','champignon','araignée','ligne','peigne','cygne'],['fille','feuille','grenouille','citrouille:citrouille','abeille','bouteille']]},
+ {q:'Qu’est-ce que tu entends ?',f:['s','z'],m:[['poisson:i6','tasse','salade','sapin:sapin','soleil','caisse:caisse'],['maison:xm3','rose','fraise','oiseau','zèbre','cerise']]});
+const NOM3=['bateau','maison','école','jardin','étoile','plage','marché','lanterne','fromage','tempête','voisin','cabane','chemin','forêt','oiseau','crayon'],VB3=['nager','courir','dormir','chanter','jouer','vendre','manger','sauter','lire','écrire','finir','rire','danser','ranger','pêcher','bâtir'],AJ3=['petit','joli','heureux','lourd','rapide','doux','gentil','rouge','grand','calme','sucré','froid','méchant','brillant','léger','sage'];
+TRI[3].push({q:'Nom ou verbe ?',f:['nom','verbe'],m:[NOM3,VB3]},{q:'Quel genre de mot ?',f:['nom','verbe','adjectif'],m:[NOM3,VB3,AJ3]},{q:'Nom ou adjectif ?',f:['nom','adjectif'],m:[NOM3,AJ3]},
+ {q:'Déterminant ou nom ?',f:['déterminant','nom'],m:[['le','la','les','un','une','des','mon','ta','ses','ce','cette','leur'],NOM3]},
+ {q:'Avec quel mot ?',f:['nous','vous','ils'],m:[3,4,5].map(p=>[...new Set(VER.map(v=>conj(v,'pres',p)))])});
+TRI[4].push({q:'C’est quand ?',f:['passé','présent','futur'],m:[[...gen(tps('imp'),10),...gen(tps('pc'),8)],gen(tps('pres'),16),gen(tps('fut'),16)]},
+ {q:'Quel genre de mot ?',f:['nom','verbe','adjectif'],m:[['courage','boulanger','voyage','bonheur','silence','récolte','mémoire','horizon'],['éclairer','descendre','réfléchir','construire','apercevoir','traverser','obéir','prévenir'],['courageux','silencieux','fragile','immense','curieuse','paisible','sauvage','profonde']]},
+ {q:'Un seul ou plusieurs ?',f:['un seul','plusieurs'],m:[PLU.slice(0,24).map(([n,,g])=>(g=='f'?'une ':'un ')+n),PLU.slice(0,24).map(([,p])=>'des '+p)]});
+TRI[5].push({q:'C’est quand ?',f:['passé','présent','futur'],m:[[...gen(tps('pc'),10),...gen(tps('imp'),8)],gen(tps('pres'),16),gen(tps('fut'),16)]},
+ {q:'Le mot « grand »',f:['même sens','contraire'],m:[['immense','géant','gigantesque','énorme','vaste'],['petit','minuscule','menu','microscopique','minime']]},
+ {q:'Le mot « triste »',f:['même sens','contraire'],m:[['malheureux','chagriné','morose','abattu','déprimé'],['joyeux','gai','heureux','content','ravi']]},
+ {q:'Le mot « courageux »',f:['même sens','contraire'],m:[['brave','audacieux','intrépide','vaillant','hardi'],['peureux','craintif','lâche','froussard','poltron']]},
+ {q:'Le mot « calme »',f:['même sens','contraire'],m:[['tranquille','paisible','serein','posé','détendu'],['agité','nerveux','bruyant','énervé','turbulent']]});
+TRI[6].push({q:'Futur ou conditionnel ?',f:['futur','conditionnel'],m:[gen(tps('fut'),18),gen(tps('cond'),18)]},
+ {q:'Indicatif ou subjonctif ?',f:['indicatif','subjonctif'],m:[gen(tps('pres'),16),gen(()=>{const v=pick(VER),s=pick(PRO);return que(s)+' '+conj(v,'subj',s[1])},16)]},
+ {q:'Passé simple ou imparfait ?',f:['passé simple','imparfait'],m:[gen(tps('ps'),16),gen(()=>{const v=pick(VER),s=pick(SUJN.filter(n=>n[1]==2));return s[0]+' '+conj(v,'imp',2)},16)]},
+ {q:'Sens propre ou figuré ?',f:['propre','figuré'],m:[['Le chien aboie.','Il marche sur le pont.','Elle a froid aux mains.','Le chat a un poil blanc.','Il ouvre la porte.'],['Il a un cœur de pierre.','Elle a la tête dans les nuages.','Avoir un poil dans la main.','Coûter les yeux de la tête.','Être dans la lune.']]});
+/* plus de morceaux de mots */
+MOTS[1].push(['i0','pom','me'],['i1','poi','re'],['tarte','tar','te'],['rocher','ro','cher'],['coffre','cof','fre'],['caisse','cais','se'],['tonneau','ton','neau'],['panneau','pan','neau'],['pommier','pom','mier'],['bouee','bou','ée'],['mouette','mou','et','te']);
+MOTS[2].push(['mouette','mou','et','te','+ou'],['rocher','ro','cher','+cha'],['tonneau','ton','neau','+to'],['panneau','pan','neau','+pa'],['pommier','pom','mier','+mi'],['coffre','cof','fre','+fe'],['caisse','cais','se','+ce'],['tarte','tar','te','+ta'],['i1','poi','re','+pou']);
+{const has3=new Set(MOTS[3].map(m=>m[0])),CF={m:'n',n:'m',s:'z',c:'k',o:'au',é:'è',e:'é',u:'ou',a:'e',p:'b',b:'p',t:'d',r:'l',l:'r',f:'v',i:'y'};
+ IMV.filter(o=>!has3.has(o.k)&&!/ /.test(o.n)).forEach(o=>{const L=[...o.n];MOTS[3].push([o.k,...L]);const x=L.find(c=>CF[c]);if(x)MOTS[4].push([o.k,...L,'+'+CF[x]])})}
+MOTS[5].push(['=Pas juste','in','juste','+im','+dé'],['=Pas poli','im','poli','+in','+re'],['=Lire encore','re','lire','+dé','+pré'],['=Le contraire de coller','dé','coller','+re','+in'],['=Une personne qui chante','chant','eur','+ier','+able'],['=Une personne qui nage','nag','eur','+ier','+ment'],['=Un petit camion','camion','nette','+eur','+age'],['=D’une manière douce','douce','ment','+eur','+ité'],['=Que l’on peut boire','buv','able','+eur','+age'],['=Que l’on ne peut pas lire','il','lisible','+in','+im'],['=Le magasin du boulanger','boulange','rie','+eur','+ment'],['=Une personne qui pêche','pêch','eur','+ier','+able']);
+MOTS[6].push(['=Que l’on ne peut pas croire','in','croy','able','+im','+ible'],['=Que l’on ne peut pas oublier','in','oubli','able','+im','+ible'],['=Qui n’est pas responsable','ir','respons','able','+in','+im'],['=Le fait d’être gentil','gentil','lesse','+ment','+eur'],['=Le fait d’être fier','fier','té','+ment','+esse'],['=L’action de nettoyer','nettoy','age','+ment','+eur'],['=D’une façon prudente','prudem','ment','+ence','+eur'],['=Ce que l’on n’a pas prévu','im','prévu','+in','+dé'],['=Le contraire de la confiance','mé','fiance','+in','+dé'],['=Que l’on ne peut pas éviter','in','évit','able','+im','+ible']);
+
+/* ---- lire : de petites histoires fabriquées ---- */
+const RIDDLE=[['Je suis rouge, ronde, et on me met dans la salade. Qui suis-je ?','i4','i0','i5'],['Je suis un arbre qui reste vert en hiver. Qui suis-je ?','sapin','pommier','buisson'],['On me lance à l’eau pour flotter. Qui suis-je ?','bouee','coffre','caisse'],['Je garde un trésor et j’ai un couvercle. Qui suis-je ?','coffre','tonneau','lampe'],['On s’assoit sur moi dans le parc. Qui suis-je ?','banc','rocher','barque'],['Je donne des pommes. Qui suis-je ?','pommier','sapin','buisson'],['Je suis une pâtisserie au beurre, en forme de lune. Qui suis-je ?','croissant','pain','gaufre'],['J’ai plein de petits carreaux et on me mange avec du sucre. Qui suis-je ?','gaufre','tarte','pain'],['Je suis dur, gris, et je reste au bord de la mer. Qui suis-je ?','rocher','banc','coffre'],['Le vent fait tourner mes grandes ailes. Qui suis-je ?','xw3','voilier','sapin'],['Je suis petite, rose, et je nage dans la mer. Qui suis-je ?','i7','i6','crabe'],['Je suis un bateau sans voile : on rame pour avancer. Qui suis-je ?','barque','voilier','bouee'],['J’éclaire la rue quand il fait noir. Qui suis-je ?','lampe','tonneau','panneau'],['Je suis vert et je ressemble à une grosse boule de feuilles. Qui suis-je ?','i3','i4','i5']];
+const LISV=['Je vois','Voici','C’est','Lou dessine','Il y a'];
+const PERS=()=>mix(GENS),OBJL=[['pommes','f'],['poires','f'],['coquillages','m'],['bonbons','m'],['crayons','m'],['billes','f'],['gaufres','f'],['poissons','m']];
+const LIEUX={'la table':['sous','sur'],'le lit':['sous','sur'],'le banc':['sous','sur','derrière','devant'],'la barque':['dans','derrière','devant'],'le coffre':['dans','sur','derrière'],'la cabane':['dans','derrière','devant']};
+const n2l=n=>['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze'][n]??String(n);
+const HIST={
+ compte:()=>{const[A,B]=PERS(),[o]=pick(OBJL),n=R(3,8),m=R(2,5);return[`${A[0]} a ${n2l(n)} ${o}. ${B[0]} lui en donne ${n2l(m)} de plus.`,`Combien de ${o} a ${A[0]} maintenant ?`,String(n+m),String(n),String(n+m+1)]},
+ reste:()=>{const[A]=PERS(),[o]=pick(OBJL),n=R(5,12),m=R(2,n-2);return[`${A[0]} a ${n2l(n)} ${o}. ${capI(ilE(A))} en donne ${n2l(m)} à ses amis.`,`Combien lui en reste-t-il ?`,String(n-m),...w3(String(n-m),[String(n+m),String(m),String(n-m+1),String(n)]).slice(0,2)]},
+ ou:()=>{const[A]=PERS(),o=pick(['son bonnet','son livre','sa lanterne','son ballon','sa clé']),L=Object.keys(LIEUX),l=pick(L),p=pick(LIEUX[l]),q=pick(LIEUX[l].filter(x=>x!=p)),k=pick(L.filter(x=>x!=l&&LIEUX[x].includes(p)));return[`${A[0]} cherche ${o} partout. Enfin, ${ilE(A)} le trouve ${p} ${l} !`.replace(' le trouve',o.startsWith('sa')?' la trouve':' le trouve'),`Où était ${o.replace(/^son |^sa /,o.startsWith('sa')?'la ':'le ')} ?`,capI(p+' '+l),capI(q+' '+l),capI(p+' '+k)]},
+ qui:()=>{const[A,B,C]=PERS(),o=pick(['son marteau','sa rame','son seau','sa lampe']);return[`${A[0]} prête ${o} à ${B[0]}. Le soir, ${B[0]} le donne à ${C[0]}.`.replace('le donne',o.startsWith('sa')?'la donne':'le donne'),`Qui a ${o.replace(/^son |^sa /,o.startsWith('sa')?'la ':'le ')} à la fin ?`,C[0],B[0],A[0]]},
+ temps:()=>{const[A]=PERS(),w=pick([['Il pleut fort.','prend son parapluie et met ses bottes','Il pleut'],['Il neige depuis le matin.','met son bonnet et ses gants','Il neige'],['Le soleil brille et il fait très chaud.','met son chapeau et va nager','Il fait chaud'],['Le vent souffle très fort.','sort son cerf-volant','Il y a du vent']]),o=['Il pleut','Il neige','Il fait chaud','Il y a du vent'].filter(x=>x!=w[2]);return[`${w[0]} ${A[0]} ${w[1]}.`,'Quel temps fait-il ?',w[2],...mix(o).slice(0,2)]},
+ ordre:()=>{const[A]=PERS(),Z=mix([['mange une gaufre','Manger une gaufre'],['lit un livre','Lire un livre'],['range sa chambre','Ranger sa chambre'],['joue au ballon','Jouer au ballon'],['va à la plage','Aller à la plage']]);return[`D’abord, ${A[0]} ${Z[0][0]}. Ensuite, ${ilE(A)} ${Z[1][0]}. Enfin, ${ilE(A)} ${Z[2][0]}.`,`Que fait ${A[0]} en dernier ?`,Z[2][1],Z[0][1],Z[1][1]]},
+ taille:()=>{const[A,B,C]=PERS(),g=Math.random()<.5;return[`${A[0]} est plus grand${A[1]=='f'?'e':''} ${qe(B[0])}, mais plus petit${A[1]=='f'?'e':''} ${qe(C[0])}.`,`Qui est le plus ${g?'grand':'petit'} ?`,g?C[0]:B[0],A[0],g?B[0]:C[0]]},
+ heure:()=>{const[A]=PERS(),h=R(7,15),d=R(2,4);return[`Le bateau de ${A[0]} part à ${h} h. Le voyage dure ${n2l(d)} heures.`,`À quelle heure arrive le bateau ?`,(h+d)+' h',(h+d+1)+' h',(h-d)+' h']},
+ avant:()=>{const[A]=PERS(),L=mix(['à la boulangerie','au marché','au phare','à l’école']);return[`Avant d’aller ${L[1]}, ${A[0]} passe ${L[0]}. Après, ${ilE(A)} va ${L[2]}.`,`Où va ${A[0]} en premier ?`,capI(L[0]),capI(L[1]),capI(L[2])]}};
+const HY={3:['compte','reste','ou','qui','temps'],4:['reste','ou','qui','temps','ordre','taille'],5:['qui','ordre','taille','heure','avant'],6:['taille','heure','avant','ordre','qui']};
+const lis0=PB.lis;
+PB.lis=()=>{const a=G.an;if(Math.random()<.35)return lis0();const s={h:a<3?'Relis doucement.':'Relis le texte.',s:'Lire et comprendre',muet:1};
+ if(a<3)return frais(()=>{let q;if(a==1||Math.random()<.3){const o=pick(IMV),A=mix(IMV.filter(x=>x!==o));q=[`${pick(LISV)} ${unU(o)}.`,o.k,A[0].k,A[1].k]}else q=pick(RIDDLE);return{...s,q:q[0].replace(/ ([!?])/g,'\u00a0$1'),v:q[1],w:q.slice(2),im:1,i:'Lis, puis touche l’image.'}});
+ return frais(()=>{const q=HIST[pick(HY[a])](),t=document.createElement('p');t.className='txt';t.textContent=q[0];return{...s,p:[t],q:q[1].replace(/ ([!?])/g,'\u00a0$1'),v:q[2],w:q.slice(3),lg:1}})};
+
+/* ---- calcul : beaucoup plus de sortes de calculs ---- */
+const ent=(e,v,w,x)=>[e,v,w,x||`${e} = ${fmt(v)}`];
+function calcPlus(a){const P=Math.random;
+ const T={1:[()=>{const n=R(1,10);return ent(`le double de ${n}`,2*n,[2*n+1,n+2,2*n-1],`${n} + ${n} = ${2*n}`)},()=>{const n=R(1,9);return ent(`10 − ${n}`,10-n,[10-n+1,n,10-n-1],`${n} + ${10-n} = 10`)},
+  ()=>{const x=R(1,6),y=R(1,6),z=R(1,6);return ent(`${x} + ${y} + ${z}`,x+y+z,[x+y+z+1,x+y,x+y+z-1])},()=>{const u=R(0,9);return ent(`1 dizaine et ${u} unités`,10+u,[u,10+u+1,u+1],`10 + ${u} = ${10+u}`)},
+  ()=>{const n=R(2,19);return ent(`le nombre après ${n}`,n+1,[n-1,n+2,n],`${n}, puis ${n+1}`)},()=>{const n=R(3,9);return ent(`${n} + ${n} + 1`,2*n+1,[2*n,2*n+2,n+1],`le double de ${n}, plus 1`)}],
+ 2:[()=>{const x=R(15,68),y=R(12,29);return ent(`${x} + ${y}`,x+y,[x+y+10,x+y-1,x+y-10])},()=>{const x=R(31,95),y=R(12,x-11);return ent(`${x} − ${y}`,x-y,[x-y+10,x-y+1,x-y-10])},
+  ()=>{const t=pick([2,5,10]),n=R(2,10);return ent(`${n} × ${t}`,n*t,[n*t+t,n*t-t,n+t])},()=>{const n=R(6,45);return ent(`le double de ${n}`,2*n,[2*n+10,2*n-2,n+2])},
+  ()=>{const n=R(3,45)*2;return ent(`la moitié de ${n}`,n/2,[n/2+1,n-2,n/2+10])},()=>{const n=R(21,89);return ent(`${n} + 9`,n+9,[n+10,n+8,n+19],`${n} + 10 − 1 = ${n+9}`)},
+  ()=>{const d=R(2,9),u=R(0,9);return ent(`${d} dizaines et ${u} unités`,d*10+u,[u*10+d,d*10+u+10,d+u])},()=>{const x=R(2,9)*10,y=R(1,9)*10;return x+y<=100?ent(`${x} + ${y}`,x+y,[x+y+10,x+y-10,x+y+1]):ent(`${x} − ${y}`,Math.abs(x-y)||10,[Math.abs(x-y)+10,Math.abs(x-y)+1,x+y])}],
+ 3:[()=>{const x=R(11,45)*10,y=R(11,45)*10;return ent(`${x} + ${y}`,x+y,[x+y+100,x+y-10,x+y+10])},()=>{const x=R(30,90)*10,y=R(11,x/10-5)*10;return ent(`${x} − ${y}`,x-y,[x-y+100,x-y-10,x-y+10])},
+  ()=>{const n=R(5,95);return ent(`100 − ${n}`,100-n,[100-n+10,110-n,n],`${n} + ${100-n} = 100`)},()=>{const n=R(2,40),k=pick([10,100]);return ent(`${n} × ${k}`,n*k,[n*k*10,n+k,n*k/10>1?n*k/10:n*k+k])},
+  ()=>{const n=R(2,9),t=R(2,10);return ent(`${n*t} ÷ ${n}`,t,[t+1,t-1,n],`${n} × ${t} = ${n*t}`)},()=>{const n=R(2,30);return ent(`le triple de ${n}`,3*n,[2*n,3*n+3,n+3],`${n} + ${n} + ${n} = ${3*n}`)},
+  ()=>{const n=R(2,40)*10;return ent(`la moitié de ${n}`,n/2,[n/2+10,n*2,n/2-5])}],
+ 4:[()=>{const x=R(101,899),y=R(101,999-x);return ent(`${x} + ${y}`,x+y,[x+y+100,x+y-10,x+y+1])},()=>{const n=R(1,9)*100+pick([25,50,75]);return ent(`1000 − ${n}`,1000-n,[1100-n,900-n,n])},
+  ()=>{const n=R(2,12),k=pick([20,50,30]);return ent(`${n} × ${k}`,n*k,[n*k+k,n*k-k,n*k*10])},()=>{const n=R(2,12)*4;return ent(`un quart de ${n}`,n/4,[n/2,n/4+1,n-4],`${n} ÷ 4 = ${n/4}`)},
+  ()=>{const t=R(3,9),n=R(11,19);return ent(`${t} × ${n}`,t*n,[t*n+t,t*n-10,t*n+10],`${t} × 10 + ${t} × ${n-10}`)},()=>{const n=R(6,9),t=R(6,9);return ent(`${n*t} ÷ ${t}`,n,[n+1,n-1,t])},
+  ()=>{const x=R(1,9)/2,y=R(1,9)/2;return ent(`${fmt(x)} + ${fmt(y)}`,x+y,[x+y+1,x+y+.5,x+y-.5])}],
+ 5:[()=>{const d=pick([2,3,4,5,10]),k=R(1,d-1),n=d*R(2,12);return ent(`${k}/${d} de ${n}`,n/d*k,[n/d,n/d*k+d,n-n/d*k||n],`${n} ÷ ${d} × ${k}`)},()=>{const x=R(11,99)/4,y=R(11,99)/4;return ent(`${fmt(x)} + ${fmt(y)}`,x+y,[x+y+1,x+y+.25,x+y-.5])},
+  ()=>{const d=R(3,9),q=R(12,29);return ent(`${d*q} ÷ ${d}`,q,[q+1,q+10,q-1],`${d} × ${q} = ${d*q}`)},()=>{const n=R(12,89);return ent(`${n} × 11`,n*11,[n*10,n*11+11,n*12],`${n} × 10 + ${n}`)},
+  ()=>{let n=R(101,999);if(n%10==5)n++;const v=Math.round(n/10)*10;return ent(`${n} arrondi à la dizaine`,v,[v==Math.floor(n/10)*10?v+10:v-10,Math.round(n/100)*100,n])},
+  ()=>{const n=R(12,99)/10,k=pick([10,100]);return ent(`${fmt(n)} × ${k}`,n*k,[n*k*10,n*k/10,n+k])}],
+ 6:[()=>{const x=R(2,9),y=R(2,9),z=R(2,9);return ent(`${x} + ${y} × ${z}`,x+y*z,[(x+y)*z,x+y+z,x*y+z],`d’abord ${y} × ${z} = ${y*z}, puis + ${x}`)},()=>{const n=R(3,12);return ent(`${n} × ${n}`,n*n,[n*n+n,n*2,n*n-1])},
+  ()=>{const n=R(11,999)/10,k=pick([10,100]);return ent(`${fmt(n)} ÷ ${k}`,n/k,[n/k*10,n*k,n/k/10])},()=>{const p=pick([10,20,25,50,75]),n=R(1,20)*20;return ent(`${p} % de ${n}`,n*p/100,[n*p/100*2,n-n*p/100||n,n*p/1000])},
+  ()=>{const x=R(2,9),y=R(2,9),z=R(1,x*y-1);return ent(`${x} × ${y} − ${z}`,x*y-z,[x*(y-z)>0?x*(y-z):x*y,x*y+z,x*y-z+1],`d’abord ${x} × ${y} = ${x*y}`)},()=>{const a2=R(2,9)/4;return ent(`${fmt(a2)} × 4`,a2*4,[a2*2,a2+4,a2*8])}]}[a];
+ const q=pick(T)();q[2]=q[2].filter(n=>n>0&&n!==q[1]);return q}
+const calc0=calc;
+calc=(a=G.an)=>Math.random()<.4?calc0(a):calcPlus(a);
+/* nombre manquant et calcul à l'école */
+const calcul0=PB.calcul;
+PB.calcul=()=>{const a=G.an,r=Math.random();if(r<.25)return calcul0();
+ if(r<.5&&a<=4){const[x,y]=a==1?[R(1,9),R(1,9)]:a==2?[R(10,60),R(5,30)]:a==3?[R(100,500),R(50,400)]:[R(1000,5000),R(100,3000)],s=x+y,b=Math.random()<.5;
+  return{q:b?`${x} + ? = ${s}`:`? − ${y} = ${x}`,v:b?y:s,w:b?[y+1,y-1,s]:[s+1,s-10,x-y>0?x-y:s+10],h:b?`${s} − ${x} = ?`:`${x} + ${y} = ?`,s:'Calcul'}}
+ const[e,v,w,x]=calcPlus(a);return{q:e+' = ?',v,w:[...w,v+1,v+10],h:'Prends ton temps.',b:x,s:'Calcul'}};
+
+/* ---- des problèmes racontés, et le sens des nombres ---- */
+const PCTX=[['pommes','f','au marché','achète',1],['poires','f','au marché','achète',1],['poissons','m','au port','pêche',1],['crabes','m','sur la plage','attrape'],['coquillages','m','sur la plage','ramasse'],['croissants','m','à la boulangerie','achète',1],['gaufres','f','à la friterie','achète',1],['planches','f','au ponton','porte'],['bûches','f','dans la forêt','ramasse'],['fleurs','f','au jardin','cueille',1]];
+const unite=(o,n)=>n+' '+o;
+PB.probleme=()=>frais(()=>{const a=G.an,[A,B]=PERS(),[o,og,l,vb]=pick(PCTX),il=ilE(A),M=[10,50,100,500,1000,5000][a-1],t=pick(a==1?['add','sub']:a==2?['add','sub','cmp','mul']:a==3?['add','sub','mul','div','cmp','argent']:a==4?['mul','div','argent','deux','heure']:['div','deux','frac','argent','heure',...(a==6?['pct']:[])]);
+ if(t=='add'){const x=R(2,M/2|0),y=R(2,M/2|0);return{q:pick([`${A[0]} ${vb} ${x} ${o} ${l}, puis encore ${y}. Combien en a-t-${il} ?`,`Il y a ${x} ${o} dans un panier et ${y} dans l’autre. Combien en tout ?`,`${A[0]} a ${x} ${o}. ${B[0]} lui en donne ${y}. Combien en a-t-${il} maintenant ?`]),v:x+y,w:[x+y+1,x+y-1,Math.abs(x-y)],h:`${x} + ${y} = ?`,s:'Problèmes'}}
+ if(t=='sub'){const x=R(5,M),y=R(1,x-1);return{q:pick([`${A[0]} a ${x} ${o}. ${capI(il)} en vend ${y}. Combien lui en reste-t-il ?`,`Il y avait ${x} ${o} ${l}. On en prend ${y}. Combien en reste-t-il ?`]),v:x-y,w:[x+y,x-y+1,x-y-1],h:`${x} − ${y} = ?`,s:'Problèmes'}}
+ if(t=='cmp'){const x=R(3,M/2|0),y=x+R(2,M/4|0);return{q:`${A[0]} a ${x} ${o}, ${B[0]} en a ${y}. Combien ${B[0]} en a-t-${ilE(B)} de plus ?`,v:y-x,w:[x+y,y-x+1,y],h:`${y} − ${x} = ?`,s:'Problèmes'}}
+ if(t=='mul'){const x=R(2,a<4?5:9),y=R(2,a<3?5:10);return{q:pick([`${A[0]} remplit ${x} paniers de ${y} ${o}. Combien de ${o} en tout ?`,`Chaque jour, ${A[0]} ${vb} ${y} ${o}. Combien en ${x} jours ?`]),v:x*y,w:[x+y,x*y+y,x*y-x],h:`${x} × ${y} = ?`,s:'Problèmes'}}
+ if(t=='div'){const x=R(2,a<5?6:9),y=R(2,a<5?9:15);return Math.random()<.5?{q:`${A[0]} partage ${x*y} ${o} entre ${x} amis. Combien pour chacun ?`,v:y,w:[y+1,x,y-1],h:`${x*y} ÷ ${x} = ?`,s:'Problèmes'}:{q:`On range ${x*y} ${o} par paquets de ${y}. Combien de paquets ?`,v:x,w:[x+1,y,x-1],h:`${x*y} ÷ ${y} = ?`,s:'Problèmes'}}
+ if(t=='argent'){const E=x=>(Math.round(x*100)%100?(Math.round(x*100)/100).toFixed(2).replace('.',','):Math.round(x))+' €',p=a<5?R(2,9):R(4,19)/2,n=R(2,a<5?6:8),v=p*n;return{q:`Un ${pick(['croissant','cornet de frites','bouquet de fleurs','pot de miel'])} coûte ${E(p)}. ${A[0]} en achète ${n}. Combien paie-t-${il} ?`,v:E(v),w:[E(v+p),E(v-p),E(p+n)],h:`${n} × ${E(p)} = ?`,s:'Problèmes'}}
+ if(t=='deux'){const[o2,g2]=pick(PCTX.filter(c=>c[4])),n=R(2,6),p=R(2,9),b=[10,20,50,100].find(b=>b>n*p);return{q:`${A[0]} achète ${n} ${o2} à ${p} € ${g2=='f'?'chacune':'chacun'}. ${capI(il)} paie avec un billet de ${b} €. Combien lui rend-on ?`,v:b-n*p,w:[n*p,b-n*p+p,b-n*p+1,b-p],u:' €',h:`${n} × ${p} = ${n*p}, puis ${b} − ${n*p}`,s:'Problèmes'}}
+ if(t=='heure'){const f=x=>Math.floor(x/60)+' h'+(x%60?' '+String(x%60).padStart(2,'0'):''),dur=d=>d<60?d+' minutes':Math.floor(d/60)+(d%60?' h '+String(d%60).padStart(2,'0'):d>=120?' heures':' heure'),d=pick([20,30,45,60,75,90,120,150]),s0=R(7,16)*60+pick([0,15,30,45]);return{q:`Le bateau part à ${f(s0)}. Le voyage dure ${dur(d)}. À quelle heure arrive-t-il ?`,v:f(s0+d),w:[f(s0+d+15),f(s0+d-15),f(s0+60)],h:'Ajoute d’abord les heures, puis les minutes.',s:'Problèmes'}}
+ if(t=='frac'){const d=pick([2,3,4,5]),n=d*R(2,10),k=pick([1,2,3,4].filter(k=>k<d&&gcd(k,d)==1));return{q:`${A[0]} a ${n} ${o}. ${capI(il)} en donne ${k}/${d} à ${B[0]}. Combien en donne-t-${il} ?`,v:n/d*k,w:[n/d,n-n/d*k,n/d*k+1,n/d*k+d,n],h:`${n} ÷ ${d} × ${k} = ?`,s:'Problèmes'}}
+ const p=pick([10,20,25,50]),n=R(2,20)*20;return{q:`Un vélo coûte ${n} €. Il y a ${p} % de réduction. Combien coûte-t-il maintenant ?`,v:n-n*p/100,w:[n*p/100,n-p,n-n*p/100+10,n],u:' €',h:`${p} % de ${n} = ${n*p/100}`,s:'Problèmes'}});
+PB.nombres=()=>frais(()=>{const a=G.an,M=[20,100,1000,10000,1000000,1000000][a-1],t=pick(a<3?['apres','grand','suite','petit']:a<5?['grand','arrondi','chiffre','suite','entre']:['grand','arrondi','dec','multiple','petit']);
+ if(t=='apres'){const n=R(1,M-2),b=Math.random()<.5;return{q:`Quel nombre vient juste ${b?'après':'avant'} ${n} ?`,v:b?n+1:n-1,w:[b?n-1:n+1,n+10,n],h:b?'Ajoute 1.':'Enlève 1.',s:'Les nombres'}}
+ if(t=='grand'||t=='petit'){const g=t=='grand',n=R(10,M-1),d=String(n).split('').reverse().join(''),L=w3(-1,[n,+d!=n?+d:n+R(1,9),n+(g?-1:1)*R(1,Math.max(1,n/10|0)),R(1,M)]).slice(0,3);const v=g?Math.max(...L):Math.min(...L);return{q:`Quel est le plus ${g?'grand':'petit'} nombre ?`,v,w:L.filter(x=>x!=v),h:'Compare d’abord le nombre de chiffres, puis le premier chiffre.',s:'Les nombres'}}
+ if(t=='suite'){const p=pick(a<3?[2,5,10]:[25,50,100,250]),s=R(0,M/(p*5)|0)*p;return{q:`Continue : ${s}, ${s+p}, ${s+2*p}, … ?`,v:s+3*p,w:[s+3*p+1,s+4*p,s+2*p+1],h:`On ajoute ${p} à chaque fois.`,s:'Les nombres'}}
+ if(t=='arrondi'){const k=a<5?pick([10,100]):pick([100,1000]),n=R(k+1,M-1);if(n%k==k/2)return PB.nombres();const v=Math.round(n/k)*k;return{q:`${n} arrondi ${k==10?'à la dizaine':k==100?'à la centaine':'à l’unité de mille'} ?`,v,w:[v==Math.floor(n/k)*k?v+k:v-k,n,v+10*k],h:'Regarde le chiffre juste à droite.',s:'Les nombres'}}
+ if(t=='chiffre'){const n=R(1000,9999),P=pick([['unités',0],['dizaines',1],['centaines',2],['milliers',3]]),s=String(n),v=+s[3-P[1]];return{q:`Quel est le chiffre des ${P[0]} dans ${n} ?`,v,w:w3(v,[...s.split('').map(Number),v+1,v+2,(v+5)%10]),h:'Unités, dizaines, centaines, milliers : de droite à gauche.',s:'Les nombres'}}
+ if(t=='entre'){const k=pick([100,1000]),x=R(1,9)*k,v=x+R(1,k-1);return{q:`Quel nombre est entre ${x} et ${x+k} ?`,v,w:[x+k+R(1,k-1),x-R(1,k-1)],h:`Il commence comme ${x}.`,s:'Les nombres'}}
+ if(t=='dec'){const u=R(1,9),L=[u+R(1,9)/10,u+R(11,99)/100,u+R(101,999)/1000,u+R(1,9)/100],v=Math.max(...L);return{q:'Quel est le plus grand nombre ?',v:fmt(v),w:L.filter(x=>x!=v).map(fmt),h:'Compare les dixièmes, puis les centièmes.',s:'Les nombres'}}
+ const k=pick([3,4,6,7,8,9]),v=k*R(3,12);return{q:`Quel nombre est dans la table de ${k} ?`,v,w:[v+1,v+k-1,v-2,v+2,v+3].filter(x=>x%k),h:`Cherche ${k} × ? = …`,s:'Les nombres'}});
+Object.assign(NOTION,{probleme:'Les problèmes',nombres:'Les nombres'});
 if(location.hash=='#test')window.__t={get fant(){return fant},get path(){return path},defense,regleNuit,attaque,album,fiche,LUM,DUO,borne,JEU,abimer,reparer,degats,casse,niveau,rayon,get adulte(){return adulte},set adulte(v){adulte=v},visiteur,equipe,manquants,get nuit(){return nuit},DF,TALK,jeu,ordre,filets,question,PB,MOTS,PHR,TRI,LIS,tire,regle,FOG,fogAt,get pan(){return pan},get G(){return G},set(o){Object.assign(G,o);if(o.x!=null){G.px=o.x+.5;G.py=o.y+.5}restat();hud()},M,S,free,pontQ,calc,shopQ,ASK,meet,ponton,barque,marche,ecole,plan,finish,suggest,canBuild,get mode(){return mode},goTo,draw,HID,lumHere,canPut,place,setTool,I,get WK(){return WK},BAT,reach,target,get OB(){return OB},get view(){return view},get z(){return z},get cand(){return cand}};
 }
 </script>
