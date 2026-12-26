@@ -50,7 +50,7 @@ Mots de l'auteur : « toutes les informations doivent être progressives. Chaque
 - Une seule nouveauté à la fois. Rien n'apparaît (bouton, flèche, compteur) avant sa leçon.
 - 1re fois : fenêtre « Nouveau ! » courte et lue à voix haute, caméra sur l'objet, flèche jaune jusqu'au bout du geste. 2e fois : flèche et but seulement. Ensuite : plus rien.
 - **Toute nouvelle fonction doit venir avec sa leçon.** Une ancienne partie ne reçoit pas les leçons de ce qu'elle utilise déjà.
-- **En cours dans une conversation avec l'auteur le 26 décembre dès 14 h 45 (fonctions `goals`, `target`, `menuBat`, `cards`, `question`).** Les séances automatiques ne touchent pas à cela tant que ce n'est pas marqué fini ici : faire à la place les tests des **jeux d'arcade** sur téléphone et leurs corrections.
+- **Fait le 26 décembre à 15 h** (`LECONS`, `lecFini`, `calme`, `lecMontre`, `lecDeja`, `connu`) : voir le Journal. Les séances peuvent de nouveau y toucher. **Reste à faire** : la même chose pour chaque **jeu d'arcade** (premier essai guidé), pour la **maison** (décorer, soigner un Lumi), et pour les jeux pour apprendre autres que `question` (filets, lettres, frites, sacs…).
 
 ### Les images (`art/`)
 - `art/index.json` : `images[id]` = `f` (chemin), `w`,`h`, `p` (point d'appui au sol, en px), `c` (cadre utile x,y,l,h), `e` (emprise en cases proposée), `fr` (nombre d'images d'une animation), plus `nom` et `role` pour les mondes. `mondes[]` = les six mondes dans l'ordre du jeu (`famIle` 0 à 5 : lagon, glaces, ciel, bois, feu, brumes) avec nom, couleurs, description, monument, position sur la carte.
@@ -151,6 +151,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 26 décembre 2026 (15 h) — construction : tout est progressif et accompagné
+- `LECONS` : 14 leçons, une seule à la fois et seulement au calme : améliorer (4 bâtiments), missions (5), agrandir l'île (6), potager puis couper un arbre (6), palais (7), pain (8), voyage (île finie), matériau et monument (dans un monde), nouveaux bâtiments du Port (au retour), enclos, piège, carotte. 1re fois : fenêtre « Nouveau ! » lue à voix haute, caméra et flèche ; 2e fois : flèche ; puis plus rien. `G.le` compte, `G.lv` retient les fenêtres vues.
+- **Ajouter une fonction = ajouter sa leçon dans `LECONS`** (c, o, d, t, m) et appeler `lecFini('id')` quand l'enfant l'a faite.
+- Caché avant l'heure : bouton Améliorer et flèches vertes, panneau à vendre, Missions, Carte, bulles du pain, bâtiments du Port (deux nouveaux à la fois), surprises (5 bâtiments), nuit des lapins (6).
+- Hache au-dessus des trois arbres à couper les plus proches. `question` : les deux premières parties d'un jeu, consigne affichée et bonne réponse qui s'allume après 9 secondes sans réponse.
+- Une ancienne partie ne reçoit que les leçons de ce qu'elle n'utilise pas encore (`lecDeja`).
+- Testé : un robot qui suit seulement les flèches fait tout le parcours jusqu'au retour au Port ; enclos vérifié à part ; tous les tests précédents repassés ; aucune erreur. Carotte et piège : ordre vérifié en partie seulement (une mission passait avant).
 
 ### 26 décembre 2026 (14 h 20) — construction, B et J : espacement, musique, sons, surprises
 - Réglages, « Espacer les bâtiments » (`colles`, `espacer`) : au moins 2 cases entre voisins, avec « Remettre comme avant ».
