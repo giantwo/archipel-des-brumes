@@ -402,7 +402,7 @@ const euro=c=>c%100?(c/100).toFixed(2).replace('.',',')+' €':c/100+' €';
 const calmMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- état et sauvegarde ---------- */
-const KEY='brumes3',fresh=()=>({an:0,res:[0,0,0],bat:[],lum:[],x:14,y:17,px:14.5,py:17.5,dir:0,m:0,said:-1,deb:[],ses:[0,0,0],fin:0,hid:[0,0,0].map(()=>R(0,11)),deco:[],st:{},me:null,comp:0,proj:null,tuto:0,tb:0,tm:0,ile:0,iles:[],ext:[]});
+const KEY='brumes3',fresh=()=>({an:0,res:[0,0,0],bat:[],lum:[],x:14,y:17,px:14.5,py:17.5,dir:0,m:0,said:-1,deb:[],ses:[0,0,0],fin:0,hid:[0,0,0].map(()=>R(0,11)),deco:[],st:{},me:null,comp:0,proj:null,tuto:0,tb:0,tm:0,ile:0,iles:[],ext:[],lap:0,sac:0,pg:null});
 let REAL=null,G=fresh(),son=true;
 const save=()=>{try{if(!REAL)localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}};
 const note=(k,ok)=>{const s=G.st[k]||(G.st[k]=[0,0]);s[1]++;if(ok)s[0]++};
@@ -583,13 +583,13 @@ const ITEMS=[['une pomme',0],['une poire',1],['des carottes',2],['un chou',3],['
 const AI=window.ART?.images||{},AET={},AAT={};let aT=0;
 function aim(id){if(AET[id]===2)return'@'+id;const a=AI[id];if(!a||AET[id])return null;AET[id]=1;const i=new Image;
  i.onload=()=>{const k='@'+id;if(a.c){const c=document.createElement('canvas');[c.width,c.height]=[a.c[2],a.c[3]];c.getContext('2d').drawImage(i,-a.c[0],-a.c[1]);IM[k]=c}else IM[k]=i;KM[k]={w:IM[k].width,h:IM[k].height};AET[id]=2;(AAT[id]||[]).forEach(f=>f());delete AAT[id];
-  if(/^(bat_|sol_|ile_|world_)/.test(id)){aT|=/^(sol|ile)_/.test(id)?2:1;clearTimeout(aim.t);aim.t=setTimeout(()=>{const f=aT;aT=0;for(const k in sp)if(k[0]=='t')delete sp[k];if(f&2)paintGround();if(mode=='play'&&!pd)cards()},150)}};
+  if(/^(bat_|sol_|ile_|world_|enclos_|piege_|lapin_)/.test(id)){aT|=/^(sol|ile)_/.test(id)?2:1;clearTimeout(aim.t);aim.t=setTimeout(()=>{const f=aT;aT=0;for(const k in sp)if(k[0]=='t')delete sp[k];if(f&2)paintGround();if(mode=='play'&&!pd)cards()},150)}};
  i.onerror=()=>{AET[id]=3;(AAT[id]||[]).forEach(f=>f());delete AAT[id]};i.src=a.f;return null}
 const aimP=id=>new Promise(r=>{if(aim(id)||!AI[id]||AET[id]===3)return r();(AAT[id]=AAT[id]||[]).push(r)});
 /* attend les images d'un écran, sans jamais bloquer le jeu */
 function avecArt(L,f){if(L.every(id=>aim(id)||!AI[id]||AET[id]===3))return f();$('charge').hidden=false;let ok=0;const go=()=>{if(ok)return;ok=1;$('charge').hidden=true;f()};Promise.all(L.map(aimP)).then(go);setTimeout(go,6000)}
 /* le dessin d'un bâtiment selon son niveau ; dos = vu de derrière (niveau 1) */
-const BNO=['maison','marche','friterie','potager','boulangerie','ecole','moulin','bibliotheque','phare','beffroi'],BN2={0:'xm4',6:'xw4',9:'xf4'};
+const BNO=['maison','marche','friterie','potager','boulangerie','ecole','moulin','bibliotheque','phare','beffroi','scierie','ferme_carottes_mauves','etable','serre','chantier_naval','tour_guet','musee_lumis','observatoire','atelier_inventeur','kiosque_musique'],BN2={0:'xm4',6:'xw4',9:'xf4'};
 /* ---------- les bâtiments des six mondes ---------- */
 /* chaque monde a dix images : elles prennent la place des dix bâtiments du village (mêmes cases, mêmes jeux, mêmes parties sauvées) */
 const MRO=['maison','atelier','pont','decor','materiau','academie','producteur','arbre','energie','monument'],MCL=['lagon','glaces','ciel','bois','feu','brumes'];
@@ -611,7 +611,7 @@ const nivM=()=>famIle(ILE)>=0&&G.bat.some(b=>b.k==9)?nivB(9):0;
 function imgB(k,nv=nivB(k),dos=0){const mo=mondB(k,nv);if(mo)return mo;const id=nv<2?(dos?`bat_${BNO[k]}_n1_arriere`:''):BN2[k]&&nv==2?'':`bat_${BNO[k]}_n${nv}_avant`;return id&&aim(id)||(nv>1&&BN2[k]||BAT[k].im())}
 /* même place au sol, un peu plus grand à chaque niveau */
 const MTA=[1.04,1.04,1.2,.86,.8,.98,1.06,.98,.9,1.28];
-function taiB(k,key,nv){const M=KM[key];if(key[0]!='@')return 1;if(key.startsWith('@world_')){const b=BAT[k],g=k==9?[1,1,1.1,1.2,1.31,1.42][nv]||1.42:k==0&&nv>2?1:1+.05*(Math.min(nv,5)-1);return Math.min((b.w+b.h)*48*MTA[k]*g,k==0?540:368)/M.w}if(k==0&&nv>2)return BAT[0].w*2*49/M.w;const B=KM[BAT[k].im()],b=BAT[k],g=[1,1,1.08,1.18,1.3,1.42][nv]||1.42;return Math.min(Math.sqrt(B.w*B.h*g/(M.w*M.h)),(b.w+b.h)*62/M.w,292/M.h)}
+function taiB(k,key,nv){const M=KM[key];if(key[0]!='@')return 1;if(key.startsWith('@world_')){const b=BAT[k],g=k==9?[1,1,1.1,1.2,1.31,1.42][nv]||1.42:k==0&&nv>2?1:1+.05*(Math.min(nv,5)-1);return Math.min((b.w+b.h)*48*MTA[k]*g,k==0?540:368)/M.w}if(k==0&&nv>2)return BAT[0].w*2*49/M.w;if(k>9)return(BAT[k].w+BAT[k].h)*49*(.98+.045*(Math.min(nv,5)-1))/M.w;const B=KM[BAT[k].im()],b=BAT[k],g=[1,1,1.08,1.18,1.3,1.42][nv]||1.42;return Math.min(Math.sqrt(B.w*B.h*g/(M.w*M.h)),(b.w+b.h)*62/M.w,292/M.h)}
 const desB=(k,key,nv)=>c=>{const b=BAT[k],q=taiB(k,key,nv),W=KM[key].w*q;kimg(c,key,(b.w-b.h)*24,(b.w+b.h)*24+Math.max(0,W-(b.w+b.h)*48)/4+1,q)};
 /* petites animations : poussière, étincelles, confettis… (6 images par planche) */
 let FXA=[];const fxA=(id,x,y,h=150,d=800)=>{if(calmMotion)return;aim(id);FXA.push({id,x,y,h,d,t:performance.now()})};
@@ -627,7 +627,20 @@ const BAT=[
  {n:'Moulin',la:'le moulin',w:2,h:2,hit:[160,180],cost:[4,3,0],im:()=>nb()>=8?'xw4':'xw3',f:()=>bk(nb()>=8?'xw4':'xw3',2,2),ok:'Le moulin est debout !',hi:'Le moulin fait de la farine.'},
  {n:'Livres',la:'la bibliothèque',w:3,h:2,hit:[200,220],cost:[4,0,4],im:()=>'bliv',f:()=>bk('bliv',3,2),ok:'Plein d’histoires à lire !',hi:'Chut… on lit !'},
  {n:'Phare',la:'le phare',w:2,h:2,hit:[140,250],cost:[3,4,3],im:()=>'bpha',f:()=>bk('bpha',2,2),ok:'Le phare s’allume !',hi:'On voit d’autres îles !'},
- {n:'Beffroi',la:'le beffroi',w:2,h:2,hit:[140,220],cost:[5,5,5],im:()=>nb()>=10?'xf4':'xf3',f:()=>bk(nb()>=10?'xf4':'xf3',2,2),ok:'Ding, dong !',hi:'Ding, dong !'}];
+ {n:'Beffroi',la:'le beffroi',w:2,h:2,hit:[140,220],cost:[5,5,5],im:()=>nb()>=10?'xf4':'xf3',f:()=>bk(nb()>=10?'xf4':'xf3',2,2),ok:'Ding, dong !',hi:'Ding, dong !'},
+ /* le Port, quand l'île est finie : dix bâtiments de plus, puis l'enclos et le piège */
+ {n:'Scierie',la:'la scierie',w:3,h:2,hit:[210,230],cost:[5, 2, 4],im:()=>aim('bat_scierie_n1_avant')||'chant',ok:'Des planches toutes neuves !'},
+ {n:'Ferme',la:'la ferme aux carottes mauves',w:3,h:2,hit:[210,230],cost:[4, 5, 2],im:()=>aim('bat_ferme_carottes_mauves_n1_avant')||'chant',ok:'Des carottes mauves !'},
+ {n:'Étable',la:'l’étable',w:3,h:2,hit:[210,230],cost:[6, 4, 2],im:()=>aim('bat_etable_n1_avant')||'chant',ok:'Bêê ! Meuh !'},
+ {n:'Serre',la:'la serre',w:2,h:2,hit:[168,188],cost:[3, 5, 4],im:()=>aim('bat_serre_n1_avant')||'chant',ok:'Que de fleurs !'},
+ {n:'Chantier',la:'le chantier naval',w:3,h:2,hit:[210,230],cost:[7, 5, 4],im:()=>aim('bat_chantier_naval_n1_avant')||'chant',ok:'On construit des bateaux !'},
+ {n:'Tour',la:'la tour de guet',w:2,h:2,hit:[168,188],cost:[6, 3, 5],im:()=>aim('bat_tour_guet_n1_avant')||'chant',ok:'On voit très loin !'},
+ {n:'Musée',la:'le musée des Lumis',w:3,h:3,hit:[252,272],cost:[6, 6, 8],im:()=>aim('bat_musee_lumis_n1_avant')||'chant',ok:'Tous les Lumis y sont !'},
+ {n:'Étoiles',la:'l’observatoire',w:2,h:2,hit:[168,188],cost:[5, 6, 8],im:()=>aim('bat_observatoire_n1_avant')||'chant',ok:'Regarde les étoiles !'},
+ {n:'Inventeur',la:'l’atelier de l’inventeur',w:2,h:2,hit:[168,188],cost:[7, 4, 8],im:()=>aim('bat_atelier_inventeur_n1_avant')||'chant',ok:'Que de drôles de machines !'},
+ {n:'Kiosque',la:'le kiosque à musique',w:2,h:2,hit:[168,188],cost:[5, 7, 7],im:()=>aim('bat_kiosque_musique_n1_avant')||'chant',ok:'En musique !'},
+ {n:'Enclos',la:'l’enclos',w:3,h:3,hit:[250,150],cost:[8,4,4],im:()=>aim('enclos_cabane_lapins')||'chant',ok:'Les lapins auront une belle maison !'},
+ {n:'Piège',la:'le piège à lapins',w:2,h:2,hit:[160,170],cost:[5,3,5],im:()=>aim('piege_cage_levee')||'chant',ok:'Chut… attendons un lapin !'}];
 for(const c of['w','h'])Object.defineProperty(BAT[0],c,{get:()=>TPA[nivB(0)]||2});Object.defineProperty(BAT[0],'hit',{get:()=>{const t=TPA[nivB(0)]||2;return[85*t,t<3?190:80*t]}});
 BAT.forEach(b=>{const c0=b.cost;Object.defineProperty(b,'cost',{get:()=>c0.map(c=>c&&Math.max(c,Math.round(c*prix()))),enumerable:true})});
 BAT.forEach((b,k)=>{const o={n:b.n,la:b.la,ok:b.ok,hi:b.hi},im=b.im,T=()=>MBN[famIle(ILE)]?.[k];b.im=()=>mondB(k)||im();
@@ -814,7 +827,18 @@ let PV=null;function aVendre(){const z=(G.ext||[]).length;if(!ZEX[z]||nb()<4||G.
 const surF=(x,y)=>FIX.some(o=>o.x==x&&o.y==y&&!(o.t=='debris'&&G.deb.includes(o.i)));
 function restat(){for(const k in S)delete S[k];OB=FIX.filter(o=>!(o.m>G.m)&&!(o.t=='debris'&&G.deb.includes(o.i))&&!(o.t=='voile'&&!voyageOK()));G.bat.forEach(b=>OB.push(mkO({t:'bat',k:b.k,r:b.r||0,dos:b.dos||0},b.x,b.y,b.r?BAT[b.k].h:BAT[b.k].w,b.r?BAT[b.k].w:BAT[b.k].h,BAT[b.k].hit)));G.deco.forEach(d=>{if(d.k)OB.push(mkO({t:'deco',k:d.k},d.x,d.y,1,1))});{const v=aVendre();if(v)OB.push(mkO({t:'vendre',z:v[2]},v[0],v[1],1,1,[96,96]))}
  OB.forEach(o=>{for(let j=o.y;j<o.y+o.h;j++)for(let i=o.x;i<o.x+o.w;i++)if(o.t!='debris')S[i+','+j]=o});ST=OB.map(o=>({o,s:o.x+o.w/2+o.y+o.h/2-.05})).sort((a,b)=>a.s-b.s).map(e=>e.o);walkers()}
-const batD=(k,x,y,s,rt,dos)=>{const nv=nivB(k),key=imgB(k,nv,dos);const p=I(x,y);cx.save();cx.translate(p[0],p[1]);if(rt)cx.scale(-1,1);ds(k==0&&nv>2?spr('b0'+key+nv,560,860,280,600,desB(k,key,nv)):spr('b'+k+key+nv,420,440,190,300,desB(k,key,nv)),0,0);
+/* l'enclos : clôtures, cabane, eau et foin du kit, et les lapins qui vivent dedans */
+const clo=(c,id,x,y,h=52)=>{const k=aim(id);if(k){const p=I(x,y);kimg(c,k,p[0],p[1],h/KM[k].h)}};
+function enclosD(x,y,s){const p=I(x,y),D=['enclos_cloture_droite','enclos_cloture_gauche','enclos_portillon','enclos_cabane_lapins','enclos_abreuvoir','enclos_botte_foin'],pr=D.every(aim)?1:0;cx.save();cx.translate(p[0],p[1]);
+ ds(spr('eA'+pr,360,260,180,80,c=>{pl(c,[I(.05,.05),I(2.95,.05),I(2.95,2.95),I(.05,2.95)],'#a5743f',0);pl(c,[I(.12,.12),I(2.88,.12),I(2.88,2.88),I(.12,2.88)],'#8fd05a',0);for(let i=0;i<16;i++){const q=I(.3+hsh(i,2)*2.4,.3+hsh(i,5)*2.4);touffe(c,q[0],q[1],['#5da63c','#b6e07a'],.7)}
+  for(let i=0;i<3;i++)clo(c,D[1],i+.5,.18);for(let i=0;i<3;i++)clo(c,D[0],.18,i+.5);clo(c,D[3],.95,.95,86);clo(c,D[4],2.35,.75,32);clo(c,D[5],.75,2.35,32)}),0,0);
+ const N=Math.min(8,G.lap||0);for(let i=0;i<N;i++){const e=Math.floor(s/420+i*1.7)%3,t=(s/420+i*1.7)%1,[a,b]=[[1.6,1.5],[.6,1.7],[2.3,1.5],[1.5,2.35],[1.75,.6],[1.05,1.95],[2.3,2.3],[2,1.95]][i],m=e==2?Math.sin(t*3.14)*.35:0,k=aim(['lapin_enclos_mange','lapin_enclos_dort','lapin_marche_1'][e]);if(!k)continue;const q=I(a+m,b);el(cx,q[0],q[1]-1,13,5,'#1d2b4430');kimg(cx,k,q[0],q[1]-(e==2&&!calmMotion?Math.abs(Math.sin(t*22))*7:0),(e==1?28:42)/KM[k].h)}
+ ds(spr('eB'+pr,360,260,180,80,c=>{for(let i=0;i<3;i++)clo(c,i==1?D[2]:D[0],2.96,i+.5);for(let i=0;i<3;i++)clo(c,D[1],i+.5,2.96)}),0,0);cx.restore()}
+/* le piège : G.pg.e = 0 sans carotte, 1 prêt, 2 un lapin arrive, 3 lapin pris */
+function piegeD(x,y,s){const p=I(x+1,y+1),e=G.pg?.e||0,t=e==2?(performance.now()-pgT)/1000:0,H=(id,dx,dy,h,f)=>{const k=aim(id);k&&kimg(cx,k,p[0]+dx,p[1]+dy,h/KM[k].h,f)};
+ if(e==3||e==2&&t>3.4)H('piege_cage_tombee_lapin',0,46,150+(e==2?Math.sin(Math.min(1,(t-3.4)*3)*9)*8:0));
+ else{H('piege_cage_levee',0,46,156);if(e)H(e==2&&t>2.6?'piege_carotte_mauve_mangee':'piege_botte_carottes_mauves',22,30,e==2&&t>2.6?30:36);if(e==2){if(t<1.6)H(Math.floor(t*7)%2?'lapin_marche_1':'lapin_marche_2',-130+t*78,40-Math.abs(Math.sin(t*14))*6,52);else H('lapin_grignote',0,40,52)}}}
+const batD=(k,x,y,s,rt,dos)=>{if(k==20)return enclosD(x,y,s);if(k==21)return piegeD(x,y,s);const nv=nivB(k),key=imgB(k,nv,dos);const p=I(x,y);cx.save();cx.translate(p[0],p[1]);if(rt)cx.scale(-1,1);ds(k==0&&nv>2?spr('b0'+key+nv,560,860,280,600,desB(k,key,nv)):spr('b'+k+key+nv,420,440,190,300,desB(k,key,nv)),0,0);
  if(!calmMotion&&k==4&&key[0]!='@'){const q=[70,-84];for(let j=0;j<3;j++){const t=(s/150+j/3)%1;cx.globalAlpha=.7*(1-t);el(cx,q[0]+Math.sin(t*5)*6,q[1]-t*40,5+t*8,5+t*7,'#fff')}cx.globalAlpha=1}cx.restore()};
 function paint(o){const i=o.t,s=calmMotion?0:tick;
  if(i=='bat'){if(o===moving)return;const age=born[0]==o.k&&!calmMotion?tick-born[1]:999,p=I(o.x+o.w/2,o.y+o.h/2);if(age<70){const q=o.w*o.h>2?1.12:.85;{const ck=aim(o.w*o.h>8?'chantier_4x4':o.w*o.h>5?'chantier_3x2':'chantier_2x2');ck?kimg(cx,ck,p[0]+Math.sin(age/2)*1.5,p[1]+(o.w+o.h)*13,(o.w+o.h)*50/KM[ck].w):kimg(cx,'chant',p[0]+Math.sin(age/2)*1.5,p[1]+56,q)}for(let j=0;j<6;j++)if((age+j*9)%26<13)kimg(cx,'etoile',p[0]+Math.cos(j*2.1)*80,p[1]-30+Math.sin(j*2.7)*60,.5);return}
@@ -840,7 +864,7 @@ function draw(){
  const L=ST.filter(o=>fogAt(o.x,o.y)<0||o.t=='debris'&&0).map(o=>({o}));
  const mob=[];WK.forEach(w=>{let a=w.fx+(w.x-w.fx)*Math.min(1,w.t),c=w.fy+(w.y-w.fy)*Math.min(1,w.t),mv2=w.t<1;if(w.b&&mode!='title'){const q=trail[Math.min(trail.length-1,15)];if(!q){a=px+.8;c=py}else{a=q[0]-.5;c=q[1]-.5;if(Math.hypot(a-px,c-py)<.6)return}w.x=w.fx=a;w.y=w.fy=c;mv2=moving0}
   mob.push({x:a,y:c,f(){const p=I(a+.5,c+.5),h=mv2&&!calmMotion?Math.abs(Math.sin(s/7))*6:0;if(w.l!=null){const q=spr('L'+w.l,64,60,32,54,g=>{el(g,0,0,18,5,'#1d2b4430');fit2(g,'L'+w.l,50,44)});ds(q,p[0],p[1]-h)}else{cx.save();cx.translate(p[0],p[1]);el(cx,0,0,14,5,'#1d2b4430');if(w.d>1)cx.scale(-1,1);cx.rotate(mv2?Math.sin(s/7)*.05:0);const M=KM['v'+w.o];kimg(cx,'v'+w.o,0,2-h*.6,66/M.h);cx.restore()}}})});
- if(mode!='title')mob.push({x:px,y:py,f(){const p=I(G.px,G.py);cx.save();cx.translate(p[0],p[1]+3);cx.scale(.34*look,.34);doll(cx,HERO,{w:moving0&&!calmMotion?wph:0,smile:1,blink:tick%210<8});cx.restore()}});
+ if(mode!='title')mob.push({x:px,y:py,f(){const p=I(G.px,G.py);cx.save();cx.translate(p[0],p[1]+3);cx.scale(.34*look,.34);doll(cx,HERO,{w:moving0&&!calmMotion?wph:0,smile:1,blink:tick%210<8});cx.restore();if(G.sac){const k=aim('piege_sac_epaule');k&&kimg(cx,k,p[0]-look*17,p[1]-10+(moving0?Math.sin(wph)*2:0),40/KM[k].h)}}});
  mob.sort((a,b)=>a.x+a.y-b.x-b.y).forEach(m=>{let i=L.findIndex(e=>e.o?m.x<e.o.x+e.o.w-.45&&m.y<e.o.y+e.o.h-.45&&m.x+m.y>e.o.x+e.o.y-9:m.x+m.y<e.m.x+e.m.y);if(i<0)i=L.length;L.splice(i,0,{m})});
  BADG.length=0;L.forEach(e=>e.o?paint(e.o):e.m.f());BADG.forEach(f=>f());desFx();
  if(mode=='play'&&isB()&&gh){cx.globalAlpha=.72+(calmMotion?0:Math.sin(tick/12)*.12);batD(tool-100,...gh,s,rot,rdos);cx.globalAlpha=1}
@@ -975,7 +999,7 @@ $('cRo').onclick=()=>{const k0=tool-100;if(rot&&nivB(k0)<2)rdos=1-rdos;rot=1-rot
 /* écarte les habitants qui se tenaient sur le chantier */
 function settle(){restat();WK.forEach(w=>{if(!free(w.x,w.y)||!free(w.fx,w.fy)){const[x,y]=spot();Object.assign(w,{x,y,fx:x,fy:y,t:1})}});paintGround();hud()}
 function finish(k,x,y){G.nc=(G.nc||0)+1;if(nb()==9&&!G.fin)setTimeout(finIle,4200);const b=BAT[k];const rr0=rot,rd0=rdos;setTool(null);rot=rr0;b.cost.forEach((c,i)=>G.res[i]-=c);G.bat.push({k,x,y,r:rot,dos:rd0});born=[k,tick];{const q=I(x+(rot?b.h:b.w)/2,y+(rot?b.w:b.h)/2);fxA('anim_poussiere',q[0],q[1]+10,240,900)}restat();relier(G.bat.at(-1));if(G.proj==k)G.proj=null;const z=FOG.findIndex(f=>f[4]==nb());if(z>=0)chasse(z);settle();fan();save();
- rot=0;say('Basile',[nb()==1?'Regarde : la brume s’en va !':nb()==10?'Plus de brume ! On voit toute l’île !':pick(['La brume recule !','Encore un peu de brume en moins !','Et hop, la brume s’en va !']),b.ok])}
+ rot=0;say('Basile',[nb()==1?'Regarde : la brume s’en va !':nb()==10?'Plus de brume ! On voit toute l’île !':nb()>10?'Ton port grandit !':pick(['La brume recule !','Encore un peu de brume en moins !','Et hop, la brume s’en va !']),b.ok])}
 let born=[-1,0];
 /* téléphone : l'île d'abord. La barre reste fermée, et disparaît pendant qu'on pose */
 const TEL=matchMedia('(max-width:600px),(max-height:500px)');let barO=0;
@@ -985,10 +1009,12 @@ $('bCons').onclick=()=>{path=[];barO=1;tab='B';hud()};$('barX').onclick=()=>{bar
 function setTool(t){tool=t;hov=null;gh=null;moving=null;rot=0;rdos=0;path=[];if(isB()){gh=suggest(t-100);if(gh){const b=BAT[t-100],a=I(gh[0]+b.w/2,gh[1]+b.h/2),h=I(G.px,G.py);pan=[a[0]-h[0],a[1]-h[1]]}}hud()}
 const thumb={},pic2=(b,k)=>pic(imgB(k),124,112);
 const art=(k,w,h,f)=>thumb[k]?clone(thumb[k]):clone(thumb[k]=CV(w,h,f,2));
+/* les bâtiments en plus : au Port seulement, quand il est fini ; l'enclos et le piège viennent avec le palais */
+const dispo=k=>!G.ile&&G.m>=8&&nb()>=10&&(k<20||k==20&&nivB(0)>=6||k==21&&nivB(0)>=8&&has(20));
 function cards(){const B=tab=='B',free8=G.m>=8;$('bar').hidden=G.m<7&&tool==null;$('bar').classList.toggle('guide',G.m<7);$('tB').className=B?'on':'';$('tD').className=B?'':'on';$('tD').hidden=G.m<7;$('bJeu').hidden=G.m<5;$('bCar').hidden=G.m<6;
  const want=G.m==1?0:G.m==4?1:free8&&G.proj!=null&&BAT[G.proj].cost.every((c,i)=>G.res[i]>=c)?G.proj:null;if(want!=null&&!B&&tool==null)$('tB').classList.add('hint');if(G.m==7&&B)$('tD').classList.add('hint');
  const card=(a,n,cost,f,cl)=>{const b=document.createElement('button');b.className=cl||'';const t=document.createElement('span');if(typeof cost=='string')t.textContent=cost;else cost.forEach((c,i)=>{if(!c)return;const q=document.createElement('i');q.textContent=c;if(G.res[i]<c)q.className='miss';t.append(ico(i),q)});b.append(a,n,t);b.onclick=f;return b};
- let L;if(B){const list=BAT.map((b,k)=>k).filter(k=>free8||has(k)||k==0||(k==1&&G.m>=4)).sort((a,b)=>has(a)-has(b));
+ let L;if(B){const list=BAT.map((b,k)=>k).filter(k=>(k<10?free8||k==0||(k==1&&G.m>=4):dispo(k))||has(k)).sort((a,b)=>has(a)-has(b));
   L=list.map(k=>{const b=BAT[k],kk=imgB(k),a=art('b'+k+kk,124,112,c=>fit(c,kk,124,112));
    return card(a,b.n,has(k)?'Construit':b.cost,()=>{if(has(k)){const o=OB.find(o=>o.t=='bat'&&o.k==k);setTool(null);pan=[0,0];return goTo(o.x,o.y)}if(b.cost.every((c,i)=>G.res[i]>=c)){G.proj=k;pan=[0,0];return setTool(100+k)}G.proj=k;setTool(null);beep(392);achat(b.n,pic2(b,k),b.cost);save()},(tool==100+k||(G.proj==k&&!has(k)&&free8)?'on ':'')+(has(k)?'done ':'')+(want==k&&tool==null?'hint':''))})}
  else L=DECO.map((d,i)=>card(art('d'+i,124,112,c=>{c.translate(62,d.n=='Arbre'||d.n=='Lampadaire'?98:68);d.f(c)}),d.n,d.cost,()=>setTool(tool===i?null:i),(tool===i?'on ':'')+(G.m==7&&tool==null&&i==1?'hint':'')));
@@ -1014,13 +1040,13 @@ const goals=()=>{const pl=G.proj!=null&&!has(G.proj)?BAT[G.proj]:null;
  if(tool===-1)return['Que veux-tu bouger ?','Touche-le.'];
  if(isB())return[G.m<8&&MI[G.m].go?MI[G.m].t:'Où ?','Fais-le glisser, ou touche l’herbe pour changer de place.'];if(tool!=null)return[G.m==7?MI[7].t:DECO[tool].n,'Ça coûte '+costT(DECO[tool].cost)+'. Touche l’herbe.'];
  if(G.m<8)return[MI[G.m].t,''];
- if(G.abi?.length)return[duD(G.abi[0]),'Les lapins l’ont abîmé'+(/^la /.test(laD(G.abi[0]))||G.abi[0]==5?'e.':'.')];if(!G.vh&&has(0))return['Entre dans ta maison !',''];if(alogee().length&&has(0))return['Amène '+LUM[alogee()[0]].n+' chez toi !',''];
+ if(G.abi?.length)return[duD(G.abi[0]),'Les lapins l’ont abîmé'+(/^la /.test(laD(G.abi[0]))||G.abi[0]==5?'e.':'.')];if(!G.ile&&G.sac&&has(20))return['Porte le lapin à l’enclos !',''];if(!G.ile&&G.pg?.e==3&&has(21))return['Un lapin est pris !','Va le chercher.'];if(!G.vh&&has(0))return['Entre dans ta maison !',''];if(alogee().length&&has(0))return['Amène '+LUM[alogee()[0]].n+' chez toi !',''];
  const hid=HID.some(h=>fogAt(h.x,h.y)<0&&lumHere(h)),lu=hid?'Un Lumi se cache sur l’île !':'';
- if(nb()==10)return hid?['Trouve le Lumi caché !','']:['Une nouvelle île t’attend !','Va au bateau, au bout du ponton.'];
+ if(nb()>=10&&!pl)return hid?['Trouve le Lumi caché !','']:['Une nouvelle île t’attend !','Va au bateau, au bout du ponton.'];
  if(pl){const mi=pl.cost.map((c,i)=>Math.max(0,c-G.res[i]));return mi.some(c=>c)?['Pour '+pl.la,'Il faut encore '+costT(mi)+'.']:['Tu peux construire !','Touche la carte '+pl.n+'.']}
  return['Choisis un bâtiment !',lu&&nb()%2?lu:'Il chassera la brume.']};
-const target=()=>{if(mode!='play'||tool!=null)return null;if(G.m<8)return MI[G.m].at?.()||null;if(G.abi?.length)return OB.find(o=>o.t=='bat'&&o.k==G.abi[0]);if((!G.vh||alogee().length)&&has(0))return OB.find(o=>o.t=='bat'&&o.k==0);if(G.proj!=null&&!has(G.proj)){const i=BAT[G.proj].cost.findIndex((c,i)=>c>G.res[i]);if(i>=0)return host(i)}if(nb()==10)return HID.find(h=>fogAt(h.x,h.y)<0&&lumHere(h))||OB.find(o=>o.t=='voile')||null;return null};
-function check(){if(!$('ask').hidden)return;if(G.m>=8){if(nb()==10&&[0,1,2,3].every(l=>G.lum.includes(l))&&!G.fin&&!G.ile){G.fin=1;save();fire=900;say('Basile',['Tu as tout reconstruit !','Ce soir, c’est la fête !'])}return}
+const target=()=>{if(mode!='play'||tool!=null)return null;if(G.m<8)return MI[G.m].at?.()||null;if(G.abi?.length)return OB.find(o=>o.t=='bat'&&o.k==G.abi[0]);if(!G.ile&&(G.sac||G.pg?.e==3)){const o=OB.find(o=>o.t=='bat'&&o.k==(G.sac?20:21));if(o)return o}if((!G.vh||alogee().length)&&has(0))return OB.find(o=>o.t=='bat'&&o.k==0);if(G.proj!=null&&!has(G.proj)){const i=BAT[G.proj].cost.findIndex((c,i)=>c>G.res[i]);if(i>=0)return host(i)}if(nb()>=10)return HID.find(h=>fogAt(h.x,h.y)<0&&lumHere(h))||OB.find(o=>o.t=='voile')||null;return null};
+function check(){if(!$('ask').hidden)return;if(G.m>=8){if(nb()>=10&&[0,1,2,3].every(l=>G.lum.includes(l))&&!G.fin&&!G.ile){G.fin=1;save();fire=900;say('Basile',['Tu as tout reconstruit !','Ce soir, c’est la fête !'])}return}
  if(G.said!=G.m){G.said=G.m;moved=false;restat();MI[G.m].go?.();hud();save();speak(MI[G.m].t);return}
  if(MI[G.m].ok()){G.m++;restat();if(G.m==8){tab='B';setTool(null);say('Basile',['Super ! Va décorer ta maison !'])}hud();save()}
  else if(MI[G.m].go&&tool==null)MI[G.m].go()}
@@ -1507,7 +1533,7 @@ PB.parts=()=>{const i=R(0,1),z=ASK[i](),d=document.createElement('div');d.innerH
 const nuage=(c,x,y,s,a=1)=>{c.save();c.globalAlpha*=a;c.translate(x,y);c.scale(s,s);for(const[o,k]of[[3,'#1d2b44'],[0,'#f4f7ff']])for(const[u,v,r]of[[-16,4,12],[16,4,12],[0,-5,16],[0,6,14]])el(c,u,v,r+o,(r+o)*.86,k);c.restore()};
 const mini=(c,x,y,s)=>{c.save();c.translate(x,y);c.scale(s,s);rr(c,-13,-4,26,20,3,'#fff0c9',LN,3);pl(c,[[-19,-2],[0,-20],[19,-2]],'#e0563c',LN,3);rr(c,-4,4,8,12,2,'#9c6538',LN,2);c.restore()};
 /* la jauge : 10 nuages, et chaque maison construite en remplace un */
-function jauge(){const n=nb(),b=$('jbr');b.hidden=G.m<1;b.setAttribute('aria-label',n+' bâtiments sur 10. Encore '+(10-n)+' morceaux de brume.');b.replaceChildren(CV(330,36,c=>{for(let i=0;i<10;i++)i<n?mini(c,18+i*32.6,19,.78):nuage(c,18+i*32.6,18,.48)},2))}
+function jauge(){const n=Math.min(10,nb()),b=$('jbr');b.hidden=G.m<1;b.setAttribute('aria-label',n+' bâtiments sur 10. Encore '+(10-n)+' morceaux de brume.');b.replaceChildren(CV(330,36,c=>{for(let i=0;i<10;i++)i<n?mini(c,18+i*32.6,19,.78):nuage(c,18+i*32.6,18,.48)},2))}
 const dessBrume=()=>CV(330,130,c=>{const M=KM.xm3,q=104/M.h;kimg(c,'xm3',62,124,q);pl(c,[[132,56],[160,56],[160,42],[190,66],[160,90],[160,76],[132,76]],'#5cb52c',LN,3.4);nuage(c,262,74,1.5);ln(c,[[222,112],[302,28]],LN,12);ln(c,[[222,112],[302,28]],'#e0563c',7)},2);
 const regle=()=>{const d=dessBrume();d.className='lv';speak('La brume cache l’île ! Construis, et la brume s’en va !');boite('La brume cache l’île !',d,['Construis : la brume s’en va !'],[['J’ai compris !',()=>{G.br=1;save();hud()},'vert']])};
 $('jbr').onclick=()=>{if(mode=='play')regle()};
@@ -1678,7 +1704,7 @@ $('bCar').onclick=()=>{if(idle())album()};
 const PRIX=6;
 
 /* ---------- bâtiments abîmés ---------- */
-const casse=k=>!!G.abi?.includes(k),abimer=n=>{const L=mix(G.bat.map(b=>b.k).filter(k=>k&&!casse(k))).slice(0,n);G.abi=[...(G.abi||[]),...L];restat();hud();save();return L};
+const casse=k=>!!G.abi?.includes(k),abimer=n=>{const L=mix(G.bat.map(b=>b.k).filter(k=>k&&k<20&&!casse(k))).slice(0,n);G.abi=[...(G.abi||[]),...L];restat();hud();save();return L};
 const planches=(c,q=1)=>{c.save();c.scale(q,q);for(const[a,y]of[[.32,-8],[-.28,14]]){c.save();c.translate(0,y);c.rotate(a);rr(c,-52,-9,104,18,4,'#b97a48',LN,4);for(const x of[-42,42])el(c,x,0,3,3,LN);ln(c,[[-30,-2],[-8,-2]],'#8f5a30',2.5);ln(c,[[6,3],[28,3]],'#8f5a30',2.5);c.restore()}c.restore()};
 const casseD=(o,s)=>{const p=I(o.x+o.w/2,o.y+o.h/2);cx.save();cx.translate(p[0],p[1]-34);for(let j=0;j<4;j++){const t=((calmMotion?40:s)/170+j/4)%1;cx.globalAlpha=.6*(1-t);el(cx,(j-1.5)*26+Math.sin(t*6+j)*7,-30-t*70,9+t*13,8+t*11,'#5a5f70')}cx.globalAlpha=1;planches(cx,1.05);cx.restore()};
 /* petite image d'un bâtiment, intact ou abîmé */
@@ -2133,7 +2159,7 @@ PB.calcul=()=>{const a=G.an;let q,v,h;
  return{q,v,w:[v+1,v-1,v+10,Math.max(0,v-10)],h,s:'Calcul'}};
 PB.livre=()=>Math.random()<.5?PB.lis():PB.mots();
 Object.assign(NOTION,{potager:'Le potager',recette:'Les recettes',calcul:'Le calcul',livre:'Lire'});
-const EDUB={3:['potager','Compte et partage les légumes !',1],4:['recette','Recettes et parts de gâteau !',2],5:['calcul','Calcule avec la maîtresse !',0],7:['livre','Lis et trouve la bonne réponse !',1]};
+const EDUB={3:['potager','Compte et partage les légumes !',1],4:['recette','Recettes et parts de gâteau !',2],5:['calcul','Calcule avec la maîtresse !',0],7:['livre','Lis et trouve la bonne réponse !',1],10:['nombres','Range et compare les nombres !',0],11:['potager','Compte les carottes !',1],12:['probleme','Résous un petit problème !',1],13:['mots','Trouve le bon mot !',1],14:['probleme','Résous un problème de marin !',0],15:['duo','Choisis le mot juste !',2],16:['livre','Lis et trouve la bonne réponse !',2],17:['nombres','Compte les étoiles !',2],18:['calcul','Fais marcher la machine !',0],19:['mots','Des mots en musique !',1]};
 function eduGo(k){const[j,t,i]=EDUB[k];JC=j;CB=k;question(NOTION[j],adapte(j,PB[j]),j=='livre'?2:3,(ok,f)=>{faute=f||0;gagneF(i,null)},null)}
 function eduB(k){CB=null;const[j,t,i]=EDUB[k];speak(BAT[k].n+'. '+t+' C’est gratuit.');boite(BAT[k].n,vueBat(k),[t,'Gratuit ! Tu gagnes des '+['bûches','coquillages','pièces'][i]+'.'],[['Jouer !',()=>eduGo(k),'vert'],['Sortir',null,'sort']])}
 [3,4,5,7].forEach(k=>delete JEU[k]);
@@ -2405,33 +2431,45 @@ var CB=null,PAYI=null;
 /* le niveau est rangé dans le bâtiment lui-même (G.bat[i].nv), donc chaque île garde les siens ; ancienne sauvegarde = niveau 1 */
 function batO(k){return G.bat.find(b=>b.k==k)}
 function nivB(k){return Math.max(1,batO(k)?.nv|0)}
-function nivMax(k){return k==0&&!(famIle(ILE)>=0)?8:5}
+function nivMax(k){if(k>19)return 1;return k==0&&!(famIle(ILE)>=0)?8:5}
 const COP=[,,[6,3,2],[9,6,5],[14,10,9],[20,15,14],[28,22,20],[38,30,28]];
 /* coût du niveau suivant : il monte à chaque niveau */
 function coutNiv(k){const L=nivB(k);if(k==0&&COP[L])return COP[L].map(c=>Math.round(c*prix()));return BAT[k].cost.map(c=>c?Math.ceil(c*(.6+.5*L)):L>=3?L+1:0)}
 const peutNiv=k=>G.m>=8&&has(k)&&!casse(k)&&nivB(k)<nivMax(k)&&coutNiv(k).every((c,i)=>G.res[i]>=c);
 /* ce que le niveau apporte, en mots simples */
 function plusNiv(k,L){const n=L-1;if(k==0)return L<2?'Améliore : ton coffre donnera plus !':'Le coffre de ta maison donne '+(1+L)+' au lieu de 2.';const E=EDUB[k];
- if(E)return n?'+'+qty(n,E[2])+' à chaque partie gagnée ici.':'Améliore pour gagner plus ici !';
+ if(E&&k<20)return n?'+'+qty(n,E[2])+' à chaque partie gagnée ici.':'Améliore pour gagner plus ici !';
  return n?'+'+n+' ressource'+(n>1?'s':'')+' en bonus à chaque partie ici.':'Améliore pour gagner un bonus ici !'}
 const etoileP=(c,x,y,r,f)=>{const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;p.push([x+Math.cos(a)*q,y+Math.sin(a)*q])}pl(c,p,f,LN,Math.max(1.6,r/6))};
 /* rangée d'étoiles : pleines jusqu'au niveau, vides après */
 const etoilesV=(L,M,r=14)=>CV(M*(r*2+4)+4,r*2+6,c=>{for(let i=0;i<M;i++)etoileP(c,r+4+i*(r*2+4),r+3,r,i<L?'#ffd23f':'#fff6df')},2);
 /* sous le bâtiment, sur l'île : ses étoiles ; une flèche verte quand on peut l'améliorer */
-function nivD(o,s){BADG.push(()=>nivD0(o,s))}
+function nivD(o,s){if(o.k>19)return;BADG.push(()=>nivD0(o,s))}
 function nivD0(o,s){const L=nivB(o.k),p=I(o.x+o.w,o.y+o.h),y=p[1]-12,w=L*17+10;
  rr(cx,p[0]-w/2,y-11,w,22,11,'#1d2b44cc',0);for(let i=0;i<L;i++)etoileP(cx,p[0]-w/2+13+i*17,y,7.5,'#ffd23f');
  if(peutNiv(o.k)){const q=I(o.x+o.w/2,o.y+o.h/2),b=Math.sin(s/14)*4,X=q[0]+o.w*30,Y=q[1]-110+b;pl(cx,[[X,Y-22],[X+16,Y-4],[X+7,Y-4],[X+7,Y+12],[X-7,Y+12],[X-7,Y-4],[X-16,Y-4]],'#4fc94a',LN,3)}}
 const bat0=TALK.bat;
 TALK.bat=o=>{CB=null;PAYI=null;if(G.m<8||casse(o.k))return bat0(o);menuBat(o.k)};
-function menuBat(k){const b=BAT[k],L=nivB(k),M=nivMax(k),fin=L>=M,c=coutNiv(k),assez=c.every((n,i)=>G.res[i]>=n),ent=k==0;
+/* ---------- le piège à lapins et l'enclos ---------- */
+let pgT=0;const pgE=(e,t=0)=>{G.pg={e,t};save();hud()};
+setInterval(()=>{if(mode!='play'||REAL||G.ile||!has(21)||!G.pg)return;const P=G.pg;if(P.e==2){if(performance.now()-pgT>4200){pgE(3);say('Basile',['Clac ! Un lapin est pris !','Va le chercher.'])}return}
+ if(P.e==1&&$('ask').hidden&&tool==null){P.t-=nuit>.3?2.5:1;if(P.t<=0){pgT=performance.now();P.e=2;const o=OB.find(o=>o.t=='bat'&&o.k==21);setTimeout(()=>{if(G.pg?.e!=2||!o)return;const q=I(o.x+1,o.y+1);fxA('anim_poussiere',q[0],q[1]+20,190,900);beep(196,147)},3400)}}},1000);
+function piege(){const e=G.pg?.e||0,D=(id,h=130)=>{const k=aim(id);return k?pic(k,150,h):null};
+ if(e==3){speak('Un lapin ! Mets-le dans le sac.');return boite('Un lapin !',D('piege_cage_tombee_lapin'),['Mets-le dans le sac, tout doucement.'],[['Dans le sac !',()=>{if(!has(20)){return say('Basile',['Il faut d’abord un enclos !'])}G.sac=1;pgE(0);beep(523,659);say('Basile',['Bien joué ! Porte-le à l’enclos.'])},'vert'],['Plus tard',null]])}
+ if(e)return say('Basile',['Chut ! Le piège est prêt.','Un lapin va venir…']);
+ achat('Carottes mauves',D('piege_botte_carottes_mauves'),has(11)?[0,0,1]:[0,2,3],()=>{(has(11)?[0,0,1]:[0,2,3]).forEach((n,i)=>G.res[i]-=n);pgE(1,20+Math.random()*30);beep(523,659,784);say('Basile',['Le piège est prêt !','Un lapin va venir la manger.'])})}
+function enclos(){const n=G.lap||0,k=aim('lapin_enclos_mange'),im=k?pic(k,130,120):null;
+ if(G.sac){G.sac=0;G.lap=n+1;const o=OB.find(o=>o.t=='bat'&&o.k==20);if(o){const q=I(o.x+1.5,o.y+1.5);fxA('anim_coeurs',q[0],q[1]-30,220,1400)}fan();beep(523,659,784,1047);hud();save();return say('Basile',[n?'Un ami de plus ! Ils sont '+(n+1)+' lapins.':'Ton premier lapin est chez lui !','Il est tout content.'])}
+ if(!n)return boite('L’enclos',im,['Il est vide pour l’instant.',nivB(0)>=8?has(21)?'Attrape des lapins avec le piège !':'Construis un piège à lapins !':'Avec un palais de niveau 8, tu auras un piège à lapins !'],[['D’accord',null,'vert']]);
+ const j=eduN()-(G.lc||0),g=Math.min(10,n);boite('L’enclos',im,[n+(n>1?' lapins vivent ici.':' lapin vit ici.'),j>=2?'Ils ont trouvé des pièces !':'Joue à des jeux pour apprendre : les lapins chercheront des pièces.'],[...(j>=2?[[[ico(2),'Ramasser '+g],()=>{G.res[2]+=g;G.lc=eduN();fan();hud();save()},'vert']]:[]),['Fermer',null]])}
+function menuBat(k){if(k==20)return enclos();if(k==21)return piege();const b=BAT[k],L=nivB(k),M=nivMax(k),fin=L>=M,c=coutNiv(k),assez=c.every((n,i)=>G.res[i]>=n),ent=k==0;
  const nom=b.n,st=etoilesV(L,M);st.className='niv';
  const up=document.createElement('span');up.className='up';up.append('Améliorer ',...(fin?[]:[puces(c)]));if(!fin&&matQ(k))up.lastChild.append(matV(famIle(ILE),matQ(k)));
  speak(b.n+', niveau '+L+'. '+(ent?'Tu veux entrer ou améliorer ?':'Tu veux jouer ou améliorer ?'));
  boite(nom,vueBat(k),[st,'Niveau '+L+' sur '+M,k==9&&famIle(ILE)>=0?'Plus il grandit, plus le monde est beau.':plusNiv(k,L),...(fin?['Niveau maximum ! Bravo !']:[])],[[ent?'Entrer':'Jouer',()=>EDUB[k]?eduGo(k):bat0({k}),'vert'],...(fin?[]:[[up,()=>ameliorer(k),'amel'+(assez?'':' manque')]]),['Sortir',null,'sort']])}
 function ameliorer(k,pr){const fM=famIle(ILE),qM=matQ(k);if(qM>matN(fM)){speak('Il te faut '+MMA[fM]+'. Joue ici pour en gagner !');const v=matV(fM,(matN(fM))+' / '+qM);v.classList.add('gros');return boite(BAT[k].n,vueBat(k),['Il te faut '+MMA[fM]+'.',v,'Joue ici pour en gagner !'],[['Gagner',()=>jeu(R(0,has(1)?2:1),()=>menuBat(k)),'vert'],['Plus tard',null]])}const L=nivB(k),t2=k==0?TPA[L+1]:0,gr=t2>TPA[L];if(gr&&!placePalais(batO(0),t2))return pasDePlace();const c=coutNiv(k),b=BAT[k],id=`bat_${BNO[k]}_n${L+1}_avant`;if(!pr&&AI[id])return avecArt([id],()=>ameliorer(k,1));const art=vueBat(k,124,112,0,L+1);
  achat('Niveau '+(L+1),art,c,()=>{const o=batO(k);if(!o)return;const pl=gr&&placePalais(o,t2);if(gr&&!pl)return pasDePlace();c.forEach((n,i)=>G.res[i]-=n);if(qM)matP(fM,-qM);o.nv=L+1;if(k==9&&fM>=0)setTimeout(()=>{paintGround();const q=I(o.x+1,o.y+1);for(let i=0;i<4;i++)setTimeout(()=>fxA('anim_feu_artifice',q[0]+[-170,150,-60,90][i],q[1]-[230,260,330,180][i],260,1500),i*450)},1300);if(pl){[o.x,o.y]=pl;const dd=d=>d.x>=o.x&&d.y>=o.y&&d.x<o.x+t2&&d.y<o.y+t2;G.deco=G.deco.filter(d=>{if(!dd(d))return 1;DECO[d.k].cost.forEach((c,j)=>G.res[j]+=c);return 0});restat();if(G.px>o.x-.5&&G.py>o.y-.5&&G.px<o.x+t2+.5&&G.py<o.y+t2+.5){const[x,y]=quai();G.px=x+.5;G.py=y+.5;sync();path=[];trail=[];pan=[0,0]}relier(o);settle()}born=[k,tick];{const w=BAT[k],q=I(o.x+(o.r?w.h:w.w)/2,o.y+(o.r?w.w:w.h)/2);fxA('anim_poussiere',q[0],q[1]+10,240,1100);setTimeout(()=>{fxA('anim_etincelles',q[0],q[1]-50,260,1000);fxA('anim_confettis',q[0],q[1]-90,280,1300)},1250)}beep(392,523,659,784,1047);fan();hud();save();
-  const La=laD(k)[0].toUpperCase()+laD(k).slice(1);say('Basile',['Bravo ! '+La+' '+(k==0&&L+1>=5&&!(fM>=0)?'devient '+(L+1==8?'un palais':L+1>5?'un château':'un manoir'):'passe au niveau '+(L+1))+' !',k==9&&fM>=0?'Le monde devient plus beau !':plusNiv(k,L+1)])},()=>menuBat(k))}
+  const La=laD(k)[0].toUpperCase()+laD(k).slice(1);say('Basile',['Bravo ! '+La+' '+(k==0&&L+1>=5&&!(fM>=0)?'devient '+(L+1==8?'un palais':L+1>5?'un château':'un manoir'):'passe au niveau '+(L+1))+' !',k==9&&fM>=0?'Le monde devient plus beau !':k==0&&L+1==6?'Tu peux construire un enclos !':k==0&&L+1==8?'Tu peux construire un piège à lapins !':plusNiv(k,L+1)])},()=>menuBat(k))}
 /* ---------- les jeux d'arcade avec leurs vrais décors ---------- */
 const JART={1:['fond_arcade_caisses'],2:['fond_arcade_frites','frites_mouton','frites_chariot','frites_crabe','frites_tronc','frites_client_1','frites_client_2','frites_client_3','frites_friterie'],3:['arcade_recolte_fond','arcade_recolte_parcelle'],4:['arcade_pains_fond','arcade_pains_caisse','arcade_pains_pain_dore'],5:['arcade_cubes_fond','arcade_cubes_cube'],6:['arcade_fantomes_fond','arcade_fantomes_fantome','arcade_fantomes_lanterne'],7:['arcade_livres_fond','arcade_livres_mur_etageres','arcade_livres_livre','arcade_livres_etoile_sol'],8:['fond_arcade_miroirs'],9:['fond_arcade_cloches']};
 for(const k in JEU)if(JART[k]){const f0=JEU[k].f;JEU[k].f=e=>avecArt(JART[k],()=>{if(k==2&&arcP?.ok)remplF();f0(e)})}
