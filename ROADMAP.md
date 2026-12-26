@@ -72,8 +72,8 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [ ] (joli) Ponton : sur les planches très courtes (« 10 m », « 5 m »), le texte dépasse un peu.
 - [ ] (joli) Bouton « Entrer » flottant pour tous les bâtiments : pour un bâtiment, « Jouer » serait plus clair (il ouvre le menu Jouer / Améliorer).
 - [ ] (gênant) Jeux d'arcade : 3 touchers pour jouer (bâtiment, Jouer, choisir la ressource). Idée : payer d'office avec la ressource la plus abondante, et garder le choix en petit.
-- [ ] (gênant) Au niveau 5, des bâtiments voisins se touchent ou se cachent : à régler avec l'étape B.
-- [ ] (joli) Les étoiles de niveau sous les bâtiments sont trop petites quand on dézoome.
+- [x] (gênant) Bâtiments collés : Réglages, « Espacer les bâtiments », avec retour en arrière (26 déc.).
+- [x] (joli) Étoiles de niveau plus grandes quand on dézoome (26 déc.).
 - [ ] (à décider avec l'auteur) Quatre jeux d'arcade ont reçu de beaux décors mais ne sont plus jouables (récolte, pains sauteurs, cubes, livres), remplacés par des jeux pour apprendre. Ne pas les remettre sans son accord.
 - [x] (gênant) Trois boutons bleus à gauche : ils portent maintenant un nom (Lumis, Menu, Jeux). Le bouton Menu garde une icône de maison, à changer si une icône de menu arrive.
 - [ ] (joli) Création du personnage : 3 « Suite » puis « C'est parti » ; c'est rapide au doigt, mais un bouton « Jouer tout de suite » dès le premier onglet aiderait les petits. Sur l'onglet Habits, la rangée des pantalons est à moitié cachée (il faut faire défiler).
@@ -104,7 +104,7 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 - [x] **A. Jouer ou Améliorer** (26 déc. matin) — Toucher un bâtiment ouvre une fenêtre avec deux gros boutons : *Jouer* (ce qui se passait avant) et *Améliorer* (niveau suivant, coût croissant affiché en ressources). Niveaux 1 à 5 pour tous les bâtiments (`G.niv = {k: niveau}`), sauvegarde migrée. Petites étoiles de niveau sous le bâtiment sur l'île. Chaque niveau donne un petit plus (ex. +1 ressource gagnée dans les jeux de ce bâtiment).
 - [x] **A2. Brancher les images du village** (26 déc. 10 h 25)
-- [ ] **B. Écart et emprise** (en partie : la place proposée laisse 3 cases d'écart quand c'est possible ; reste le terrain en pointillés et la proposition d'écarter les bâtiments déjà collés) — Chaque bâtiment réserve un **terrain** autour de lui (marge d'au moins 2 cases) pour pouvoir grandir. `canBuild`/`suggest` respectent ces terrains ; dessin léger du terrain (pointillés) en mode construction. Les bâtiments existants trop proches : proposer de les déplacer (pas de destruction).
+- [x] **B. Écart et emprise** (en partie : la place proposée laisse 3 cases d'écart quand c'est possible ; reste le terrain en pointillés et la proposition d'écarter les bâtiments déjà collés) — Chaque bâtiment réserve un **terrain** autour de lui (marge d'au moins 2 cases) pour pouvoir grandir. `canBuild`/`suggest` respectent ces terrains ; dessin léger du terrain (pointillés) en mode construction. Les bâtiments existants trop proches : proposer de les déplacer (pas de destruction).
 - [x] **C. Le palais** (26 déc. 11 h) — La maison monte jusqu'au niveau 8 : niveaux 1-2 = `xm3`/`xm4`, niveaux 3 à 8 = `art/palais/bat_maison_n3_avant` à `n8`. L'emprise grandit (2×2 → 3×3 → 4×4 → 5×5). Si pas la place, on le dit et on propose « Déplacer ».
 - [x] **D. L'enclos** (28 déc.) — Palais niveau 6+ : bouton *Ajouter un enclos* (clôture `cloture`, herbe). Il compte les lapins capturés et les montre qui sautillent.
 - [x] **E. Les pièges à lapins** (28-29 déc.) — Palais niveau 8 : construire des pièces-pièges (petite cabane ouverte, carotte mauve visible, corde qui tient une cage). La nuit des lapins (ou au hasard la nuit sur l'île), un lapin entre, mange la carotte, la corde se coupe, la cage tombe (animation). Le héros va chercher le lapin : il apparaît dans un **sac scellé** à porter (icône au-dessus du héros) jusqu'à l'enclos. Recharger = acheter des carottes mauves avec des ressources. Les lapins de l'enclos rapportent un peu de ressources chaque jour de jeu.
@@ -114,7 +114,7 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - [x] **M3. Un premier monde complet : le Lagon** — Sol, décors, ponts, bâtiments et ressources du Lagon à la place des bâtiments du village ; terrain plus grand, zones à acheter, monument et niveau du monde. Migration des sauvegardes.
 - [x] **M4. Les cinq autres mondes** — Glaces, Célestes, Bois Clairs, Feu, Brumes, avec le même moteur et leurs données.
 - [x] **M5. L'île du Port plus grande** (les quatre terres à acheter sont faites, sur toutes les îles ; restent les dix bâtiments) — Terrain plus grand, agrandissements à acheter (`ile_panneau_a_vendre`, `ile_agrandissement_terre`), dix nouveaux bâtiments (`art/batiments`) : scierie, ferme aux carottes mauves, étable, serre, chantier naval, tour de guet, musée, observatoire, atelier, kiosque.
-- [ ] **J. Surprises et finition** (3 janv.) — Effets (particules, rebonds), sons, petites fêtes quand un niveau monte, saisons ou météo, idées de studios. Vérifier téléphone debout/couché et tablette.
+- [x] **J. Surprises et finition** (3 janv.) — Effets (particules, rebonds), sons, petites fêtes quand un niveau monte, saisons ou météo, idées de studios. Vérifier téléphone debout/couché et tablette.
 - [ ] **K. Version finale** (4 janv.) — Tests complets, ancienne sauvegarde, résumé clair dans le Journal (ce qui a été fait, ce qui reste), publication.
 
 ## Comment travailler (à chaque séance)
@@ -145,9 +145,18 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 26 décembre 2026 (14 h 20) — construction, B et J : espacement, musique, sons, surprises
+- Réglages, « Espacer les bâtiments » (`colles`, `espacer`) : au moins 2 cases entre voisins, avec « Remettre comme avant ».
+- Musique inventée au fur et à mesure (`MUZ`), différente au Port et dans chaque monde, avec un fond de mer ou de vent ; bouton « Couper la musique » (`G.mus`). Bruits de hache, marteau, eau, pièces, cage (`bruit`, `BR`).
+- L'air de chaque monde (`AIR`) : pétales, bulles, neige, étoiles, braises, lucioles. Mouettes au-dessus de la mer.
+- Surprises (`surprise`, `SUR`) toutes les 2 à 3 minutes : lapin farceur à toucher, coffre rejeté par la mer. À 10 lapins, leur roi s'installe dans l'enclos. Ruban quand un niveau monte.
+- Parcours complet simulé (sans jouer les épreuves) : Port fini en 20 jeux, 1er monde en 48, les six mondes en 252, tout en 384 environ. Toujours une place pour construire, tout reste joignable. Prix inchangés.
+- Reste : **K** (tests longs au doigt, vrai téléphone si possible, version finale). Pas écouté à l'oreille : la musique est vérifiée seulement par le code.
+- Quatre jeux d'arcade retirés : l'auteur n'a pas encore répondu, ne pas les remettre.
+
 ### 26 décembre 2026 (13 h 30) — page de visite pour l'auteur
 - `demo.html` (GitHub Pages seulement) charge le même `index.html` avec une partie avancée (`demo-partie.json` : Port complet, six mondes bâtis) et une sauvegarde à part (`brumes3-visite`). `demo.html#neuf` la remet à zéro. Garder la ligne `const KEY='brumes3'` dans `index.html` : la page la remplace.
-- Demande de l'auteur, **pas encore faite** : pouvoir visiter les autres mondes depuis les réglages, partie « Pour les adultes » (`espace`), sans toucher à la partie de l'enfant.
+- Visiter les mondes depuis les réglages : **abandonné** à la demande de l'auteur (la page de visite suffit).
 
 ### 26 décembre 2026 (13 h 15) — construction, F : les ressources qui poussent
 - Arbres du Port (`TALK.arbre`, `G.co`) : avec un potager de niveau 2, toucher un grand arbre donne 3 bois ; souche, pousse, jeune, grand : un stade par jeu pour apprendre.
