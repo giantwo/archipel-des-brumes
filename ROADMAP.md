@@ -66,6 +66,8 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - **Sauvegardes** : les îles 1 à 6 déjà commencées (`G.iles`, `G.ile`) deviennent les six mondes avec leurs bâtiments ; les îles 7 et plus restent visitables. Ne rien effacer.
 
 ### Problèmes connus
+- [ ] (gênant, prioritaire pour l'auteur) « pas aussi fantastique que dans les art kits » : à chaque étape, comparer la capture du jeu avec les `scene_*` et réduire l'écart (décors riches, lumière, profondeur, monuments visibles). Dans les mondes, les bâtiments du village jurent encore avec le décor : à remplacer avec M3 et M4.
+- [ ] (à vérifier) Tablette en double résolution avec les quatre terres achetées : 43 images par seconde en test, contre 60 sur téléphone.
 - [ ] (gênant) Jeux éducatifs sur téléphone debout : le vide est maintenant un beau décor, mais questions et réponses restent petites. Les agrandir, réponses à portée du pouce.
 - [ ] (gênant) Au niveau 5, des bâtiments voisins se touchent ou se cachent : à régler avec l'étape B.
 - [ ] (joli) Les étoiles de niveau sous les bâtiments sont trop petites quand on dézoome.
@@ -139,6 +141,11 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 26 décembre 2026 (12 h 10) — construction : le rendu des îles se rapproche de l'art kit
+- Remarque de l'auteur : le jeu n'était pas « aussi fantastique que dans les art kits ». `paintGround` refait pour toutes les îles : côtes et chemins arrondis (`contour`, `trace`), tranche de terre, eau claire et écume, relief de l'herbe, ombres des bâtiments, touffes, galets, et vrais rochers, buissons et fleurs du kit le long des bords (décor peint, qui ne bloque pas la marche). Lumière douce sur l'écran (`#lumi`).
+- La logique des cases n'a pas changé : seul le dessin change.
+- Testé : les sept îles, téléphone debout et couché, tablette, ancienne partie, palais et rechargement ; aucune erreur.
 
 ### 26 décembre 2026 (11 h 50) — correction : le Port avait gardé ses anciens sols
 - Remarque de l'auteur : le design de la première île n'avait pas changé. Les sols `sol_herbe`, `sol_sable`, `sol_chemin`, `sol_eau`, `sol_ponton` et les arbres `chene_*`, `pommier_grand`, `sapin_grand` étaient livrés mais pas branchés. C'est fait (`paintGround`, `draw`, `paint`). La mer, le chemin et le ponton changent aussi dans les autres îles.
