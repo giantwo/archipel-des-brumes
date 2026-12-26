@@ -78,13 +78,17 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (gênant) Jeux éducatifs sur téléphone : corrigé le 26 déc. 12 h (classe `qz` : tout tient sur l'écran, réponses en bas, mode couché en deux colonnes).
 - [ ] (joli) Ponton : sur les planches très courtes (« 10 m », « 5 m »), le texte dépasse un peu.
 - [ ] (joli) Bouton « Entrer » flottant pour tous les bâtiments : pour un bâtiment, « Jouer » serait plus clair (il ouvre le menu Jouer / Améliorer).
-- [ ] (gênant) Jeux d'arcade : 3 touchers pour jouer (bâtiment, Jouer, choisir la ressource). Idée : payer d'office avec la ressource la plus abondante, et garder le choix en petit.
+- [x] (gênant) Jeux d'arcade : choisir la ressource. Corrigé le 26 déc. 15 h 30 : un seul gros bouton « Jouer » qui paie avec la ressource la plus abondante, les autres en petit dessous. Il reste 3 touchers (bâtiment, Jouer du menu, Jouer) : pour en gagner un, le bouton Jouer de `menuBat` pourrait payer directement.
 - [x] (gênant) Bâtiments collés : Réglages, « Espacer les bâtiments », avec retour en arrière (26 déc.).
 - [x] (joli) Étoiles de niveau plus grandes quand on dézoome (26 déc.).
 - [ ] (à décider avec l'auteur) Quatre jeux d'arcade ont reçu de beaux décors mais ne sont plus jouables (récolte, pains sauteurs, cubes, livres), remplacés par des jeux pour apprendre. Ne pas les remettre sans son accord.
 - [x] (gênant) Trois boutons bleus à gauche : ils portent maintenant un nom (Lumis, Menu, Jeux). Le bouton Menu garde une icône de maison, à changer si une icône de menu arrive.
 - [ ] (joli) Création du personnage : 3 « Suite » puis « C'est parti » ; c'est rapide au doigt, mais un bouton « Jouer tout de suite » dès le premier onglet aiderait les petits. Sur l'onglet Habits, la rangée des pantalons est à moitié cachée (il faut faire défiler).
-- [ ] (à vérifier) Jeux d'arcade au doigt sur téléphone : commandes, taille, le bouton Sortir qui couvre la barre du haut.
+- [x] (à vérifier) Jeux d'arcade au doigt sur téléphone : vérifié le 26 déc. 15 h 30 (les six jeux, quatre formats). Bouton Sortir réduit dans la barre ; minuteur des fantômes et jauge des frites qui ne passent plus dessous ; fenêtres de paiement et de fin qui tiennent en mode couché.
+- [ ] (gênant, à décider) Nuit des lapins : « Sortir » en pleine partie compte comme perdu, et un bâtiment est abîmé. Un enfant qui touche Sortir par erreur le vit comme une punition. Idée : demander « Tu arrêtes ? Les lapins vont gagner » avant.
+- [ ] (gênant) Caisses : difficile pour les petits (en 1re-2e, il faut 5 rangées sur 6 colonnes) ; un enfant qui joue au hasard finit avec 0 rangée. À regarder avec le premier essai guidé.
+- [ ] (gênant) Port de la partie de visite : le palais niveau 8 cache entièrement le marché, qu'on ne peut plus toucher. « Espacer les bâtiments » aide ; à vérifier sur une vraie partie.
+- [ ] (joli) Fantômes : la lanterne est sous le doigt, donc cachée par lui.
 
 ## Plan des étapes
 
@@ -151,6 +155,17 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 26 décembre 2026 (15 h 30) — séance TEST : les jeux d'arcade sur téléphone
+- Joué au doigt (Chrome sans écran, tactile), partie de visite chargée : livraison (frites), caisses, fantômes, miroirs, cloches, nuit des lapins, en 390×700, 360×600, 740×360 et 1024×700. Toucher un bâtiment sur l'île, Jouer, payer, jouer, Sortir, écran de fin. Les jeux se gagnent tous au doigt (livraison vérifiée en 1re : 4 clients).
+- Corrigé :
+  - (gênant) Paiement : un seul gros bouton « Jouer » avec l'icône de la ressource la plus abondante ; « Ça coûte 6 bois. » ; les autres ressources en petits boutons dessous (56 px). En couché, tout sur une ligne.
+  - (gênant en couché) Fenêtres de paiement et de fin de jeu coupées en bas en 740×360 : image plus petite et boutons moins hauts quand l'écran fait moins de 420 px de haut (toutes les fenêtres en profitent : réparer, etc.).
+  - (gênant) Bouton Sortir des jeux d'arcade : 120×66, il dépassait de la barre et cachait la jauge des frites, le titre de l'air des cloches, le minuteur des fantômes en couché. Maintenant 96×50 dans la barre ; minuteur et jauge déplacés.
+- Vérifié : ancienne partie à 7 îles (et sans les champs récents) chargée sans perte ; nouvelle partie ; aucune erreur dans la console ; aucune image nouvelle.
+- Une conversation avec l'auteur a publié « Une nouveauté à la fois » pendant ce test : mes changements sont passés par-dessus et ont été retestés ensemble.
+- Problèmes notés, pas corrigés : Sortir pendant la nuit des lapins = bâtiment abîmé ; caisses dures pour les petits ; marché caché derrière le palais dans la partie de visite.
+- Prochaine séance : **construction**, le premier essai guidé de chaque jeu d'arcade (reste à faire de la consigne « tout est progressif »), puis K.
 
 ### 26 décembre 2026 (15 h) — construction : tout est progressif et accompagné
 - `LECONS` : 14 leçons, une seule à la fois et seulement au calme : améliorer (4 bâtiments), missions (5), agrandir l'île (6), potager puis couper un arbre (6), palais (7), pain (8), voyage (île finie), matériau et monument (dans un monde), nouveaux bâtiments du Port (au retour), enclos, piège, carotte. 1re fois : fenêtre « Nouveau ! » lue à voix haute, caméra et flèche ; 2e fois : flèche ; puis plus rien. `G.le` compte, `G.lv` retient les fenêtres vues.
