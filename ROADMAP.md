@@ -50,7 +50,8 @@ L'auteur veut une **version très aboutie début janvier**. Ses mots : « le gam
 - Dossiers : `corrections` (vues arrière du niveau 1, fonds, jeu des frites, sols), `palais` (maison niveaux 3 à 8, enclos, pièges, lapins), `niveaux` (niveaux des 9 autres bâtiments, chantiers), `ressources`, `interface` (icônes, étoiles, ruban, 9 animations), `iles` (sols, décors et bords par univers, carte, bateaux), `personnages` (outils, lapins, portraits), `arcade`, `batiments` (10 nouveaux, niveau 1), `mondes` (12 images par monde, 6 grands paysages `scene_*`, `carte_mondes`).
 - Poser une image : aligner `p` sur le sol au centre de l'emprise ; régler l'échelle pour que la largeur utile `c[2]` couvre l'emprise ; tous les niveaux d'un même bâtiment gardent la même échelle par case, sinon il semble rétrécir. Les vues arrière sont des illustrations, pas des rotations exactes.
 - **Ne jamais tout charger au démarrage** : charger à la demande (île visible, écran ouvert), libérer les paysages quittés, garder l'ancien dessin tant que l'image n'est pas prête ou si elle manque. Viser moins de 4 Mo de plus au premier écran sur téléphone.
-- Publier : ajouter les fichiers de `art/` utilisés avec `as` = le même chemin `art/...` (256 fichiers et 64 Mo au plus par appel, donc en deux appels si besoin). Ils ne sont **pas encore** en ligne au 26 décembre à 10 h.
+- Publier : ajouter les fichiers de `art/` utilisés avec `as` = le même chemin `art/...` (256 fichiers et 64 Mo au plus par appel, donc en deux appels si besoin). `art/index.js` (même contenu que `index.json`, chargé par la page) et 124 images sont en ligne depuis le 26 décembre 10 h 25. **Toute nouvelle image utilisée doit être publiée avec le code**, sinon elle manque en ligne alors qu'elle marche en test : vérifier avec `list_files`.
+- Outils dans le code (section « les images du dossier art/ ») : `aim(id)` rend la clé `'@'+id` utilisable avec `kimg`, `fit`, `pic`, `pied`, `mid`, `plein` quand l'image est prête, sinon `null` et la charge (toujours prévoir l'ancien dessin en secours) ; `aimP(id)` = promesse ; `avecArt([ids],f)` attend puis lance un écran ; `imgB(k,niveau,dos)`, `taiB`, `desB` = bâtiments ; `fxA(id,x,y,taille,durée)` = animations ; `motU` = sol d'univers en motif ; `UNI` = les six univers ; `portD` = portraits ; `JART` = images de chaque jeu d'arcade.
 
 ### Les six mondes (demande du 26 décembre)
 Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais chaque monde doit pouvoir aussi s'agrandir et évoluer ».
@@ -65,17 +66,37 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - **Sauvegardes** : les îles 1 à 6 déjà commencées (`G.iles`, `G.ile`) deviennent les six mondes avec leurs bâtiments ; les îles 7 et plus restent visitables. Ne rien effacer.
 
 ### Problèmes connus
-- [ ] (gênant) Les jeux éducatifs laissent beaucoup de vide sur téléphone debout : agrandir questions et réponses, les mettre à portée du pouce.
+- [ ] (gênant) Jeux éducatifs sur téléphone debout : le vide est maintenant un beau décor, mais questions et réponses restent petites. Les agrandir, réponses à portée du pouce.
+- [ ] (gênant) Au niveau 5, des bâtiments voisins se touchent ou se cachent : à régler avec l'étape B.
+- [ ] (joli) Les étoiles de niveau sous les bâtiments sont trop petites quand on dézoome.
+- [ ] (à décider avec l'auteur) Quatre jeux d'arcade ont reçu de beaux décors mais ne sont plus jouables (récolte, pains sauteurs, cubes, livres), remplacés par des jeux pour apprendre. Ne pas les remettre sans son accord.
 - [ ] (gênant) Trois boutons bleus à gauche (carnet, maison, carte) se ressemblent et n'ont pas de nom : à clarifier ou regrouper.
 - [ ] (gênant) Création du personnage longue sur téléphone avant de pouvoir jouer : vérifier qu'on peut passer tout de suite.
 - [ ] (à vérifier) Jeux d'arcade au doigt sur téléphone : commandes, taille, le bouton Sortir qui couvre la barre du haut.
 
 ## Plan des étapes
 
+### Ordre à suivre et calendrier
+L'ordre des cases ci-dessous ne compte pas : c'est ce tableau qui commande. Il compte environ 59 séances du 26 décembre (11 h 54) au 4 janvier (23 h 54), une sur deux en construction. Les séances TEST s'intercalent. En retard : garder l'ordre, réduire les finitions, jamais les tests.
+
+| Quand | Étapes de construction |
+| --- | --- |
+| 26 déc. | **B** écart et emprise, puis **C** le palais (niveaux 3 à 8, emprise qui grandit) |
+| 27 déc. | fin de **C**, puis **M1** la carte des mondes |
+| 28 déc. | **M2** le voyage lointain |
+| 29 et 30 déc. | **M3** le Lagon, premier monde complet : bâtiments propres, zones à acheter, monument, ressources |
+| 31 déc. | **D** l'enclos et **E** les pièges à lapins |
+| 1er janv. | **F** les ressources qui poussent, début de **M4** |
+| 2 janv. | **M4** les cinq autres mondes |
+| 3 janv. | **M5** l'île du Port plus grande et ses dix nouveaux bâtiments, **J** surprises et finition |
+| 4 janv. | **K** : seulement des tests, des corrections et la version finale. Aucune nouveauté |
+
+Tant que les images des niveaux 2 et 3 des bâtiments des mondes manquent (liste de l'art kit, lots 10 à 18), montrer la progression autrement : taille un peu plus grande, étoiles, décors, lanternes et habitants autour. Prévoir les noms `world_<monde>_<batiment>_n2` et `_n3` pour les brancher dès leur arrivée.
+
 Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, publiée) avant de passer à la suivante ; mieux vaut moins mais solide.
 
 - [x] **A. Jouer ou Améliorer** (26 déc. matin) — Toucher un bâtiment ouvre une fenêtre avec deux gros boutons : *Jouer* (ce qui se passait avant) et *Améliorer* (niveau suivant, coût croissant affiché en ressources). Niveaux 1 à 5 pour tous les bâtiments (`G.niv = {k: niveau}`), sauvegarde migrée. Petites étoiles de niveau sous le bâtiment sur l'île. Chaque niveau donne un petit plus (ex. +1 ressource gagnée dans les jeux de ce bâtiment).
-- [ ] **A2. Brancher les images du village** — Chargeur à la demande depuis `art/index.json` ; dessins des bâtiments selon leur niveau (niveaux 2 à 5), chantier pendant l'amélioration, vue arrière du niveau 1 avec le bouton Retourner, icônes et étoiles, portraits dans les messages, fonds nets des jeux et des écrans.
+- [x] **A2. Brancher les images du village** (26 déc. 10 h 25)
 - [ ] **B. Écart et emprise** (26 déc. soir) — Chaque bâtiment réserve un **terrain** autour de lui (marge d'au moins 2 cases) pour pouvoir grandir. `canBuild`/`suggest` respectent ces terrains ; dessin léger du terrain (pointillés) en mode construction. Les bâtiments existants trop proches : proposer de les déplacer (pas de destruction).
 - [ ] **C. Le palais** (27 déc.) — La maison monte jusqu'au niveau 8 : niveaux 1-2 = `xm3`/`xm4`, niveaux 3 à 8 = `art/palais/bat_maison_n3_avant` à `n8`. L'emprise grandit (2×2 → 3×3 → 4×4 → 5×5). Si pas la place, on le dit et on propose « Déplacer ».
 - [ ] **D. L'enclos** (28 déc.) — Palais niveau 6+ : bouton *Ajouter un enclos* (clôture `cloture`, herbe). Il compte les lapins capturés et les montre qui sautillent.
@@ -117,9 +138,19 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 26 décembre 2026 (10 h 25) — construction, étape A2 : les images du kit dans le jeu
+- Bâtiments dessinés selon leur niveau (1 à 5), chantier peint, poussière puis étincelles et confettis quand un niveau monte ; la fenêtre d'amélioration montre le niveau suivant.
+- Retourner : quatre vues au niveau 1 (devant, miroir, dos, dos en miroir ; champ `dos` dans `G.bat`), deux vues ensuite car les dos des niveaux 2 à 5 n'existent pas.
+- Six univers : vrais sols, plages, arbres et décors. Écran titre, fonds nets des jeux d'arcade et de toutes les questions (école, boulangerie, potager, bibliothèque ont le leur).
+- Frites : mouton, chariot, crabe, troncs, clients et friterie vus du même angle. Fantômes : fantôme, lanterne et grenier peints. Le héros reste celui de l'enfant.
+- Portraits de Basile, Maïté, Gust et Odile : contents, surpris ou inquiets selon la phrase.
+- Testé : ancienne sauvegarde, amélioration au doigt, tous les jeux d'arcade, téléphone debout et couché, tablette, 60 images par seconde, environ 0,5 Mo d'images en plus à l'accueil, aucune erreur.
+- Pas encore branché : palais niveaux 6 à 8, enclos, pièges, ressources, carte, bâtiments des mondes, dix nouveaux bâtiments, le reste des icônes et animations.
+- Prochaine séance : **TEST** courte sur ces images, puis construction de **B** dans la même séance s'il reste du temps.
+
 ### 26 décembre 2026 (10 h) — images reçues, mondes ajoutés au plan (préparation, pas une séance)
 - 325 images rangées dans `art/` avec leur index ; rien n'est encore branché dans le jeu ni publié. Plan complété : étape A2 et étapes M1 à M5 (elles remplacent G, H et I).
-- Prochaine séance : **construction, étape A2**. Puis TEST, puis B.
+- Prochaine séance : voir l'entrée du dessus.
 
 ### 26 décembre 2026 (9 h 30) — jeu simplifié sur téléphone
 - Constat : sur téléphone, la barre de construction et les boutons couvraient plus de la moitié de l'île ; en mode couché, « Jouer » sortait de l'écran et les panneaux se chevauchaient.
