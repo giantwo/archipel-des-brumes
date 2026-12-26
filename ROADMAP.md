@@ -50,7 +50,7 @@ Mots de l'auteur : « toutes les informations doivent être progressives. Chaque
 - Une seule nouveauté à la fois. Rien n'apparaît (bouton, flèche, compteur) avant sa leçon.
 - 1re fois : fenêtre « Nouveau ! » courte et lue à voix haute, caméra sur l'objet, flèche jaune jusqu'au bout du geste. 2e fois : flèche et but seulement. Ensuite : plus rien.
 - **Toute nouvelle fonction doit venir avec sa leçon.** Une ancienne partie ne reçoit pas les leçons de ce qu'elle utilise déjà.
-- **Fait le 26 décembre à 15 h** (`LECONS`, `lecFini`, `calme`, `lecMontre`, `lecDeja`, `connu`) : voir le Journal. Les séances peuvent de nouveau y toucher. **Reste à faire** : la même chose pour chaque **jeu d'arcade** (premier essai guidé), pour la **maison** (décorer, soigner un Lumi), et pour les jeux pour apprendre autres que `question` (filets, lettres, frites, sacs…).
+- **Fait le 26 décembre à 15 h** (`LECONS`, `lecFini`, `calme`, `lecMontre`, `lecDeja`, `connu`) : voir le Journal. Les séances peuvent de nouveau y toucher. **Jeux d'arcade : fait le 26 déc. à 15 h 45** (`guideN`, `flecheG`, options `gk`, `gd`, `gt`, `guide` de `scene`). **Reste à faire** : la même chose pour la **maison** (décorer, soigner un Lumi), et pour les jeux pour apprendre autres que `question` (filets, lettres, frites, sacs…).
 
 ### Les images (`art/`)
 - `art/index.json` : `images[id]` = `f` (chemin), `w`,`h`, `p` (point d'appui au sol, en px), `c` (cadre utile x,y,l,h), `e` (emprise en cases proposée), `fr` (nombre d'images d'une animation), plus `nom` et `role` pour les mondes. `mondes[]` = les six mondes dans l'ordre du jeu (`famIle` 0 à 5 : lagon, glaces, ciel, bois, feu, brumes) avec nom, couleurs, description, monument, position sur la carte.
@@ -156,6 +156,12 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 26 décembre 2026 (15 h 45) — construction (suite de la séance TEST) : premier essai guidé des jeux d'arcade
+- Chaque jeu d'arcade (caisses, livraison, cloches, miroirs, fantômes, nuit des lapins) : 1re partie = consigne de 6 mots au plus, lue à voix haute, et flèche jaune sur l'endroit à toucher ; 2e partie = flèche seule ; ensuite plus rien. Compté dans `G.ag` ; une ancienne partie qui a déjà un record (`G.rec`, ou une nuit jouée `G.nu`) n'a rien.
+- Où va la flèche : bouton → puis ⬇ (caisses) ; case devant le héros, **seulement quand avancer est sans danger**, pendant 4 pas (livraison) ; anneau de la prochaine note (cloches, 4 notes puis 2) ; un miroir de la solution (miroirs, jusqu'au 1er phare allumé) ; le fantôme le plus proche (fantômes) ; la lanterne la plus proche (nuit).
+- **Pour un nouveau jeu d'arcade** : passer `gk` (clé), `gd` (déjà connu ?), `gt` (consigne) et `guide(S)` (rend `[x,y]` = pointe de la flèche, `[-99,-99]` = attendre, rien = fini) à `scene`.
+- Testé au doigt : un enfant qui ne touche que quand la flèche est là fait 4 pas sans perdre de vie (3 essais) ; flèche qui disparaît au bon moment ; 1re, 2e, 3e partie ; ancienne partie sans flèche ; 390×700, 360×600, 740×360, 1024×700 ; aucune erreur.
+
 ### 26 décembre 2026 (15 h 30) — séance TEST : les jeux d'arcade sur téléphone
 - Joué au doigt (Chrome sans écran, tactile), partie de visite chargée : livraison (frites), caisses, fantômes, miroirs, cloches, nuit des lapins, en 390×700, 360×600, 740×360 et 1024×700. Toucher un bâtiment sur l'île, Jouer, payer, jouer, Sortir, écran de fin. Les jeux se gagnent tous au doigt (livraison vérifiée en 1re : 4 clients).
 - Corrigé :
@@ -165,7 +171,7 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Vérifié : ancienne partie à 7 îles (et sans les champs récents) chargée sans perte ; nouvelle partie ; aucune erreur dans la console ; aucune image nouvelle.
 - Une conversation avec l'auteur a publié « Une nouveauté à la fois » pendant ce test : mes changements sont passés par-dessus et ont été retestés ensemble.
 - Problèmes notés, pas corrigés : Sortir pendant la nuit des lapins = bâtiment abîmé ; caisses dures pour les petits ; marché caché derrière le palais dans la partie de visite.
-- Prochaine séance : **construction**, le premier essai guidé de chaque jeu d'arcade (reste à faire de la consigne « tout est progressif »), puis K.
+- Prochaine séance : **construction**, la suite de « tout est progressif » (maison, jeux pour apprendre autres que `question`), puis K.
 
 ### 26 décembre 2026 (15 h) — construction : tout est progressif et accompagné
 - `LECONS` : 14 leçons, une seule à la fois et seulement au calme : améliorer (4 bâtiments), missions (5), agrandir l'île (6), potager puis couper un arbre (6), palais (7), pain (8), voyage (île finie), matériau et monument (dans un monde), nouveaux bâtiments du Port (au retour), enclos, piège, carotte. 1re fois : fenêtre « Nouveau ! » lue à voix haute, caméra et flèche ; 2e fois : flèche ; puis plus rien. `G.le` compte, `G.lv` retient les fenêtres vues.
