@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>L'Archipel des Lumis : visite</title></head><body style="margin:0;background:#8fd3ee;font:700 22px sans-serif;display:grid;place-items:center;min-height:100vh">Chargement de la visite…<script>
+/* visite : le même jeu, avec une partie déjà avancée et une sauvegarde à part. #neuf remet la visite à zéro */
+Promise.all([fetch('index.html').then(r=>r.text()),fetch('demo-partie.json').then(r=>r.text())]).then(([t,p])=>{
+ const K='brumes3-visite';if(location.hash=='#neuf'||!localStorage.getItem(K))localStorage.setItem(K,p);
+ t=t.replace("KEY='brumes3'","KEY='"+K+"'");document.open();document.write(t);document.close()});
+</script></body></html>

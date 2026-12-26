@@ -145,6 +145,10 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 26 décembre 2026 (13 h 30) — page de visite pour l'auteur
+- `demo.html` (GitHub Pages seulement) charge le même `index.html` avec une partie avancée (`demo-partie.json` : Port complet, six mondes bâtis) et une sauvegarde à part (`brumes3-visite`). `demo.html#neuf` la remet à zéro. Garder la ligne `const KEY='brumes3'` dans `index.html` : la page la remplace.
+- Demande de l'auteur, **pas encore faite** : pouvoir visiter les autres mondes depuis les réglages, partie « Pour les adultes » (`espace`), sans toucher à la partie de l'enfant.
+
 ### 26 décembre 2026 (13 h 15) — construction, F : les ressources qui poussent
 - Arbres du Port (`TALK.arbre`, `G.co`) : avec un potager de niveau 2, toucher un grand arbre donne 3 bois ; souche, pousse, jeune, grand : un stade par jeu pour apprendre.
 - Du blé au pain (`G.pr`, `prPrend`, `bulleP`) : après 2 jeux pour apprendre, une bulle sur le moulin (farine), puis la boulangerie (pain), puis le marché (pièces). Un toucher à chaque fois.
