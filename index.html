@@ -27,6 +27,32 @@ canvas{display:block}
 #trav.fin{animation:tvOut .7s ease both}@keyframes tvIn{from{opacity:0}}@keyframes tvOut{to{opacity:0}}
 @keyframes tvBoat{from{transform:translateX(-45vw) rotate(-4deg)}50%{transform:translateX(0) rotate(3deg)}to{transform:translateX(45vw) rotate(-3deg)}}
 @media(prefers-reduced-motion:reduce){#trav img{animation:none}}
+/* la carte des mondes et la traversée */
+#mond,#mer{position:fixed;inset:0;z-index:5;overflow:hidden;color:#fff;font-family:"Baloo 2",Nunito,sans-serif}
+#mond{display:flex;flex-direction:column;background:#1b9aa8 center/cover}
+#mond h2{margin:0;padding:12px 64px 4px;text-align:center;font:800 clamp(20px,5vw,30px)/1.1 "Baloo 2",Nunito,sans-serif;color:#fff;text-shadow:0 3px 0 #102947}
+#mond .g{flex:1;min-height:0;display:grid;grid-template:repeat(4,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:4px 8px;padding:0 10px 12px;width:min(1100px,100%);margin:auto}
+@media(orientation:landscape){#mond .g{grid-template:repeat(2,minmax(0,1fr))/repeat(4,minmax(0,1fr))}}
+#mond .g button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;min-width:0;padding:0;border:0!important;background:none!important;box-shadow:none;color:#fff}
+#mond .g img.w{flex:1;min-height:0;width:100%;object-fit:contain;filter:drop-shadow(0 6px 0 #10294733);animation:mdF 5s ease-in-out infinite alternate}
+#mond .g button:nth-child(2n) img.w{animation-delay:-2.5s}@keyframes mdF{to{transform:translateY(-5px)}}
+#mond .g b{font:800 clamp(14px,3.6vw,19px)/1.05 "Baloo 2",Nunito,sans-serif;background:#102947e6;border-radius:12px;padding:3px 10px 2px;max-width:100%}
+#mond .g .non img.w{filter:brightness(.55) saturate(.45)}#mond .g .non b{opacity:.75}
+#mond .g .neuf img.w{filter:drop-shadow(0 0 12px #ffe27a) drop-shadow(0 0 4px #fff)}#mond .g .neuf b{background:#ffc93c;color:#102947}
+#mond .g .ic{position:absolute;right:12%;top:4%;width:30%;max-width:62px;height:auto}
+.croix{position:absolute;z-index:3;top:8px;right:8px;width:48px;height:48px;min-height:0;padding:0;border-radius:50%!important;font:800 22px Nunito,sans-serif}
+#mer{background:linear-gradient(#7fcdf0,#d8f4fb 32%)}
+#mer .des{position:absolute;left:50%;top:32%;width:min(80vw,58vh);transform-origin:50% 72%;transform:translate(-50%,-72%) scale(var(--z,.3));transition:transform 2.2s ease-in-out}
+#mer .bat{position:absolute;left:50%;bottom:20%;width:min(58vw,42vh);margin-left:calc(min(58vw,42vh)/-2);animation:merB 2.6s ease-in-out infinite alternate}
+#mer.fort .bat{animation-duration:.7s}@keyframes merB{from{transform:rotate(-5deg)}to{transform:rotate(5deg) translateY(-10px)}}
+body:has(#mer) #toast{display:none}@media(max-height:480px){#mer .bat{bottom:36%}}#mer .vg{position:absolute;left:-130px;right:0;bottom:0;animation:merV 5s linear infinite;background:var(--v) 0 0/120px 700px repeat-x}#mer .nu{position:absolute;width:180px;height:60px;border-radius:60px;background:#fff;box-shadow:46px -26px 0 6px #fff,96px -8px 0 2px #fff;opacity:.75;animation:merN 40s linear infinite}@keyframes merN{from{transform:translateX(-60vw) scale(.6)}to{transform:translateX(110vw) scale(.6)}}@keyframes merV{to{transform:translateX(120px)}}
+#mer .br{position:absolute;inset:-10%;background:radial-gradient(circle at 25% 40%,#fffd,#fff0 42%),radial-gradient(circle at 75% 55%,#fffd,#fff0 45%),radial-gradient(circle at 50% 80%,#fffc,#fff0 40%);opacity:0;transition:opacity 1.2s}#mer.brume .br{opacity:1}
+#mer .et{position:absolute;top:14px;left:14px;display:flex;gap:4px}#mer .et img{width:44px;opacity:.35;filter:grayscale(1)}#mer .et img.on{opacity:1;filter:none}
+#mer .pan{position:absolute;left:12px;right:12px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+#mer .pan p{margin:0;background:#fff6df;color:#102947;border:4px solid #102947;border-radius:18px;padding:6px 18px;font:800 clamp(18px,4.8vw,25px)/1.2 "Baloo 2",Nunito,sans-serif;max-width:640px}
+#mer .sc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:merS 14s ease-in-out infinite alternate}@keyframes merS{from{object-position:15% 50%}to{object-position:85% 50%}}
+@media(prefers-reduced-motion:reduce){#mond img,#mer *{animation:none!important}}
+.prep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}#ask .prep button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:84px;padding:0;font-size:clamp(13px,3.7vw,17px);line-height:1.05}@media(max-height:480px){#ask .prep button{min-height:64px}}.prep button canvas,.prep button img{max-height:34px;width:auto;height:auto}.prep button span{display:flex;align-items:center;gap:6px}#ask .prep .ok{opacity:1;background:#d9f2c4!important;color:#2c6a10}
 .ilg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:min(42vh,330px);overflow:auto;width:100%;padding:2px}
 #ask .ilg button{display:grid;justify-items:center;gap:0;flex:1 1 170px;max-width:240px;min-height:0;padding:0 2px}
 .ilg button b{font:800 20px/1.1 "Baloo 2",Nunito,sans-serif}.ilg button span{font:700 13px/1.2 Nunito,sans-serif}
@@ -294,11 +320,11 @@ button.vert:active{border-image-source:url(ui/b-green-pressed.webp)!important;tr
 #menu{position:fixed;inset:0;z-index:6;background:#04b5c9 url(ui/bg.webp) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:16px;overflow:auto}#menu[hidden]{display:none}
 #menu .ml{width:min(380px,70vw,34vh)}#menu .mg{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:14px;width:min(470px,100%)}
 #menu .mc{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;border-style:solid;border-width:22px;border-image:url(ui/t-cream.webp) 74 75 78 75 fill / 22px 22px 24px 22px stretch;background:none!important;box-shadow:none;border-radius:0;padding:0;min-height:0}
-#menu .mc.or{border-image-source:url(ui/t-selected.webp)}#menu .mc img{width:min(84px,14vh);height:min(84px,14vh);object-fit:contain}#menu .mc b{font:800 24px/1.1 "Baloo 2",Nunito,sans-serif}#menu .mc span{font-size:14px;opacity:.8}
+#menu .mc:nth-child(5){grid-column:span 2;flex-direction:row;justify-content:center;gap:10px}#menu .mc:nth-child(5) img{width:44px;height:44px}@media(max-height:560px){#menu .mc:nth-child(5){grid-column:auto;flex-direction:column;gap:2px}#menu .mc:nth-child(5) img{width:14vh;height:14vh}}#menu .mc.or{border-image-source:url(ui/t-selected.webp)}#menu .mc img{width:min(84px,14vh);height:min(84px,14vh);object-fit:contain}#menu .mc b{font:800 24px/1.1 "Baloo 2",Nunito,sans-serif}#menu .mc span{font-size:14px;opacity:.8}
 .pt{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:#d63e38;border:3px solid #fff;box-shadow:0 2px 0 #10294755}.pt::after{content:'!';color:#fff;font:900 14px/16px Nunito,sans-serif;display:block;text-align:center}
 #hud .side button{position:relative}
 .mis{display:grid;gap:10px;width:100%;text-align:left}.mi{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}.mi b{font-size:17px}.mi .pgn{grid-column:1}.mi span{font-size:13px;grid-column:1}.mi button{grid-row:1/4;grid-column:2;min-width:92px;min-height:46px!important;border-width:14px 22px!important;border-image-width:14px 22px!important;display:flex;gap:4px;align-items:center;justify-content:center;font-size:18px}.mi button canvas{width:28px;height:28px}.mi.fait{opacity:.6}.mi.coffre{grid-template-columns:48px 1fr auto}.mi.coffre img{width:44px}.mi.coffre button{grid-column:3;grid-row:1}
-@media(max-height:560px){#menu{flex-direction:row}#menu .mg{grid-template-columns:repeat(4,minmax(0,150px));width:auto}}
+@media(max-height:560px){#menu{flex-direction:row}#menu .mg{grid-template-columns:repeat(5,minmax(0,140px));gap:8px;flex:1;max-width:680px}#menu .mc b{font-size:clamp(14px,2.2vw,22px)!important}#menu .mc span{display:none;width:auto}}
 #ask img.carte{width:min(250px,58vw,30vh);height:auto;border-radius:14px;box-shadow:0 4px 0 #10294733}
 #ask canvas.niv{width:auto!important;height:34px!important}#ask button.amel{border-image-source:url(ui/b-gold.webp)!important;color:#5a2e0e!important;text-shadow:none!important}#ask .up{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}#ask .up .pu{display:flex;gap:4px;font-size:20px}#ask .up .pu span{display:flex;align-items:center}#ask .up .pu canvas{width:30px!important;height:30px!important}
 </style>
@@ -1522,7 +1548,7 @@ const DUO={1:IMG1,
 PB.duo=()=>{const d=tire('duo'+G.an,DUO[G.an]),K=d=>d[2]?'im':d[0].includes('(')?'v':d[0].slice(0,5),A=DUO[G.an].filter(e=>e[1]!=d[1]),k=K(d);return{q:d[0]||'Quel est ce mot ?',p:d[2]?[vue(d[2],100,88)]:null,v:d[1],w:[...mix(A.filter(d=>K(d)==k)),...mix(A.filter(d=>K(d)!=k))].map(d=>d[1]).slice(0,2),h:'Relis doucement.',s:'Choisir le bon mot'}};
 
 /* ---------- de nouveaux Lumis viennent se cacher sur l'île ---------- */
-function visiteur(){if(!pret()||tool!=null||nuit>.2||G.vis||(G.vt??-9)+4>tp()&&G.vt!=null||Math.random()<.5)return;const M=manquants();if(!M.length)return;const H2=HID.map((h,i)=>[h,i]).filter(([h])=>fogAt(h.x,h.y)<0&&!lum0(h));if(!H2.length)return;G.vis={l:lumiIle(M),h:pick(H2)[1],r:VIST};G.vt=tp();save();say('Basile',['Un Lumi est arrivé sur l’île !','Va vite le chercher avant qu’il reparte !'])}
+function visiteur(){if(!pret()||$('mond')||$('mer')||tool!=null||nuit>.2||G.vis||(G.vt??-9)+4>tp()&&G.vt!=null||Math.random()<.5)return;const M=manquants();if(!M.length)return;const H2=HID.map((h,i)=>[h,i]).filter(([h])=>fogAt(h.x,h.y)<0&&!lum0(h));if(!H2.length)return;G.vis={l:lumiIle(M),h:pick(H2)[1],r:VIST};G.vt=tp();save();say('Basile',['Un Lumi est arrivé sur l’île !','Va vite le chercher avant qu’il reparte !'])}
 const VIST=120000;function visTemps(dt){const v=G.vis;if(!v||mode!='play'||!$('ov').hidden||!$('ask').hidden)return;v.r=(v.r??VIST)-dt;if(v.r<=0){const n=LUM[v.l].n;G.vis=null;G.vt=tp();save();say('Basile',[n+' est reparti'+(LUM[v.l].g=='f'?'e':'')+'…','Un autre Lumi viendra plus tard.'])}}
 
 /* ---------- l'album ---------- */
@@ -1801,9 +1827,9 @@ function parents(){const d=document.createElement('div');d.className='par';const
 /* ---------- le menu ---------- */
 function menu(go){let m=$('menu');if(!m){m=document.createElement('div');m.id='menu';document.body.append(m)}keys.clear?.();path=[];
  const c=(img,t,st,f,cl='')=>`<button class="mc ${cl}" data-f="${f}"><img src="${img}" alt=""><b>${t}</b><span>${st}</span>${f=='mis'&&misPret()?'<i class="pt"></i>':''}</button>`;
- const nL=G.lum.length;m.innerHTML=`<img class="ml" src="ui/logo.webp" alt="L'Archipel des Lumis"><div class="mg">${c('ui/i-play.webp','Jouer','Retourne sur ton île','jou','or')}${c('ui/i-quests.webp','Missions','Trois défis par jour','mis')}${c('ui/i-lumi.webp','Mes Lumis',nL+' sur '+LUM.length,'lum')}${c('ui/i-home.webp','Ma maison','Tes Lumis t’attendent','mai')}</div>`;m.hidden=false;
+ const nL=G.lum.length;m.innerHTML=`<img class="ml" src="ui/logo.webp" alt="L'Archipel des Lumis"><div class="mg">${c('ui/i-play.webp','Jouer','Retourne sur ton île','jou','or')}${c('ui/i-quests.webp','Missions','Trois défis par jour','mis')}${c('ui/i-lumi.webp','Mes Lumis',nL+' sur '+LUM.length,'lum')}${c('ui/i-home.webp','Ma maison','Tes Lumis t’attendent','mai')}${c('ui/i-compass.webp','Carte','Les six mondes','car')}</div>`;m.hidden=false;
  const fer=()=>{m.hidden=true;hud()};
- m.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{beep(523);const f=b.dataset.f;if(f=='jou'){fer();go?.()}else if(f=='mis')missions(()=>menu(go));else{fer();go?.();go=null;if(f=='lum'){ret=null;album()}else maison()}});speak('Que veux-tu faire ?')}
+ m.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{beep(523);const f=b.dataset.f;if(f=='jou'){fer();go?.()}else if(f=='mis')missions(()=>menu(go));else{fer();go?.();go=null;if(f=='lum'){ret=null;album()}else if(f=='car')voyage();else maison()}});speak('Que veux-tu faire ?')}
 /* ---------- missions du jour ---------- */
 const eduN=()=>G.ses.reduce((a,b)=>a+b,0)+(G.fr||[]).reduce((a,b)=>a+b,0);
 const MIS={edu2:['Joue 2 jeux pour apprendre',eduN,2],edu3:['Joue 3 jeux pour apprendre',eduN,3],arc:['Joue à un jeu d’arcade',()=>G.na||0,1],cons:['Construis ou décore',()=>G.nc||0,1],mai:['Rends visite à tes Lumis',()=>G.nm||0,1],soin:['Donne à manger ou à boire à un Lumi',()=>G.nl||0,1]};
@@ -1833,12 +1859,43 @@ function partir(n){const a=G.ile||0;if(n===a)return;const neuf=n>=nIles();G.iles
  const nom=nomIle(n);say('Basile',neuf?['Bienvenue sur '+nom+' !','La brume cache l’île. Construis pour la chasser !']:['Te revoilà sur '+nom+' !'])}
 function traversee(n){const t=document.createElement('div');t.id='trav';const im=new Image;im.src=KIT.voilier;im.alt='';const p=document.createElement('p');p.textContent='En route vers '+nomIle(n)+' !';t.append(im,p);document.body.append(t);
  beep(392,494,587,784);speak(p.textContent);keys?.clear?.();path=[];setTimeout(()=>partir(n),1300);setTimeout(()=>{t.classList.add('fin');setTimeout(()=>t.remove(),700)},2400)}
-function voyage(){const N=nIles(),a=G.ile||0,d=document.createElement('div');d.className='ilg';
+/* la carte : le village et les six mondes, tous visibles */
+const uA=id=>window.ART?.images?.[id]?.f||'',MID=['lagon','glaces','ciel','bois','feu','brumes'],MNC=['Lagon Lumineux','Hautes Glaces','Îles Célestes','Bois Clairs','Terres de Feu','Brumes Anciennes'];
+const MPH=['Des jardins de corail dans l’eau turquoise.','Un château de cristal sous les aurores.','Des îles qui flottent dans les nuages.','Une forêt d’arbres géants.','Des volcans et une grande forge.','De vieilles pierres pleines de magie.'];
+const imA=(id,cl)=>{const i=new Image;i.src=uA(id);i.alt='';i.className=cl||'';return i};
+function voyage(){$('mond')?.remove();tq=[];$('toast').hidden=true;keys?.clear?.();path=[];const N=nIles(),a=G.ile||0,pr=finieIle(N-1)&&G.m>=8,d=document.createElement('div');d.id='mond';d.setAttribute('role','dialog');d.setAttribute('aria-label','La carte des mondes');d.style.backgroundImage='url('+uA('fond_carte_archipel')+')';
+ const h=document.createElement('h2'),g=document.createElement('div'),x=document.createElement('button');h.textContent='Où veux-tu aller ?';g.className='g';x.className='croix';x.textContent='✕';x.setAttribute('aria-label','Fermer');x.onclick=()=>d.remove();
+ const T=(img,nom,cl,ic,f)=>{const b=document.createElement('button'),t=document.createElement('b');b.className=cl;t.textContent=nom;b.append(imA(img,'w'),t);if(ic)b.append(imA(ic,'ic'));b.onclick=f;g.append(b)};
+ const va=n=>()=>{if(n==a){beep(300);d.remove();return}d.remove();traversee(n)},non=()=>{beep(300);say('Gust',[G.m>=8?'Termine '+nomIle(N-1)+' pour aller plus loin !':'Apprends d’abord à naviguer avec moi !'])};
+ T('carte_ile_decouverte','Le Port',a==0?'ici':'',a==0?'carte_drapeau_position':finieIle(0)?'carte_drapeau_finie':'',va(0));
+ for(let i=1;i<7;i++){const vu=i<N,ne=i==N&&pr;T('world_'+MID[i-1]+'_ile',MNC[i-1],vu?i==a?'ici':'':ne?'neuf':'non',i==a?'carte_drapeau_position':vu&&finieIle(i)?'carte_drapeau_finie':ne?'carte_voilier_sud':'',vu?va(i):ne?()=>{d.remove();prepare(i)}:non)}
+ const lo=N>7||N==7&&pr;T('carte_ile_brume','Îles lointaines',a>6?'ici':N==7&&pr?'neuf':lo?'':'non',a>6?'carte_drapeau_position':'',lo?()=>{d.remove();voyageL()}:non);
+ d.append(h,x,g);document.body.append(d);beep(523,659);speak('Où veux-tu aller ?')}
+/* préparer le bateau : trois choses à réunir, dans l'ordre qu'on veut */
+const VPR=[['La coque',12],['La voile',10],['Le goûter',9]];
+function prepare(n){if(G.vp?.n!=n)G.vp={n,p:[0,0,0],e:0};const V=G.vp,d=document.createElement('div');d.className='prep';const tout=V.p.every(Boolean);
+ VPR.forEach(([t,c],i)=>{const k=[0,0,0];k[i]=Math.round(c*(1+.15*(n-1)));const b=document.createElement('button'),s=document.createElement('span');if(V.p[i]){b.className='ok';b.disabled=true;s.textContent='✓'}else s.append(ico(i),String(k[i]));b.append(t,s);b.onclick=()=>{$('ask').hidden=true;achat(t,pic('voilier',120,96),k,()=>{G.res[i]-=k[i];V.p[i]=1;beep(523,659,784);hud();save();prepare(n)},()=>prepare(n))};d.append(b)});
+ const im=imA('world_'+MID[n-1]+'_ile');im.style.cssText='width:min(170px,'+(innerHeight<480?17:24)+'vh);height:auto';
+ speak(tout?'Le bateau est prêt ! En route !':'C’est loin ! Prépare le bateau.');boite(MNC[n-1],im,[tout?'Le bateau est prêt !':'C’est loin ! Prépare le bateau.',d],[...(tout?[['En route !',()=>grandVoyage(n),'vert']]:[]),['Plus tard',null]])}
+/* le voyage lointain : trois étapes, jamais d'échec, on peut s'arrêter et reprendre */
+const EVT=[['Oh, de grosses vagues !','Passer les vagues','fort'],['On ne voit plus rien !','Traverser la brume','brume'],['Attention aux rochers !','Éviter les rochers','fort']];
+function grandVoyage(n){$('mer')?.remove();const V=G.vp,w=MID[n-1],d=document.createElement('div');d.id='mer';d.setAttribute('role','dialog');d.setAttribute('aria-label','Le voyage');keys?.clear?.();path=[];
+ const des=imA('world_'+w+'_ile','des'),bat=imA(uA('world_'+w+'_vehicule')?'world_'+w+'_vehicule':'bateau_grand_quai','bat'),et=document.createElement('div'),pan=document.createElement('div'),br=document.createElement('div'),x=document.createElement('button');et.className='et';pan.className='pan';br.className='br';x.className='croix';x.textContent='✕';x.setAttribute('aria-label','Revenir plus tard');
+ const V1=[[30,'#5cc9d6','#c9f3f2'],[42,'#3fb3c6','#a9e6e8'],[56,'#2b9ab3','#8fd8de'],[76,'#1d7f9b','#7fcbd6']].map(([t,a,b],i)=>{const v=document.createElement('div');v.className='vg';v.style.top=t+'%';v.style.setProperty('--v','url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="700"><path d="M0 14Q30 -6 60 14T120 14V700H0Z" fill="${a}"/><path d="M0 14Q30 -6 60 14T120 14" fill="none" stroke="${b}" stroke-width="5"/></svg>`)+'")');v.style.animationDuration=(9-i*1.8)+'s';return v}),NU=[8,17].map((t,i)=>{const v=document.createElement('div');v.className='nu';v.style.top=t+'%';v.style.animationDelay=-14-i*19+'s';return v});for(let i=0;i<3;i++)et.append(imA('carte_drapeau_finie'));
+ const vivant=()=>d.isConnected,txt=(t,b,f)=>{const p=document.createElement('p');p.textContent=t;pan.replaceChildren(p);if(b){const u=document.createElement('button');u.className='vert';u.textContent=b;u.onclick=f;pan.append(u)}speak(t)};
+ x.onclick=()=>{d.remove();say('Gust',['On reprendra plus tard. Le bateau t’attend !'])};
+ const etape=()=>{[...et.children].forEach((e,i)=>e.className=i<V.e?'on':'');des.style.setProperty('--z',.3+.23*V.e);d.className='';if(V.e>=3)return setTimeout(()=>vivant()&&arrive(),1800);txt(V.e?'Bravo ! On continue…':'En route vers '+nomIle(n)+' !');beep(392,494,587);
+  setTimeout(()=>{if(!vivant())return;const E=EVT[V.e];d.className=E[2];beep(247,196);txt(E[0],E[1],()=>{const j=pick(['potager','recette','calcul','livre']);d.hidden=true;d.style.display='none';const rev=()=>{d.style.display='';d.hidden=false};
+   question(['Les vagues','La brume','Les rochers'][V.e],adapte(j,PB[j]),2,()=>{ret=null;leave0();V.e++;save();rev();fan();etape()},()=>{rev();etape()})})},2300)};
+ const arrive=()=>{const sc=imA('scene_'+w,'sc');sc.onload=sc.onerror=()=>{if(!vivant())return;d.className='';d.replaceChildren(sc,pan);txt(capI(nomIle(n))+' ! '+MPH[n-1],'Débarquer',()=>{G.vp=null;partir(n);d.style.transition='opacity .6s';d.style.opacity=0;setTimeout(()=>d.remove(),600)});beep(523,659,784,1047);fan()}};
+ d.append(...NU,des,...V1.slice(0,3),bat,V1[3],br,et,x,pan);document.body.append(d);new Image().src=uA('scene_'+w);etape()}
+/* les îles lointaines, au-delà des six mondes */
+function voyageL(){const N=nIles(),a=G.ile||0,d=document.createElement('div');d.className='ilg';
  const chip=(t,sub,cl,f)=>{const b=document.createElement('button');b.className=cl;const u=document.createElement('b'),v=document.createElement('span');u.textContent=t;v.textContent=sub;b.append(u,v);if(f)b.onclick=()=>{$('ask').hidden=true;f()};else b.disabled=true;return b};
  const neuve=finieIle(N-1);if(neuve)d.append(chip('Île '+(N+1),'Une nouvelle île !','vert',()=>traversee(N)));
  for(let i=N-1;i>=0;i--)d.append(chip('Île '+(i+1),capI(nomIle(i))+(i==a?' · tu es ici':finieIle(i)?' · finie':''),i==a?'ici':'',i==a?null:()=>traversee(i)));
  const txt=neuve?'Une nouvelle île t’attend !':'Finis '+nomIle(N-1)+' pour découvrir une nouvelle île.';speak(txt);
- boite('Le bateau de Gust',pic('voilier',150,120),[txt,d],[['Rester ici',null,'']])}
+ boite('Au large',pic('voilier',150,120),[txt,d],[['Rester ici',null,'']])}
 
 /* ---------- la fin : l'île est reconstruite ---------- */
 function finIle(){if(G.fin||nb()<10)return;G.fin=1;save();fan();setTimeout(fan,700);setTimeout(fan,1400);const nom=(G.me&&(G.me.n||G.me.nom||G.me.name))||'';

@@ -104,8 +104,8 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - [ ] **D. L'enclos** (28 déc.) — Palais niveau 6+ : bouton *Ajouter un enclos* (clôture `cloture`, herbe). Il compte les lapins capturés et les montre qui sautillent.
 - [ ] **E. Les pièges à lapins** (28-29 déc.) — Palais niveau 8 : construire des pièces-pièges (petite cabane ouverte, carotte mauve visible, corde qui tient une cage). La nuit des lapins (ou au hasard la nuit sur l'île), un lapin entre, mange la carotte, la corde se coupe, la cage tombe (animation). Le héros va chercher le lapin : il apparaît dans un **sac scellé** à porter (icône au-dessus du héros) jusqu'à l'enclos. Recharger = acheter des carottes mauves avec des ressources. Les lapins de l'enclos rapportent un peu de ressources chaque jour de jeu.
 - [ ] **F. Les ressources qui poussent** (30 déc.) — Potager niv. 2+ : des vrais arbres poussent autour (petit, moyen, grand — en *parties jouées*). Toucher un grand arbre → le couper → bois. Moulin : blé → farine ; boulangerie : farine → pain qui se vend au marché contre des pièces. Garder 1 toucher par action, icônes au-dessus des bâtiments quand c'est prêt (comme Hay Day).
-- [ ] **M1. La carte des mondes** — Écran carte avec `carte_mondes` et les îles-miniatures : l'île du Port et les six mondes visibles tous ensemble, ceux à découvrir dans la brume, le bateau à l'endroit où l'on est. Toucher un monde = y aller. Remplace la liste du bateau de Gust.
-- [ ] **M2. Le voyage lointain** — Préparation du véhicule, traversée en 3 étapes, arrivée en grand ; retour rapide ensuite.
+- [x] **M1. La carte des mondes** — Écran carte avec `carte_mondes` et les îles-miniatures : l'île du Port et les six mondes visibles tous ensemble, ceux à découvrir dans la brume, le bateau à l'endroit où l'on est. Toucher un monde = y aller. Remplace la liste du bateau de Gust.
+- [x] **M2. Le voyage lointain** — Préparation du véhicule, traversée en 3 étapes, arrivée en grand ; retour rapide ensuite.
 - [ ] **M3. Un premier monde complet : le Lagon** — Sol, décors, ponts, bâtiments et ressources du Lagon à la place des bâtiments du village ; terrain plus grand, zones à acheter, monument et niveau du monde. Migration des sauvegardes.
 - [ ] **M4. Les cinq autres mondes** — Glaces, Célestes, Bois Clairs, Feu, Brumes, avec le même moteur et leurs données.
 - [ ] **M5. L'île du Port plus grande** (les quatre terres à acheter sont faites, sur toutes les îles ; restent les dix bâtiments) — Terrain plus grand, agrandissements à acheter (`ile_panneau_a_vendre`, `ile_agrandissement_terre`), dix nouveaux bâtiments (`art/batiments`) : scierie, ferme aux carottes mauves, étable, serre, chantier naval, tour de guet, musée, observatoire, atelier, kiosque.
@@ -139,6 +139,16 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 26 décembre 2026 (11 h 10) — construction, étapes M1 et M2 : carte des mondes et voyage lointain
+- `voyage()` : carte plein écran avec le Port, les six mondes et les îles lointaines, tous visibles (2×4 debout, 4×2 couché). Mondes fermés en gris, monde suivant qui brille, drapeaux « ici » et « fini ». Aussi dans le menu (bouton Carte).
+- `prepare(n)` : trois choses à réunir une par une (coque, voile, goûter), gardées dans `G.vp={n,p,e}`.
+- `grandVoyage(n)` : trois étapes (vagues, brume, rochers), deux questions de l'année chacune, sans échec, arrêt et reprise possibles ; arrivée sur `scene_<monde>`. Ensuite, trajet rapide et gratuit (`traversee`).
+- Un véhicule propre au monde s'affichera dès que `world_<monde>_vehicule` existe ; en attendant, le grand bateau.
+- `voyageL()` : ancienne liste, pour les îles après la sixième.
+- Testé : 390×700, 360×600, 740×360, 1024×700, voyage complet au doigt avec arrêt et reprise, partie à 8 îles, manque de ressources, retour au Port ; aucune erreur.
+- Reste : une ressource du monde précédent dans la préparation (avec M3/M4).
+- Prochaine étape : **séance TEST courte, puis M3 (le Lagon complet)**.
 
 ### 26 décembre 2026 (11 h) — construction, étapes C et début de M5 : îles à agrandir, maison qui devient palais
 - Panneau « à vendre » au bord de l'île dès 4 bâtiments : quatre terres à acheter l'une après l'autre (`G.ext`, `ZEX`, `zoneTerre`, `aVendre`, `agrandir`), prix qui monte. La grille passe à 46×36 mais l'île de départ (`WI`×`HI` = 30×24) ne change pas d'une case : les anciennes parties gardent tout.
