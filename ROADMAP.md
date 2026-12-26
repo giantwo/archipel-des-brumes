@@ -163,6 +163,15 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 26 décembre 2026 (19 h) — construction : le kit « Port des Marées Lumineuses » de l'auteur
+- Nouveau kit reçu (105 images) dans `art/port/`, converti en images légères (3,7 Mo), identifiants `port_*`. Histoire : une boussole magique transforme les découvertes des enfants en courants de lumière.
+- Branché : les dix bâtiments (`portB`, `MTP`), le palais aux niveaux 6 à 8, la Boussole des Marées au centre du cercle des six cristaux (`MOP`, `dessMon`), le grand bateau, l'arche, les arbres, fleurs, rochers, lanternes, les sols peints (`motC`), montgolfières et îlots (`dessBal`), l'île sur la carte, le paysage à l'écran-titre.
+- **Niveaux 2 à 5 du kit non utilisés** (flous et moins beaux que le niveau 1, l'auteur du kit les appelle « prototypes ») : le bâtiment de niveau 1 grandit et reçoit lanterne, fleurs, étendard, lueur d'or (`NIP`, `ajN`). Aussi non utilisés car flous : ancre, abri, bouée, lanterne_poteau, pierres runiques.
+- Images nettes encore libres : `port_pont`, `port_barque`, `port_ponton`, `port_portail`, `port_guirlande`, `port_panneau`, `port_falaise`, `port_palmier`, `port_miniature`, `port_paysage_horloge`, `port_paysage_voiles`.
+- **Encore dans l'ancien style au Port** : les dix bâtiments en plus (scierie… kiosque), le bateau de pêche, les bûches, l'enclos et le piège. Prochain prompt à proposer à l'auteur.
+- Réponse à la question 3 du 26 déc. 17 h 54 : nouvelles images de l'auteur, faites.
+- Testé : titre, début, dix bâtiments à tous les niveaux, menu, carte, partie de visite ; tests précédents repassés, 60 images par seconde sur téléphone simulé, aucune erreur.
+
 ### 26 décembre 2026 (17 h 54) — séance TEST : nouvelle partie au doigt et parties avancées
 - Joué au doigt (Chrome sans écran, tactile) comme un enfant de 1re : année, personnage, tout le tutoriel (bois, maison, Maïté et le ponton, Gust et la barque, marché d'Odile, Lumi caché et Kartié, fleurs, entrer dans la maison, nid, lit, décorer), avec un robot qui ne touche que là où la flèche ou la consigne montre. Rechargements entre chaque étape. Formats 390×700, 360×600, 740×360, 1024×700. Partie de visite : Port enchanté, menu d'un bâtiment, livraison, carte des mondes, voyage au Lagon en couché.
 - Corrigé : nid du Lumi guidé jusqu'à OK (gênant), lapin du sac gardé au rechargement (gênant), bois sous le palais, fenêtre de la brume dans les anciennes parties (voir « Problèmes connus »).
