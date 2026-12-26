@@ -108,7 +108,7 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - [x] **C. Le palais** (26 déc. 11 h) — La maison monte jusqu'au niveau 8 : niveaux 1-2 = `xm3`/`xm4`, niveaux 3 à 8 = `art/palais/bat_maison_n3_avant` à `n8`. L'emprise grandit (2×2 → 3×3 → 4×4 → 5×5). Si pas la place, on le dit et on propose « Déplacer ».
 - [x] **D. L'enclos** (28 déc.) — Palais niveau 6+ : bouton *Ajouter un enclos* (clôture `cloture`, herbe). Il compte les lapins capturés et les montre qui sautillent.
 - [x] **E. Les pièges à lapins** (28-29 déc.) — Palais niveau 8 : construire des pièces-pièges (petite cabane ouverte, carotte mauve visible, corde qui tient une cage). La nuit des lapins (ou au hasard la nuit sur l'île), un lapin entre, mange la carotte, la corde se coupe, la cage tombe (animation). Le héros va chercher le lapin : il apparaît dans un **sac scellé** à porter (icône au-dessus du héros) jusqu'à l'enclos. Recharger = acheter des carottes mauves avec des ressources. Les lapins de l'enclos rapportent un peu de ressources chaque jour de jeu.
-- [ ] **F. Les ressources qui poussent** (30 déc.) — Potager niv. 2+ : des vrais arbres poussent autour (petit, moyen, grand — en *parties jouées*). Toucher un grand arbre → le couper → bois. Moulin : blé → farine ; boulangerie : farine → pain qui se vend au marché contre des pièces. Garder 1 toucher par action, icônes au-dessus des bâtiments quand c'est prêt (comme Hay Day).
+- [x] **F. Les ressources qui poussent** (30 déc.) — Potager niv. 2+ : des vrais arbres poussent autour (petit, moyen, grand — en *parties jouées*). Toucher un grand arbre → le couper → bois. Moulin : blé → farine ; boulangerie : farine → pain qui se vend au marché contre des pièces. Garder 1 toucher par action, icônes au-dessus des bâtiments quand c'est prêt (comme Hay Day).
 - [x] **M1. La carte des mondes** — Écran carte avec `carte_mondes` et les îles-miniatures : l'île du Port et les six mondes visibles tous ensemble, ceux à découvrir dans la brume, le bateau à l'endroit où l'on est. Toucher un monde = y aller. Remplace la liste du bateau de Gust.
 - [x] **M2. Le voyage lointain** — Préparation du véhicule, traversée en 3 étapes, arrivée en grand ; retour rapide ensuite.
 - [x] **M3. Un premier monde complet : le Lagon** — Sol, décors, ponts, bâtiments et ressources du Lagon à la place des bâtiments du village ; terrain plus grand, zones à acheter, monument et niveau du monde. Migration des sauvegardes.
@@ -145,7 +145,15 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
-### 26 décembre 2026 (13 h 20) — construction, M5, D et E : dix bâtiments au Port, enclos et piège à lapins
+### 26 décembre 2026 (13 h 15) — construction, F : les ressources qui poussent
+- Arbres du Port (`TALK.arbre`, `G.co`) : avec un potager de niveau 2, toucher un grand arbre donne 3 bois ; souche, pousse, jeune, grand : un stade par jeu pour apprendre.
+- Du blé au pain (`G.pr`, `prPrend`, `bulleP`) : après 2 jeux pour apprendre, une bulle sur le moulin (farine), puis la boulangerie (pain), puis le marché (pièces). Un toucher à chaque fois.
+- Rose des vents sur la carte.
+- Testé au doigt sur téléphone, plus tous les tests précédents ; aucune erreur.
+- **Il ne reste que B (écarter les bâtiments déjà collés, terrain en pointillés), J (surprises, sons, finition) et K (tests, version finale).** Images sans usage : champs de blé, planches et autres produits, `lapin_fuite`, `lapin_endormi`, `lapin_roi`, outils, ruban, étoiles et icônes d'interface, `ponton_arrivee`, `bord_*`, `world_*_sol`, `carte_mondes`, `carte_cadre`.
+- Prochaine séance : **TEST long**, jouer tout le parcours et régler les coûts (jamais fait depuis ces ajouts), puis B et J.
+
+### 26 décembre 2026 (13 h) — construction, M5, D et E : dix bâtiments au Port, enclos et piège à lapins
 - `BAT` 10 à 19 : les dix nouveaux bâtiments, au Port quand il est fini (`dispo`), chacun ouvre un jeu pour apprendre (`EDUB`). Niveaux 1 à 5 (même image, un peu plus grande ; `bat_<nom>_n2_avant` à `_n5` seront pris tout seuls).
 - `BAT` 20 : l'enclos (palais niveau 6), composé avec les images du kit (`enclosD`). `BAT` 21 : le piège (palais niveau 8) : carottes à racheter (moins cher avec la ferme), le lapin arrive, mange, la cage tombe ; sac sur l'épaule du héros ; enclos. Tous les 2 jeux pour apprendre, les lapins rapportent des pièces. Sauvegarde : `G.lap`, `G.sac`, `G.pg`, `G.lc`.
 - Testé : construction des 12, parcours complet du lapin, les dix jeux, téléphone debout et couché, ancienne partie ; 60 images par seconde, aucune erreur.
