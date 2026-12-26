@@ -50,7 +50,7 @@ Mots de l'auteur : « toutes les informations doivent être progressives. Chaque
 - Une seule nouveauté à la fois. Rien n'apparaît (bouton, flèche, compteur) avant sa leçon.
 - 1re fois : fenêtre « Nouveau ! » courte et lue à voix haute, caméra sur l'objet, flèche jaune jusqu'au bout du geste. 2e fois : flèche et but seulement. Ensuite : plus rien.
 - **Toute nouvelle fonction doit venir avec sa leçon.** Une ancienne partie ne reçoit pas les leçons de ce qu'elle utilise déjà.
-- **Fait le 26 décembre à 15 h** (`LECONS`, `lecFini`, `calme`, `lecMontre`, `lecDeja`, `connu`) : voir le Journal. Les séances peuvent de nouveau y toucher. **Jeux d'arcade : fait le 26 déc. à 15 h 45** (`guideN`, `flecheG`, options `gk`, `gd`, `gt`, `guide` de `scene`). **Reste à faire** : la même chose pour la **maison** (décorer, soigner un Lumi), et pour les jeux pour apprendre autres que `question` (filets, lettres, frites, sacs…).
+- **Fait le 26 décembre à 15 h** (`LECONS`, `lecFini`, `calme`, `lecMontre`, `lecDeja`, `connu`) : voir le Journal. Les séances peuvent de nouveau y toucher. **Jeux d'arcade : fait le 26 déc. à 15 h 45** (`guideN`, `flecheG`, options `gk`, `gd`, `gt`, `guide` de `scene`). Fait aussi pour les jeux d'arcade, la maison, les filets, les lettres et les phrases.
 
 ### Les images (`art/`)
 - `art/index.json` : `images[id]` = `f` (chemin), `w`,`h`, `p` (point d'appui au sol, en px), `c` (cadre utile x,y,l,h), `e` (emprise en cases proposée), `fr` (nombre d'images d'une animation), plus `nom` et `role` pour les mondes. `mondes[]` = les six mondes dans l'ordre du jeu (`famIle` 0 à 5 : lagon, glaces, ciel, bois, feu, brumes) avec nom, couleurs, description, monument, position sur la carte.
@@ -77,7 +77,7 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [ ] (à vérifier) Tablette en double résolution avec les quatre terres achetées : 43 images par seconde en test, contre 60 sur téléphone.
 - [x] (gênant) Jeux éducatifs sur téléphone : corrigé le 26 déc. 12 h (classe `qz` : tout tient sur l'écran, réponses en bas, mode couché en deux colonnes).
 - [ ] (joli) Ponton : sur les planches très courtes (« 10 m », « 5 m »), le texte dépasse un peu.
-- [ ] (joli) Bouton « Entrer » flottant pour tous les bâtiments : pour un bâtiment, « Jouer » serait plus clair (il ouvre le menu Jouer / Améliorer).
+- [x] (joli) Bouton flottant : Entrer, Jouer, Voir, Prendre ou Réparer selon le cas (26 déc. 16 h).
 - [x] (gênant) Jeux d'arcade : choisir la ressource. Corrigé le 26 déc. 15 h 30 : un seul gros bouton « Jouer » qui paie avec la ressource la plus abondante, les autres en petit dessous. Il reste 3 touchers (bâtiment, Jouer du menu, Jouer) : pour en gagner un, le bouton Jouer de `menuBat` pourrait payer directement.
 - [x] (gênant) Bâtiments collés : Réglages, « Espacer les bâtiments », avec retour en arrière (26 déc.).
 - [x] (joli) Étoiles de niveau plus grandes quand on dézoome (26 déc.).
@@ -85,9 +85,9 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (gênant) Trois boutons bleus à gauche : ils portent maintenant un nom (Lumis, Menu, Jeux). Le bouton Menu garde une icône de maison, à changer si une icône de menu arrive.
 - [ ] (joli) Création du personnage : 3 « Suite » puis « C'est parti » ; c'est rapide au doigt, mais un bouton « Jouer tout de suite » dès le premier onglet aiderait les petits. Sur l'onglet Habits, la rangée des pantalons est à moitié cachée (il faut faire défiler).
 - [x] (à vérifier) Jeux d'arcade au doigt sur téléphone : vérifié le 26 déc. 15 h 30 (les six jeux, quatre formats). Bouton Sortir réduit dans la barre ; minuteur des fantômes et jauge des frites qui ne passent plus dessous ; fenêtres de paiement et de fin qui tiennent en mode couché.
-- [ ] (gênant, à décider) Nuit des lapins : « Sortir » en pleine partie compte comme perdu, et un bâtiment est abîmé. Un enfant qui touche Sortir par erreur le vit comme une punition. Idée : demander « Tu arrêtes ? Les lapins vont gagner » avant.
-- [ ] (gênant) Caisses : difficile pour les petits (en 1re-2e, il faut 5 rangées sur 6 colonnes) ; un enfant qui joue au hasard finit avec 0 rangée. À regarder avec le premier essai guidé.
-- [ ] (gênant) Port de la partie de visite : le palais niveau 8 cache entièrement le marché, qu'on ne peut plus toucher. « Espacer les bâtiments » aide ; à vérifier sur une vraie partie.
+- [x] (gênant) Nuit des lapins : « Sortir » demande confirmation et n'abîme plus rien (26 déc. 16 h).
+- [x] (gênant) Caisses en 1re et 2e : 5 colonnes, 3 ou 4 rangées, plus lent, et Basile fait de la place deux fois (26 déc. 16 h).
+- [x] (gênant) Palais qui cache un bâtiment : `cacheP`, `caches` ; évité à l'agrandissement et à la pose, réparé par « Espacer les bâtiments » (26 déc. 16 h).
 - [ ] (joli) Fantômes : la lanterne est sous le doigt, donc cachée par lui.
 
 ## Plan des étapes
@@ -155,6 +155,15 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 26 décembre 2026 (16 h 10) — corrections demandées par l'auteur (« point 2 »)
+- Voir les cases cochées dans « Problèmes connus » : nuit des lapins, caisses, palais, bouton flottant.
+- Maison guidée : flèche `GUI()` (fonction qui rend un élément ou un point `[x,y]` à montrer ; remise à zéro par `leave0`). Boutons Retourner / Ranger / OK qui ne recouvrent plus Sortir sur téléphone.
+- Filets, lettres, phrases : aide si l'enfant attend, les deux premières fois (`G.qa`).
+- Testé au doigt sur téléphone debout, plus les tests précédents ; aucune erreur.
+- L'auteur ne veut pas de document d'exemples de questions : se baser sur le programme scolaire. Quand il a fait jouer des enfants, « généralement, ça marchait bien ».
+- **Demande suivante : un jeu propre à chacun des six mondes**, sur les mêmes principes mais dans des univers différents ; il fera les visuels après. Proposition envoyée à l'auteur, **attendre son accord avant de construire**.
+- Séance automatique suivante : TEST et finition seulement (étape K).
 
 ### 26 décembre 2026 (15 h 45) — construction (suite de la séance TEST) : premier essai guidé des jeux d'arcade
 - Chaque jeu d'arcade (caisses, livraison, cloches, miroirs, fantômes, nuit des lapins) : 1re partie = consigne de 6 mots au plus, lue à voix haute, et flèche jaune sur l'endroit à toucher ; 2e partie = flèche seule ; ensuite plus rien. Compté dans `G.ag` ; une ancienne partie qui a déjà un record (`G.rec`, ou une nuit jouée `G.nu`) n'a rien.
