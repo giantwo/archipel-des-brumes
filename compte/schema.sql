@@ -1,0 +1,81 @@
+-- L'Archipel des Lumis : comptes des parents, univers des enfants, suivi des apprentissages.
+-- Peut être relancé sans danger. Chaque parent ne voit que ses enfants (Row Level Security).
+create table if not exists public.parents(
+  id uuid primary key default auth.uid() references auth.users(id) on delete cascade,
+  code_hash text check (length(code_hash)<=128),
+  consentement timestamptz not null default now(),
+  resume_hebdo boolean not null default false);
+create table if not exists public.enfants(
+  id uuid primary key default gen_random_uuid(),
+  parent uuid not null default auth.uid() references public.parents(id) on delete cascade,
+  prenom text not null check (length(trim(prenom)) between 1 and 24),
+  annee smallint not null check (annee between 1 and 6),
+  couleur smallint not null default 0 check (couleur between 0 and 7),
+  limite_min smallint check (limite_min between 5 and 240),
+  matieres text[] not null default '{}' check (cardinality(matieres)<=8),
+  partie jsonb check (partie is null or length(partie::text)<400000),
+  rev integer not null default 0,
+  dernier_lot uuid,
+  cree_le timestamptz not null default now());
+create index if not exists enfants_parent on public.enfants(parent);
+create table if not exists public.jours(
+  enfant uuid not null references public.enfants(id) on delete cascade,
+  jour date not null, secondes integer not null default 0 check (secondes between 0 and 86400),
+  primary key(enfant,jour));
+create table if not exists public.resultats(
+  enfant uuid not null references public.enfants(id) on delete cascade,
+  jour date not null, notion text not null check (length(notion)<=60), annee smallint not null check (annee between 1 and 6),
+  essais integer not null default 0 check (essais>=0), reussis integer not null default 0 check (reussis between 0 and essais),
+  primary key(enfant,jour,notion,annee));
+
+alter table public.parents enable row level security;
+alter table public.enfants enable row level security;
+alter table public.jours enable row level security;
+alter table public.resultats enable row level security;
+revoke all on public.parents,public.enfants,public.jours,public.resultats from anon,authenticated;
+grant select,insert,update on public.parents to authenticated;
+grant select,insert,update,delete on public.enfants to authenticated;
+grant select,insert,update on public.jours,public.resultats to authenticated;
+
+drop policy if exists p_parents on public.parents;
+create policy p_parents on public.parents for all to authenticated using (id=(select auth.uid())) with check (id=(select auth.uid()));
+drop policy if exists p_enfants on public.enfants;
+create policy p_enfants on public.enfants for all to authenticated using (parent=(select auth.uid())) with check (parent=(select auth.uid()));
+drop policy if exists p_jours on public.jours;
+create policy p_jours on public.jours for all to authenticated using (exists(select 1 from public.enfants e where e.id=enfant and e.parent=(select auth.uid()))) with check (exists(select 1 from public.enfants e where e.id=enfant and e.parent=(select auth.uid())));
+drop policy if exists p_resultats on public.resultats;
+create policy p_resultats on public.resultats for all to authenticated using (exists(select 1 from public.enfants e where e.id=enfant and e.parent=(select auth.uid()))) with check (exists(select 1 from public.enfants e where e.id=enfant and e.parent=(select auth.uid())));
+
+-- huit univers au plus par parent
+create or replace function public.max_enfants() returns trigger language plpgsql set search_path='' as $$
+begin if (select count(*) from public.enfants where parent=new.parent)>=8 then raise exception 'Huit enfants au maximum'; end if; return new; end $$;
+drop trigger if exists t_max_enfants on public.enfants;
+create trigger t_max_enfants before insert on public.enfants for each row execute function public.max_enfants();
+
+-- le jeu envoie ce qui s'est passé ; un même envoi répété ne compte qu'une fois
+create or replace function public.ajouter(p_enfant uuid,p_lot uuid,p_jours jsonb) returns boolean language plpgsql security invoker set search_path='' as $$
+declare j record; r record; d date;
+begin
+  update public.enfants set dernier_lot=p_lot where id=p_enfant and dernier_lot is distinct from p_lot;
+  if not found then return false; end if;
+  for j in select * from jsonb_each(p_jours) loop
+    d:=j.key::date; if d>current_date+1 or d<current_date-60 then continue; end if;
+    insert into public.jours as t(enfant,jour,secondes) values(p_enfant,d,least(86400,greatest(0,coalesce((j.value->>'s')::int,0))))
+      on conflict(enfant,jour) do update set secondes=least(86400,t.secondes+excluded.secondes);
+    for r in select x->>0 n,(x->>1)::int a,(x->>2)::int ok,(x->>3)::int tot from jsonb_array_elements(coalesce(j.value->'n','[]')) x loop
+      if r.tot>0 then insert into public.resultats as t(enfant,jour,notion,annee,essais,reussis) values(p_enfant,d,left(r.n,60),r.a,r.tot,least(r.ok,r.tot))
+        on conflict(enfant,jour,notion,annee) do update set essais=t.essais+excluded.essais,reussis=t.reussis+excluded.reussis; end if;
+    end loop;
+  end loop; return true;
+end $$;
+
+-- sauvegarde : refuse d'écraser une partie plus récente venue d'un autre appareil (rend -1)
+create or replace function public.sauver(p_enfant uuid,p_rev integer,p_partie jsonb) returns integer language plpgsql security invoker set search_path='' as $$
+declare v integer; begin
+  update public.enfants set partie=p_partie,rev=rev+1 where id=p_enfant and rev=p_rev returning rev into v; return coalesce(v,-1); end $$;
+
+-- le parent efface son compte et tout ce qui va avec
+create or replace function public.effacer_compte() returns void language plpgsql security definer set search_path='' as $$
+begin if auth.uid() is null then raise exception 'non connecté'; end if; delete from auth.users where id=auth.uid(); end $$;
+revoke all on function public.ajouter(uuid,uuid,jsonb),public.sauver(uuid,integer,jsonb),public.effacer_compte() from public,anon;
+grant execute on function public.ajouter(uuid,uuid,jsonb),public.sauver(uuid,integer,jsonb),public.effacer_compte() to authenticated;

@@ -59,6 +59,7 @@ body:has(#mer) #toast{display:none}@media(max-height:480px){#mer .bat{bottom:36%
 #rub{position:fixed;z-index:8;left:50%;top:26%;width:min(300px,70vw);margin-left:calc(min(300px,70vw)/-2);pointer-events:none;animation:ruA 2.1s ease both}#rub img{width:100%;display:block}#rub b{position:absolute;left:14%;right:14%;top:42%;text-align:center;font:800 clamp(24px,7.4vw,34px)/1 "Baloo 2",Nunito,sans-serif;color:#5a2e0e}@keyframes ruA{0%{transform:scale(.2) rotate(-8deg);opacity:0}18%{transform:scale(1.12) rotate(2deg);opacity:1}28%,78%{transform:none;opacity:1}to{transform:translateY(-40px);opacity:0}}
 #fleche{position:fixed;z-index:9;pointer-events:none;animation:flA .7s ease-in-out infinite alternate}#fleche[hidden]{display:none}#fleche.bas svg{transform:rotate(180deg)}@keyframes flA{to{transform:translateY(-10px)}}.aideQ{animation:aiQ .8s ease-in-out infinite alternate}@keyframes aiQ{to{transform:scale(1.07);filter:drop-shadow(0 0 10px #ffc93c)}}
 @media(max-width:600px) and (orientation:portrait){.mai #ro{top:66px!important;left:0;right:0;justify-content:center}}
+#years[hidden]{display:none!important}@media(orientation:portrait){#parL:not([hidden])~#logo{margin-top:64px}}#finJ{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:#102947ee}#finJ>div{max-width:440px;background:#fff6df;color:#102947;border:5px solid #102947;border-radius:22px;padding:22px;text-align:center;font:700 19px/1.4 Nunito,sans-serif}#finJ h2{margin:0 0 8px;font-size:26px}#finJ summary{min-height:44px;line-height:44px;font-size:15px}#finJ input{font-size:18px;padding:8px}#parL{position:absolute;z-index:2;right:12px;top:12px;min-height:44px;padding:8px 16px;font-size:16px}
 .ilg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:min(42vh,330px);overflow:auto;width:100%;padding:2px}
 #ask .ilg button{display:grid;justify-items:center;gap:0;flex:1 1 170px;max-width:240px;min-height:0;padding:0 2px}
 .ilg button b{font:800 20px/1.1 "Baloo 2",Nunito,sans-serif}.ilg button span{font:700 13px/1.2 Nunito,sans-serif}
@@ -165,7 +166,7 @@ body:has(#conf:not([hidden])) #toast{display:none!important}
 </style>
 <div id="ask" hidden role="dialog" aria-modal="true"></div>
 <div id="charge">Un instant…</div>
-<div id="title"><img id="logo" alt="L'Archipel des Lumis"><img id="kids" alt=""><section><p>Tu es en quelle année ?</p><div class="row" id="years"></div><div class="row" style="margin-top:12px" id="contR"><button id="cont" class="vert">Continuer</button></div></section></div>
+<div id="title"><button id="parL" hidden>Espace parents</button><img id="logo" alt="L'Archipel des Lumis"><img id="kids" alt=""><section><p>Tu es en quelle année ?</p><div class="row" id="years"></div><div class="row" style="margin-top:12px" id="contR"><button id="cont" class="vert">Continuer</button></div></section></div>
 <button id="toast" hidden aria-live="polite"><span id="tImg"></span><span id="tTxt"></span></button>
 <button id="act" hidden>Jouer</button>
 
@@ -401,6 +402,10 @@ button.vert:active{border-image-source:url(ui/b-green-pressed.webp)!important;tr
 <script src="kit2.js"></script>
 <script src="lumis3.js"></script>
 <script src="art/index.js"></script>
+<script src="compte/config.js"></script>
+<script src="compte/matieres.js"></script>
+<script>if(window.COMPTE_CFG&&COMPTE_CFG.url)document.write('<script src="compte/supabase.js"><\/script>')</script>
+<script src="compte/compte.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
@@ -411,10 +416,10 @@ const euro=c=>c%100?(c/100).toFixed(2).replace('.',',')+' €':c/100+' €';
 const calmMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- état et sauvegarde ---------- */
-const KEY='brumes3',fresh=()=>({an:0,res:[0,0,0],bat:[],lum:[],x:14,y:17,px:14.5,py:17.5,dir:0,m:0,said:-1,deb:[],ses:[0,0,0],fin:0,hid:[0,0,0].map(()=>R(0,11)),deco:[],st:{},me:null,comp:0,proj:null,tuto:0,tb:0,tm:0,ile:0,iles:[],ext:[],lap:0,sac:0,pg:null});
+const KEY='brumes3'+(window.ENFANT?'-e-'+ENFANT.id:''),fresh=()=>({an:0,res:[0,0,0],bat:[],lum:[],x:14,y:17,px:14.5,py:17.5,dir:0,m:0,said:-1,deb:[],ses:[0,0,0],fin:0,hid:[0,0,0].map(()=>R(0,11)),deco:[],st:{},me:null,comp:0,proj:null,tuto:0,tb:0,tm:0,ile:0,iles:[],ext:[],lap:0,sac:0,pg:null});
 let REAL=null,G=fresh(),son=true;
-const save=()=>{try{if(!REAL)localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}};
-const note=(k,ok)=>{const s=G.st[k]||(G.st[k]=[0,0]);s[1]++;if(ok)s[0]++};
+const save=()=>{try{if(!REAL&&!window.JEU_FIGE)localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}};
+const note=(k,ok)=>{const s=G.st[k]||(G.st[k]=[0,0]);s[1]++;if(ok)s[0]++;if(!REAL)window.COMPTE?.note(k,!!ok,JC?anE(JC):G.an||1)};
 
 /* ---------- son ---------- */
 let AC;
@@ -1672,7 +1677,9 @@ PB.lis=()=>{const q=tire('l'+G.an,LIS[G.an]),s={h:G.an<3?'Relis doucement.':'Rel
 /* le jeu choisit : maths et français alternent au hasard, sans jamais oublier un sujet.
    Le jeu tiré reste le même tant qu'il n'est pas fini : sortir ne permet pas d'en changer. */
 const puise=(cle,L)=>{const b=G.bag||(G.bag={});if(!b[cle]?.length)b[cle]=mix(L);return b[cle].pop()};
-const prochain=i=>{const p=G.pro||(G.pro=[]);const rv=G.rv||{},du=Object.keys(rv).filter(k=>rv[k]<=Date.now()&&!p.includes(k));if(!p[i]&&du.length){p[i]=du[0];save()}if(!p[i]){p[i]=puise('s'+i,['m','f'])=='m'?puise('k'+i,['m','+'])=='m'?'m':puise('x',['frites','sacs','bateaux','heure','parts','probleme','nombres','probleme']):puise('f',['lettres','filets','phrases','lis','mots','duo']);save()}return p[i]};
+/* matière que les parents veulent travailler davantage (espace parents) */
+const JMA={calcul:['frites','sacs'],nombres:['nombres','bateaux'],mesures:['heure'],geometrie:[],problemes:['probleme'],lecture:['lis'],mots:['lettres','filets','mots','duo'],grammaire:['phrases']};
+const prochain=i=>{const p=G.pro||(G.pro=[]);const rv=G.rv||{},du=Object.keys(rv).filter(k=>rv[k]<=Date.now()&&!p.includes(k));if(!p[i]&&du.length){p[i]=du[0];save()}if(!p[i]){const m=JMA[window.COMPTE?.matiere()];if(m?.length){p[i]=pick(m);save()}}if(!p[i]){p[i]=puise('s'+i,['m','f'])=='m'?puise('k'+i,['m','+'])=='m'?'m':puise('x',['frites','sacs','bateaux','heure','parts','probleme','nombres','probleme']):puise('f',['lettres','filets','phrases','lis','mots','duo']);save()}return p[i]};
 const fait=i=>{if(G.pro)G.pro[i]=null;const f=famIle(G.ile||0);if(f>=0&&G.m>=8){lecFini('matiere');const n=1+(has(6)&&nivB(6)>=3);matP(f,n);const e=imA('world_'+MCL[f]+'_materiau','matF');document.body.append(e);setTimeout(()=>e.remove(),1500)}};
 function jeu(i,back){CB=null;HOTE=i;const m=()=>{ret=back||null;[ponton,barque,marche][i]()};if(G.m<8)return m();const j=prochain(i);
  if(j=='m')return m();JC=j;if(j=='filets')return adapte(j,()=>filets(i,back))();if(j=='lettres'||j=='phrases')return adapte(j,()=>ordre(i,back,j=='lettres'))();
@@ -2000,12 +2007,15 @@ $('act').onclick=()=>{if(cand&&mode=='play'){last0=cand;TALK[cand.t](cand)}};
 
 /* ---------- démarrage ---------- */
 const load=g=>{G=g;surIle();WK=[];HERO=G.me||ME0;trail=[];restat();paintGround()};
+window.JEU_ETAT={joue:()=>mode=='play'&&!REAL,libre:()=>mode=='play'&&$('ov').hidden&&$('ask').hidden&&tool==null&&!$('mer')&&!$('mond'),dit:t=>say('Basile',[t]),voix:t=>speak(t),garde:()=>save()};
 function start(an){if(REAL){const g=REAL;REAL=null;load(g)}if(an)G.an=an;$('title').hidden=true;beep(392,523);
  const go=()=>{$('hud').hidden=false;mode='play';if(!free(Math.floor(G.px),Math.floor(G.py))){G.px=14.5;G.py=17.5}sync();cam=I(G.px,G.py,20);trail=[];walkers();hud();save();if(!G.m&&G.said<0)rain=5000;{const vs=G.sac&&typeof G.sac=='object'?G.sac:null;if(G.et||vs){G.res[2]+=3*(G.et||0)+Object.values(vs||{}).reduce((a,b)=>a+(+b||0),0);delete G.et;if(vs)G.sac=0;hud();save()}}if(!G.br){if(G.m>=8){G.br=1;save()}else regle()}};if(!G.me)creator(go);else if(G.m>=8)menu(go);else go()}
 const DEMO=()=>({...fresh(),m:8,lum:[0,1,2]});
-function home(){mode='title';pan=[0,0];$('title').hidden=false;$('hud').hidden=true;$('contR').hidden=!G.me;REAL=G;load(DEMO())}
+function home(){mode='title';pan=[0,0];$('title').hidden=false;$('hud').hidden=true;$('contR').hidden=!G.me;if(window.ENFANT)titreE();REAL=G;load(DEMO())}
+/* univers d'un enfant : l'année vient de l'espace parents, le titre ne la redemande pas */
+function titreE(){const E=ENFANT,y=$('years');y.parentElement.querySelector('p').textContent='Bonjour '+E.prenom+' !';y.hidden=!!G.me;if(G.me&&G.anP!=E.annee&&E.annee){G.an=E.annee;G.anP=E.annee;save()}const b=document.createElement('button');b.className='vert';b.style.cssText='grid-column:1/-1;justify-self:center;width:auto;min-width:210px';b.textContent='Commencer';b.onclick=()=>{start(E.annee);G.anP=E.annee};y.replaceChildren(b)}
 $('years').append(...[1,2,3,4,5,6].map(n=>{const b=document.createElement('button');b.innerHTML=`<b>${ord(n)}</b>primaire`;b.onclick=()=>start(n);return b}));
-$('cont').onclick=()=>start();
+$('cont').onclick=()=>start();if(window.COMPTE_ACTIF&&!/demo\.html/.test(location.pathname)){$('parL').hidden=false;$('parL').textContent=window.ENFANT?ENFANT.prenom+' · changer':'Espace parents';$('parL').onclick=()=>{location.href='parents.html'}}
 const boot=d=>{try{const s=d&&d.hid&&d.px?d:JSON.parse(localStorage.getItem(KEY));if(s&&s.px){G=Object.assign(fresh(),s);G.c0??=G.comp;surIle();try{urbanise()}catch(e){console.warn(e)}}else{const v=JSON.parse(localStorage.getItem('brumes2'));if(v)G.st=v.st||{}}}catch(e){}size();addEventListener('resize',size);home();$('charge').hidden=true;requestAnimationFrame(loop)};
 KITLOAD.then(()=>{LUM.slice(0,4).forEach((l,i)=>l.c=pic('L'+i,150,135));document.querySelectorAll('img[data-k]').forEach(e=>e.src=KIT[e.dataset.k]);paintGround();$('logo').src='ui/logo.webp';$('kids').src='ui/kids.webp';document.body.style.setProperty('--scene',`url(${KIT.scene})`);['ponton','barque','marche'].forEach((n,i)=>document.body.style.setProperty('--d'+i,AI['fond_educatif_'+n]?`url(${AI['fond_educatif_'+n].f})`:`url(${KIT['d'+i]})`));
  const hot=window.claude?.hot;hot?.snapshot?.(()=>REAL||G);hot?.ready?hot.ready(boot):boot(hot?.data)});

@@ -163,6 +163,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 26 décembre 2026 (22 h) — construction : comptes des parents et tableau de bord
+- Demande de l'auteur : compte adulte (email ou Google), un univers par enfant, statistiques. Choix : Supabase, un groupe de familles test, jeu toujours libre sans compte.
+- `parents.html` (espace parents ; `?exemple` = enfants inventés), `confidentialite.html` (brouillon), dossier `compte/` (`schema.sql`, `config.js`, `compte.js`, `matieres.js`, `supabase.js`).
+- Tant que `compte/config.js` est vide, le bouton du titre est caché et le jeu est inchangé. L'enfant choisi est dans `lumis-enfant`, sa partie dans `brumes3-e-<id>` ; `brumes3` n'est jamais touchée.
+- Testé avec un faux serveur, pas encore avec un vrai Supabase. Règles de sécurité de la base testées à part.
+- **Séances programmées : ne pas modifier `compte/`, `parents.html`, `confidentialite.html`.** Toute nouvelle notion ajoutée au jeu doit aussi être rangée dans `compte/matieres.js`.
+- Reste : projet Supabase de l'auteur, connexion Google, service d'envoi d'emails, nom et contact du responsable, puis résumé de la semaine par email.
+
 ### 26 décembre 2026 (19 h) — construction : le kit « Port des Marées Lumineuses » de l'auteur
 - Nouveau kit reçu (105 images) dans `art/port/`, converti en images légères (3,7 Mo), identifiants `port_*`. Histoire : une boussole magique transforme les découvertes des enfants en courants de lumière.
 - Branché : les dix bâtiments (`portB`, `MTP`), le palais aux niveaux 6 à 8, la Boussole des Marées au centre du cercle des six cristaux (`MOP`, `dessMon`), le grand bateau, l'arche, les arbres, fleurs, rochers, lanternes, les sols peints (`motC`), montgolfières et îlots (`dessBal`), l'île sur la carte, le paysage à l'écran-titre.
