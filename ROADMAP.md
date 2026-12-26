@@ -156,6 +156,13 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 26 décembre 2026 (16 h 25) — construction : le Port enchanté
+- Remarque de l'auteur : la première île n'était pas assez fantastique à côté des mondes. Au Port seulement (`!ILE`) : falaises et cascades (`falaise`, `CASC`, `dessCasc`), six mondes qui flottent à l'horizon (`HOR`), cercle de six cristaux dans la mer, chacun s'allume avec un rayon quand son monde est atteint (`CRI`), cerisiers (`rose(id)` recolore les verts d'une image), champignons et fleurs lumineuses, lampadaires, lanternes volantes, éclats sur l'eau, chemins pavés. Toucher un monde ou un cristal : Basile en parle, ou la carte s'ouvre.
+- Tout est décor peint ou animé : aucune case ne change. Halos en cache (`haloC`), rien n'est dessiné hors de l'écran (`vuE`).
+- Vitesse mesurée sur la même scène avant et après : proche (île maximale sur tablette, un peu plus lente au début ; le jeu baisse seul sa finesse). Téléphone : 60 images par seconde.
+- Pas utilisé ici : `sol_chemin` au Port (pavés à la place), à redonner si l'auteur le préfère.
+- Bâtiments du Port au niveau 1 : toujours les anciens dessins, à demander à l'auteur en version plus magique si besoin.
+
 ### 26 décembre 2026 (16 h 10) — corrections demandées par l'auteur (« point 2 »)
 - Voir les cases cochées dans « Problèmes connus » : nuit des lapins, caisses, palais, bouton flottant.
 - Maison guidée : flèche `GUI()` (fonction qui rend un élément ou un point `[x,y]` à montrer ; remise à zéro par `leave0`). Boutons Retourner / Ranger / OK qui ne recouvrent plus Sortir sur téléphone.
