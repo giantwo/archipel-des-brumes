@@ -140,6 +140,11 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 26 décembre 2026 (11 h 50) — correction : le Port avait gardé ses anciens sols
+- Remarque de l'auteur : le design de la première île n'avait pas changé. Les sols `sol_herbe`, `sol_sable`, `sol_chemin`, `sol_eau`, `sol_ponton` et les arbres `chene_*`, `pommier_grand`, `sapin_grand` étaient livrés mais pas branchés. C'est fait (`paintGround`, `draw`, `paint`). La mer, le chemin et le ponton changent aussi dans les autres îles.
+- Les bâtiments du Port au niveau 1 sont toujours ceux du premier kit : le nouveau kit ne contient que leur dos au niveau 1, et les niveaux suivants.
+- Pas encore branché sur le Port : `ponton_arrivee`, `bord_plage_*`, les dix nouveaux bâtiments (M5).
+
 ### 26 décembre 2026 (11 h 10) — construction, étapes M1 et M2 : carte des mondes et voyage lointain
 - `voyage()` : carte plein écran avec le Port, les six mondes et les îles lointaines, tous visibles (2×4 debout, 4×2 couché). Mondes fermés en gris, monde suivant qui brille, drapeaux « ici » et « fini ». Aussi dans le menu (bouton Carte).
 - `prepare(n)` : trois choses à réunir une par une (coque, voile, goûter), gardées dans `G.vp={n,p,e}`.
