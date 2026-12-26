@@ -132,8 +132,8 @@ body:has(#conf:not([hidden])) #toast{display:none!important}
 <div id="hud" hidden>
   <div id="res"></div><button id="goal" aria-live="polite"><b id="gMain"></b><span id="gSub"></span></button><button id="jbr" hidden></button>
   <div class="side l">
-    <button id="bCar" aria-label="Mes Lumis et mes progrès" title="Mes Lumis"><img src="ui/i-journal.webp" alt=""></button>
-    <button id="bMen" aria-label="Menu" title="Menu"><img src="ui/i-home.webp" alt=""><i class="pt" hidden></i></button><button id="bJeu" aria-label="Aller à un mini-jeu" title="Mini-jeux"><img src="ui/i-map.webp" alt=""></button>
+    <button id="bCar" data-n="Lumis" aria-label="Mes Lumis et mes progrès" title="Mes Lumis"><img src="ui/i-journal.webp" alt=""></button>
+    <button id="bMen" data-n="Menu" aria-label="Menu" title="Menu"><img src="ui/i-home.webp" alt=""><i class="pt" hidden></i></button><button id="bJeu" data-n="Jeux" aria-label="Aller à un mini-jeu" title="Mini-jeux"><img src="ui/i-map.webp" alt=""></button>
   </div>
   <div class="side r">
     <button id="bSet" aria-label="Réglages" title="Réglages"><img src="ui/i-settings.webp" alt=""></button>
@@ -327,6 +327,62 @@ button.vert:active{border-image-source:url(ui/b-green-pressed.webp)!important;tr
 @media(max-height:560px){#menu{flex-direction:row}#menu .mg{grid-template-columns:repeat(5,minmax(0,140px));gap:8px;flex:1;max-width:680px}#menu .mc b{font-size:clamp(14px,2.2vw,22px)!important}#menu .mc span{display:none;width:auto}}
 #ask img.carte{width:min(250px,58vw,30vh);height:auto;border-radius:14px;box-shadow:0 4px 0 #10294733}
 #ask canvas.niv{width:auto!important;height:34px!important}#ask button.amel{border-image-source:url(ui/b-gold.webp)!important;color:#5a2e0e!important;text-shadow:none!important}#ask .up{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}#ask .up .pu{display:flex;gap:4px;font-size:20px}#ask .up .pu span{display:flex;align-items:center}#ask .up .pu canvas{width:30px!important;height:30px!important}
+
+/* écrans pour apprendre (classe qz) : tout tient sur l'écran d'un téléphone, debout ou couché */
+@media(max-width:600px){
+#ov.qz{padding:8px 10px;align-items:safe center}#ov.qz header{margin-bottom:6px}
+#ov.qz .ask{padding:8px 12px;font-size:21px}#ov.qz .ask b{font-size:28px}
+#ov.qz .deal{gap:6px 8px}#ov.qz .deal>canvas{width:46px;height:74px}#ov.qz .deal figure{font-size:22px}#ov.qz .deal figure canvas{width:64px;height:58px}
+#ov.qz .cai{padding:8px;margin-top:8px}#ov.qz .tir{height:54px}
+#ov.qz .msg{margin:8px auto;font-size:17px;padding:6px 14px}
+#ov.qz .tray{gap:8px;min-height:0}#ov.qz .coin{width:66px;height:66px;font-size:21px}#ov.qz .coin.c{width:58px;height:58px;font-size:18px}#ov.qz .coin.n{width:90px;height:56px;font-size:21px}
+#ov.qz .gap button,#ov.qz .tray .pl{font-size:20px;letter-spacing:-.3px;font-weight:800;white-space:nowrap;text-align:center}
+#ov.qz .dock{padding:20px 22px;margin-top:8px}#ov.qz .gap{height:68px}
+#ov.qz .river{height:min(46vh,340px);margin-top:8px}
+#ov.qz .row{gap:8px}
+}
+@media(max-width:600px) and (max-height:640px){#ov.qz .deal>canvas{display:none}#ov.qz .ask b{font-size:24px}#ov.qz .dock{padding:14px 20px}#ov.qz .gap{height:58px}#ov.qz .tray .pl{height:46px}#ov.qz .tray{gap:6px}#ov.qz .coin{width:58px;height:58px;font-size:19px}#ov.qz .coin.c{width:52px;height:52px;font-size:16px}#ov.qz .coin.n{width:76px;height:50px;font-size:19px}#ov.qz .cai{padding:6px}#ov.qz .tir{height:48px}#ov.qz .river{height:min(40vh,260px)}#ov.qz .msg{font-size:16px;margin:6px auto}}
+@media(max-height:500px){
+#ov.qz{padding:6px 12px;align-items:safe center}
+#ov.qz .in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px;align-items:start}
+#ov.qz .in>header{grid-column:1/-1;margin-bottom:2px}#ov.qz header button{min-height:0}#ov.qz header h2{font-size:24px}
+#ov.qz .in>.ask{grid-column:1;grid-row:2/span 8;padding:8px 12px;font-size:20px}
+#ov.qz .in>:not(header):not(.ask){grid-column:2}
+#ov.qz .ask b{font-size:28px}#ov.qz .ask canvas{max-height:46vh;width:auto!important;max-width:100%}
+#ov.qz .deal>canvas{width:46px;height:74px}#ov.qz .deal figure canvas{width:64px;height:58px}#ov.qz .deal figure{font-size:22px}#ov.qz .deal{gap:6px 10px}
+#ov.qz .msg{margin:0 auto 6px;font-size:16px;padding:5px 14px}
+#ov.qz .cai,#ov.qz .dock,#ov.qz .river{margin-top:0;margin-bottom:6px}#ov.qz .cai{padding:6px}#ov.qz .tir{height:48px}
+#ov.qz .dock{padding:12px 20px}#ov.qz .gap{height:54px}#ov.qz .tray .pl{height:44px}#ov.qz .gap button,#ov.qz .tray .pl{font-size:19px;font-weight:800;white-space:nowrap;text-align:center}
+#ov.qz .river{height:calc(100dvh - 200px)}#ov.qz #qd canvas{max-height:24vh;width:auto!important}#ov.qz .ask{max-height:calc(100dvh - 70px);overflow:auto}
+#ov.qz .tray{gap:6px;min-height:0}#ov.qz .coin{width:56px;height:56px;font-size:18px}#ov.qz .coin.c{width:50px;height:50px;font-size:16px}#ov.qz .coin.n{width:78px;height:48px;font-size:18px}
+#ov.qz .ch{gap:8px}#ov.qz .ch button{min-height:58px;font-size:24px}#ov.qz .ch.lg{grid-template-columns:1fr}#ov.qz .ch.lg button{min-height:48px;font-size:20px}
+#ov.qz .fil button{min-height:0;padding:6px 4px;font-size:18px}#ov.qz .fil canvas{width:min(80px,80%)}
+#ov.qz .carte{margin:0 auto 6px}
+}
+#ask>div{min-width:0}#ask>div>*{max-width:100%}#ask .lv{width:min(330px,100%)!important;height:auto!important}
+#ask h2{padding-left:clamp(34px,10vw,50px);padding-right:clamp(34px,10vw,50px);font-size:clamp(17px,min(4.6vw,6.4vh),28px)}
+@media(max-height:500px){#ask .lv{width:min(230px,100%)!important}}
+
+#ov.qz .tray .pl,#ov.qz .gap button{display:grid;place-items:center;padding:0 2px}
+@media(max-width:600px){#ov.qz .ask{font-size:clamp(17px,5.2vw,21px)}}
+@media(min-width:601px) and (max-height:760px){#ov.qz .river{height:min(44vh,430px)}}
+@media(max-height:500px){#ov.qz .in:has(.dock)>.ask{grid-row:2}#ov.qz .in:has(.dock)>.dock{grid-column:1;grid-row:3;margin-top:6px}#ov.qz .in:has(.dock)>.msg{grid-column:2;grid-row:2;align-self:start}#ov.qz .in:has(.dock)>.tray{grid-column:2;grid-row:2/span 3;margin-top:36px;align-self:start}}
+
+/* les trois boutons de gauche ont un nom, écrit en petit dessous */
+#hud .side.l button[data-n]{position:relative;overflow:visible}#hud .side.l button[data-n]::after{content:attr(data-n);position:absolute;left:50%;bottom:-9px;translate:-50% 0;font:800 13px/1 "Baloo 2",Nunito,sans-serif;color:#fff;-webkit-text-stroke:3.5px #1d2b44;paint-order:stroke fill;white-space:nowrap;pointer-events:none;letter-spacing:.2px}
+
+@media(max-width:600px),(max-height:500px){#hud #jbr{width:150px;padding:1px 6px;margin-top:4px;border-width:2px}}
+
+/* téléphone debout : la question en grand, les réponses en bas, sous le pouce */
+@media(max-width:600px) and (min-height:540px){
+#ov.qz .in{min-height:calc(100dvh - 16px);display:flex;flex-direction:column}
+#ov.qz .in>.msg{margin:auto auto 10px}
+#ov.qz .in>:last-child{margin-bottom:max(14px,3vh)}
+#ov.qz .ask #qt{font-size:clamp(21px,6.4vw,27px);line-height:1.2}
+#ov.qz .ch button{min-height:84px;font-size:32px}#ov.qz .ch.lg button{min-height:62px;font-size:23px}
+}
+
+@media(max-width:600px) and (max-height:680px) and (min-height:561px){#menu .ml{width:min(300px,60vw,26vh)}#menu .mc img{width:min(64px,10vh);height:min(64px,10vh)}#menu .mc b{font-size:21px}#menu .mc span{font-size:12px}#menu .mg{gap:10px}}
 </style>
 <div id="ov" hidden><div class="in" id="in"></div></div>
 
@@ -833,7 +889,7 @@ function loop(now){const dt=Math.min(50,now-last);last=now;acc+=dt;while(acc>16)
  if(mode=='play'){if(rain>0)rain-=dt;else if(Math.random()<dt/90000)rain=14000;
   update(dt)}
  allege(dt);tempsNuit(dt);visTemps(dt);if(mode=='play'&&tick%60==0&&$('ask').hidden&&$('toast').hidden)visiteur();if(mode!='over'&&mode!='title')draw();actB();river&&river(dt);requestAnimationFrame(loop)}
-const actB=()=>{const b=$('act'),on=mode=='play'&&cand&&tool==null;b.hidden=!on;if(on){const p=I(cand.x+cand.w/2,cand.y+cand.h/2,(cand.hit?.[1]||60)+4);b.style.transform=`translate(${(p[0]+view[0])*z}px,${Math.max((p[1]+view[1])*z,$('jbr').getBoundingClientRect().bottom+b.offsetHeight+8)}px) translate(-50%,-100%)`;b.textContent=cand.t=='cache'?'Coucou ?':cand.t=='bat'&&(cand.k!=1||G.m>7)?casse(cand.k)?'Réparer':'Entrer':'Jouer'}};
+const actB=()=>{const b=$('act'),on=mode=='play'&&cand&&tool==null;b.hidden=!on;if(on){const p=I(cand.x+cand.w/2,cand.y+cand.h/2,(cand.hit?.[1]||60)+4);b.style.transform=`translate(${(p[0]+view[0])*z}px,${Math.max((p[1]+view[1])*z,Math.max(...['jbr','goal','res'].map(i=>$(i).getBoundingClientRect().bottom))+b.offsetHeight+8)}px) translate(-50%,-100%)`;b.textContent=cand.t=='cache'?'Coucou ?':cand.t=='bat'&&(cand.k!=1||G.m>7)?casse(cand.k)?'Réparer':'Entrer':'Jouer'}};
 const KD={ArrowUp:0,z:0,w:0,ArrowRight:1,d:1,ArrowDown:2,s:2,ArrowLeft:3,q:3,a:3};
 const kd=e=>KD[e.key]??KD[e.key.toLowerCase()];
 let keyF=null;
@@ -969,7 +1025,7 @@ const TALK={
 /* ---------- écran de mini-jeu ---------- */
 let river=null,dots=[];
 var HOTE=0;const FOE={3:'arcade_recolte_fond',4:'arcade_pains_fond',5:'arcade_cubes_fond',7:'arcade_livres_fond'};
-function screen(t,n,html,cl){tool=null;clearTimeout(tt);tt=0;tq=[];$('toast').hidden=true;if(G.an==1)setTimeout(()=>{const a=$('in').querySelector('.ask:not(.muet)');if(a&&!$('ov').hidden)speak(a.textContent.replace(/-/g,' moins ').replace(/\+/g,' plus '))},350);$('ov').className=cl||({'Le ponton':'d0','La barque':'d1','Le marché':'d2'})[t]||'';{const f=n&&!cl&&!$('ov').className&&(FOE[CB]||'fond_educatif_'+['ponton','barque','marche'][HOTE]);$('ov').style.background=f&&AI[f]?`linear-gradient(#10294766,#10294722 45%,#10294766),url(${AI[f].f}) center/cover`:''}mode='over';keys.clear();path=[];goal=null;cand=null;document.body.classList.remove('play');$('ov').hidden=false;$('in').innerHTML=`<header><h2>${t}</h2><span class="dots">${'<i></i>'.repeat(n)}</span>${voix?'<button id="lire">Lire</button>':''}<button id="quit">Sortir</button></header>${html}`;if($('lire'))$('lire').onclick=()=>speak([...$('in').querySelectorAll('.ask,.msg')].map(e=>e.textContent).join('. '));dots=[...$('in').querySelectorAll('.dots i')];$('quit').onclick=leave;$('ov').scrollTop=0}
+function screen(t,n,html,cl){tool=null;clearTimeout(tt);tt=0;tq=[];$('toast').hidden=true;if(G.an==1)setTimeout(()=>{const a=$('in').querySelector('.ask:not(.muet)');if(a&&!$('ov').hidden)speak(a.textContent.replace(/-/g,' moins ').replace(/\+/g,' plus '))},350);$('ov').className=cl||({'Le ponton':'d0','La barque':'d1','Le marché':'d2'})[t]||'';{const f=n&&!cl&&!$('ov').className&&(FOE[CB]||'fond_educatif_'+['ponton','barque','marche'][HOTE]);$('ov').style.background=f&&AI[f]?`linear-gradient(#10294766,#10294722 45%,#10294766),url(${AI[f].f}) center/cover`:''}if(n&&!cl)$('ov').classList.add('qz');mode='over';keys.clear();path=[];goal=null;cand=null;document.body.classList.remove('play');$('ov').hidden=false;$('in').innerHTML=`<header><h2>${t}</h2><span class="dots">${'<i></i>'.repeat(n)}</span>${voix?'<button id="lire">Lire</button>':''}<button id="quit">Sortir</button></header>${html}`;if($('lire'))$('lire').onclick=()=>speak([...$('in').querySelectorAll('.ask,.msg')].map(e=>e.textContent).join('. '));dots=[...$('in').querySelectorAll('.dots i')];$('quit').onclick=leave;$('ov').scrollTop=0}
 function leave(){const bk=ret;ret=null;leave0();if(bk)bk()}
 function leave0(){$('ov').hidden=true;$('in').innerHTML='';river=null;keyF=null;mode='play';document.body.classList.add('play');hud();save()}
 const alive=e=>e&&e.isConnected;
@@ -986,7 +1042,7 @@ function pontQ(i){const a=G.an;
 function ponton(){let r=0;faute=0;const N=tier(0)?G.ses[0]<3?2:3:1;
  const round=()=>{const essai=!G.tuto,q=essai?{T:5,fix:0,tr:[3,4,2],lab:k=>k,tot:'5 m'}:pontQ(tier(0)?r:G.an==4?1:0),frac=!!q.fix,uni=frac?'':' m';let put=[],err=0;
   screen('Le ponton',N,`<div class="ask"><span id="qs"></span><b id="tot"></b></div><div class="dock"><div class="gap" id="gap"></div></div><p class="msg" id="msg"></p><div class="tray" id="tray"></div>`);
-  dots.forEach((d,i)=>d.className=i<r?'on':'');$('qs').textContent=essai?'Bouche le trou de 5 m !':frac?'Complète pour faire 1 planche entière !':`Bouche le trou de ${q.tot} !`;
+  dots.forEach((d,i)=>d.className=i<r?'on':'');$('qs').textContent=essai?'Bouche le trou de 5 m !':frac?'Complète pour faire 1 planche entière !':`Bouche le trou de ${q.tot.replace(/ /g,' ')} !`;
   const help=()=>essai?(put.length?(q.tr[put[0]]==4?'Ça ne marche pas. Touche la planche pour l’enlever.':`Il reste ${5-sum()} m.`):'Touche la planche de 3 m.'):put.length?'Touche une planche posée pour l’enlever.':'Touche les planches.';
   const sum=()=>q.fix+put.reduce((s,i)=>s+q.tr[i],0);let done=0;
   const paint=()=>{const g=$('gap');g.innerHTML='';const add=(u,c,f)=>{const b=document.createElement('button');b.style.width=u/q.T*100+'%';b.textContent=q.lab(u)+uni;b.className=c;if(f)b.onclick=f;else b.disabled=true;g.append(b)};
@@ -1043,7 +1099,7 @@ function marche(){let r=0;faute=0;const N=tier(2)?2:1,round=()=>{const ess=!G.tm
  dots.forEach((d,i)=>d.className=i<r?'on':'');
  $('qq').textContent=rend?`Il te donne ${euro(q.pay)}. Rends-lui la monnaie !`:q.L.length>1||q.ex?'Donne le bon prix !':`Donne ${euro(q.tot)} !`;
  $('deal').replaceChildren(pic('v'+R(0,7),78,124),...q.L.flatMap(([it,p],i)=>{const f=document.createElement('figure');f.append(pic('i'+it[1],92,84),euro(p));const t=document.createElement('b');t.textContent='+';return i?[t,f]:[f]}),...(q.ex?[Object.assign(document.createElement('b'),{textContent:q.ex})]:[]));
- const help=()=>ess?(h.length?'Encore !':'Touche les pièces.'):'Touche les pièces. Touche la barre pour annuler.';$('msg').textContent=help();
+ const help=()=>ess?(h.length?'Encore !':'Touche les pièces.'):h.length?'Touche la barre pour enlever.':'Touche les pièces.';$('msg').textContent=help();
  /* la barre se remplit comme un trou à boucher */
  const bar=()=>{const t=$('tir'),tot=rend?q.pay:q.tot,H=[];const add=(v,c,x)=>{const s=document.createElement('span');s.className=c;s.style.width=v/tot*100+'%';s.textContent=x;H.push(s)};if(rend)add(q.tot,'px',err||G.an<4?euro(q.tot):'prix');h.forEach(c=>add(c,'co',c<100?c+' c':c/100+' €'));if(sum()<but){const s=document.createElement('span');s.className='vi';s.textContent='?';H.push(s)}t.replaceChildren(...H)};bar();
  $('tir').onclick=()=>{if(!done&&h.length){h.pop();beep(300);bar()}};
@@ -2051,7 +2107,8 @@ PB.calcul=()=>{const a=G.an;let q,v,h;
 PB.livre=()=>Math.random()<.5?PB.lis():PB.mots();
 Object.assign(NOTION,{potager:'Le potager',recette:'Les recettes',calcul:'Le calcul',livre:'Lire'});
 const EDUB={3:['potager','Compte et partage les légumes !',1],4:['recette','Recettes et parts de gâteau !',2],5:['calcul','Calcule avec la maîtresse !',0],7:['livre','Lis et trouve la bonne réponse !',1]};
-function eduB(k){CB=null;const[j,t,i]=EDUB[k];speak(BAT[k].n+'. '+t+' C’est gratuit.');boite(BAT[k].n,vueBat(k),[t,'Gratuit ! Tu gagnes des '+['bûches','coquillages','pièces'][i]+'.'],[['Jouer !',()=>{JC=j;CB=k;question(NOTION[j],adapte(j,PB[j]),j=='livre'?2:3,(ok,f)=>{faute=f||0;gagneF(i,null)},null)},'vert'],['Sortir',null,'sort']])}
+function eduGo(k){const[j,t,i]=EDUB[k];JC=j;CB=k;question(NOTION[j],adapte(j,PB[j]),j=='livre'?2:3,(ok,f)=>{faute=f||0;gagneF(i,null)},null)}
+function eduB(k){CB=null;const[j,t,i]=EDUB[k];speak(BAT[k].n+'. '+t+' C’est gratuit.');boite(BAT[k].n,vueBat(k),[t,'Gratuit ! Tu gagnes des '+['bûches','coquillages','pièces'][i]+'.'],[['Jouer !',()=>eduGo(k),'vert'],['Sortir',null,'sort']])}
 [3,4,5,7].forEach(k=>delete JEU[k]);
 /* ---------- glisser les rangées d'objets au doigt ---------- */
 {let g=null;const SEL='#cards,#rc,.ray';
@@ -2327,7 +2384,7 @@ const COP=[,,[6,3,2],[9,6,5],[14,10,9],[20,15,14],[28,22,20],[38,30,28]];
 function coutNiv(k){const L=nivB(k);if(k==0&&COP[L])return COP[L].map(c=>Math.round(c*prix()));return BAT[k].cost.map(c=>c?Math.ceil(c*(.6+.5*L)):L>=3?L+1:0)}
 const peutNiv=k=>G.m>=8&&has(k)&&!casse(k)&&nivB(k)<nivMax(k)&&coutNiv(k).every((c,i)=>G.res[i]>=c);
 /* ce que le niveau apporte, en mots simples */
-function plusNiv(k,L){const n=L-1;if(k==0)return 'Le coffre de ta maison donne '+(1+L)+' au lieu de 2.';const E=EDUB[k];
+function plusNiv(k,L){const n=L-1;if(k==0)return L<2?'Améliore : ton coffre donnera plus !':'Le coffre de ta maison donne '+(1+L)+' au lieu de 2.';const E=EDUB[k];
  if(E)return n?'+'+qty(n,E[2])+' à chaque partie gagnée ici.':'Améliore pour gagner plus ici !';
  return n?'+'+n+' ressource'+(n>1?'s':'')+' en bonus à chaque partie ici.':'Améliore pour gagner un bonus ici !'}
 const etoileP=(c,x,y,r,f)=>{const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;p.push([x+Math.cos(a)*q,y+Math.sin(a)*q])}pl(c,p,f,LN,Math.max(1.6,r/6))};
@@ -2344,7 +2401,7 @@ function menuBat(k){const b=BAT[k],L=nivB(k),M=nivMax(k),fin=L>=M,c=coutNiv(k),a
  const nom=b.n,st=etoilesV(L,M);st.className='niv';
  const up=document.createElement('span');up.className='up';up.append('Améliorer ',...(fin?[]:[puces(c)]));
  speak(b.n+', niveau '+L+'. '+(ent?'Tu veux entrer ou améliorer ?':'Tu veux jouer ou améliorer ?'));
- boite(nom,vueBat(k),[st,'Niveau '+L+' sur '+M,plusNiv(k,L),...(fin?['Niveau maximum ! Bravo !']:[])],[[ent?'Entrer':'Jouer',()=>bat0({k}),'vert'],...(fin?[]:[[up,()=>ameliorer(k),'amel'+(assez?'':' manque')]]),['Sortir',null,'sort']])}
+ boite(nom,vueBat(k),[st,'Niveau '+L+' sur '+M,plusNiv(k,L),...(fin?['Niveau maximum ! Bravo !']:[])],[[ent?'Entrer':'Jouer',()=>EDUB[k]?eduGo(k):bat0({k}),'vert'],...(fin?[]:[[up,()=>ameliorer(k),'amel'+(assez?'':' manque')]]),['Sortir',null,'sort']])}
 function ameliorer(k,pr){const L=nivB(k),t2=k==0?TPA[L+1]:0,gr=t2>TPA[L];if(gr&&!placePalais(batO(0),t2))return pasDePlace();const c=coutNiv(k),b=BAT[k],id=`bat_${BNO[k]}_n${L+1}_avant`;if(!pr&&AI[id])return avecArt([id],()=>ameliorer(k,1));const art=vueBat(k,124,112,0,L+1);
  achat('Niveau '+(L+1),art,c,()=>{const o=batO(k);if(!o)return;const pl=gr&&placePalais(o,t2);if(gr&&!pl)return pasDePlace();c.forEach((n,i)=>G.res[i]-=n);o.nv=L+1;if(pl){[o.x,o.y]=pl;const dd=d=>d.x>=o.x&&d.y>=o.y&&d.x<o.x+t2&&d.y<o.y+t2;G.deco=G.deco.filter(d=>{if(!dd(d))return 1;DECO[d.k].cost.forEach((c,j)=>G.res[j]+=c);return 0});restat();if(G.px>o.x-.5&&G.py>o.y-.5&&G.px<o.x+t2+.5&&G.py<o.y+t2+.5){const[x,y]=quai();G.px=x+.5;G.py=y+.5;sync();path=[];trail=[];pan=[0,0]}relier(o);settle()}born=[k,tick];{const w=BAT[k],q=I(o.x+(o.r?w.h:w.w)/2,o.y+(o.r?w.w:w.h)/2);fxA('anim_poussiere',q[0],q[1]+10,240,1100);setTimeout(()=>{fxA('anim_etincelles',q[0],q[1]-50,260,1000);fxA('anim_confettis',q[0],q[1]-90,280,1300)},1250)}beep(392,523,659,784,1047);fan();hud();save();
   const La=laD(k)[0].toUpperCase()+laD(k).slice(1);say('Basile',['Bravo ! '+La+' '+(k==0&&L+1>=5?'devient '+(L+1==8?'un palais':L+1>5?'un château':'un manoir'):'passe au niveau '+(L+1))+' !',plusNiv(k,L+1)])},()=>menuBat(k))}
