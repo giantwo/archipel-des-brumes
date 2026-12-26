@@ -89,6 +89,13 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (gênant) Caisses en 1re et 2e : 5 colonnes, 3 ou 4 rangées, plus lent, et Basile fait de la place deux fois (26 déc. 16 h).
 - [x] (gênant) Palais qui cache un bâtiment : `cacheP`, `caches` ; évité à l'agrandissement et à la pose, réparé par « Espacer les bâtiments » (26 déc. 16 h).
 - [ ] (joli) Fantômes : la lanterne est sous le doigt, donc cachée par lui.
+- [x] (gênant) Maison, 1re visite : après avoir posé le nid du Lumi, la flèche courait vers une autre place et rien ne montrait « OK ». Corrigé le 26 déc. 17 h 54 : « Bien ! Touche OK. » et flèche sur OK (`pose0`).
+- [x] (gênant) Lapin dans le sac perdu au rechargement (une vieille migration effaçait `G.sac`). Corrigé le 26 déc. 17 h 54.
+- [x] (joli) Tas de bois dessiné sur le palais (bois à ramasser resté sous un bâtiment). Corrigé : ramassé tout seul dans `restat` (+1 bois chacun).
+- [x] (joli) Ancienne partie avancée sans `G.br` : fenêtre « La brume cache l'île » à chaque chargement. Corrigé (rien si `G.m>=8`).
+- [ ] (joli) Maison en téléphone couché : la pièce est petite (environ 210 px de large).
+- [ ] (joli) Tablette : la barre de construction ouverte au départ cache le bas de l'île (la maison du tutoriel à moitié).
+- [ ] (à décider avec l'auteur) Jouer depuis un bâtiment = 3 touchers (bâtiment, Jouer, Jouer avec le prix) ; l'écran du milieu montre le jeu et son prix.
 
 ## Plan des étapes
 
@@ -155,6 +162,16 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 26 décembre 2026 (17 h 54) — séance TEST : nouvelle partie au doigt et parties avancées
+- Joué au doigt (Chrome sans écran, tactile) comme un enfant de 1re : année, personnage, tout le tutoriel (bois, maison, Maïté et le ponton, Gust et la barque, marché d'Odile, Lumi caché et Kartié, fleurs, entrer dans la maison, nid, lit, décorer), avec un robot qui ne touche que là où la flèche ou la consigne montre. Rechargements entre chaque étape. Formats 390×700, 360×600, 740×360, 1024×700. Partie de visite : Port enchanté, menu d'un bâtiment, livraison, carte des mondes, voyage au Lagon en couché.
+- Corrigé : nid du Lumi guidé jusqu'à OK (gênant), lapin du sac gardé au rechargement (gênant), bois sous le palais, fenêtre de la brume dans les anciennes parties (voir « Problèmes connus »).
+- Vérifié : ancienne partie à 7 îles sans les champs récents (`le`, `qa`, `ag`, `br`, `sac`…) chargée sans perte ; ancienne forme du sac (objet) toujours convertie en pièces ; aucune erreur dans la console ; aucune image nouvelle (rien à publier dans `art/`).
+- Toutes les étapes de construction sont faites ; reste **K** (4 janv.). Quatre questions envoyées à l'auteur (voir ci-dessous). **En attendant ses réponses : séances TEST et petites finitions seulement, ne pas les reposer.**
+  1. Jeux propres aux six mondes : tous les six, le Lagon d'abord pour essayer, ou attendre ses visuels ?
+  2. Les quatre jeux d'arcade retirés : les laisser, les remettre au Port, ou dans les mondes ?
+  3. Bâtiments du Port au niveau 1 (anciens dessins) : garder, nouvelles images de l'auteur, ou embellir par le code ?
+  4. Jouer depuis un bâtiment : garder l'écran qui montre le jeu et le prix, ou payer dès le 2e toucher ?
 
 ### 26 décembre 2026 (16 h 25) — construction : le Port enchanté
 - Remarque de l'auteur : la première île n'était pas assez fantastique à côté des mondes. Au Port seulement (`!ILE`) : falaises et cascades (`falaise`, `CASC`, `dessCasc`), six mondes qui flottent à l'horizon (`HOR`), cercle de six cristaux dans la mer, chacun s'allume avec un rayon quand son monde est atteint (`CRI`), cerisiers (`rose(id)` recolore les verts d'une image), champignons et fleurs lumineuses, lampadaires, lanternes volantes, éclats sur l'eau, chemins pavés. Toucher un monde ou un cristal : Basile en parle, ou la carte s'ouvre.
