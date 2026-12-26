@@ -43,7 +43,26 @@ L'auteur veut une **version très aboutie début janvier**. Ses mots : « le gam
 
 **Règles du téléphone** : l'île d'abord, un seul gros bouton d'action à la fois, un panneau ne s'ouvre que si on le demande et se referme seul, consignes de 6 mots au plus, toucher = y aller, glisser = regarder, deux doigts = zoomer. Toute nouveauté doit d'abord être pensée pour le téléphone.
 
-**Images** : si de nouvelles images arrivent dans le dépôt (dossier `art/` ou autre), les intégrer en priorité à la place des dessins faits par le code.
+**Images** : l'auteur a livré 325 images le 26 décembre, dans `art/` (WebP, 27 Mo). **Les utiliser partout à la place des dessins faits par le code.** Voir « Les images » ci-dessous.
+
+### Les images (`art/`)
+- `art/index.json` : `images[id]` = `f` (chemin), `w`,`h`, `p` (point d'appui au sol, en px), `c` (cadre utile x,y,l,h), `e` (emprise en cases proposée), `fr` (nombre d'images d'une animation), plus `nom` et `role` pour les mondes. `mondes[]` = les six mondes dans l'ordre du jeu (`famIle` 0 à 5 : lagon, glaces, ciel, bois, feu, brumes) avec nom, couleurs, description, monument, position sur la carte.
+- Dossiers : `corrections` (vues arrière du niveau 1, fonds, jeu des frites, sols), `palais` (maison niveaux 3 à 8, enclos, pièges, lapins), `niveaux` (niveaux des 9 autres bâtiments, chantiers), `ressources`, `interface` (icônes, étoiles, ruban, 9 animations), `iles` (sols, décors et bords par univers, carte, bateaux), `personnages` (outils, lapins, portraits), `arcade`, `batiments` (10 nouveaux, niveau 1), `mondes` (12 images par monde, 6 grands paysages `scene_*`, `carte_mondes`).
+- Poser une image : aligner `p` sur le sol au centre de l'emprise ; régler l'échelle pour que la largeur utile `c[2]` couvre l'emprise ; tous les niveaux d'un même bâtiment gardent la même échelle par case, sinon il semble rétrécir. Les vues arrière sont des illustrations, pas des rotations exactes.
+- **Ne jamais tout charger au démarrage** : charger à la demande (île visible, écran ouvert), libérer les paysages quittés, garder l'ancien dessin tant que l'image n'est pas prête ou si elle manque. Viser moins de 4 Mo de plus au premier écran sur téléphone.
+- Publier : ajouter les fichiers de `art/` utilisés avec `as` = le même chemin `art/...` (256 fichiers et 64 Mo au plus par appel, donc en deux appels si besoin). Ils ne sont **pas encore** en ligne au 26 décembre à 10 h.
+
+### Les six mondes (demande du 26 décembre)
+Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais chaque monde doit pouvoir aussi s'agrandir et évoluer ».
+
+- **Un monde n'est pas un niveau qu'on finit et qu'on quitte** : c'est un village complet, qui garde tout et continue de grandir quand on y revient.
+- **Le voyage lointain** : depuis le port, avec un véhicule propre à chaque monde. Première fois : (1) préparer le véhicule avec des ressources, dont une venue du monde précédent ; (2) une vraie traversée en 3 étapes courtes, avec un petit jeu ou une question à chacune, sans échec possible (on réessaie) ; (3) une arrivée en grand, avec le paysage `scene_<monde>`. Ensuite, l'aller-retour est rapide et gratuit : jamais de corvée pour l'enfant.
+- **S'agrandir** : chaque monde commence petit (une clairière) et s'ouvre par zones : 1 au départ, 4 à acheter, avec ponts (`world_*_pont`), nouvelles places, cachettes de Lumis et décors.
+- **Évoluer** : bâtiments propres au monde (maison, atelier, académie, producteur), chacun à améliorer ; un **monument** qu'on construit par étapes et qui donne le niveau du monde (1 à 5). Le monde change à vue d'œil : plus de lumières, d'habitants, de Lumis et de décors.
+- **Des ressources propres** : un matériau et une énergie par monde (`world_*_materiau`, `world_*_energie`), produits sur place, utiles ailleurs (palais, monuments, véhicules suivants). Garder l'affichage simple : seulement les ressources du monde où l'on est, plus les pièces.
+- **Un jeu pour apprendre par académie**, avec un thème dominant par monde (à choisir), toujours dans l'année de l'enfant.
+- **Toujours quelque chose à faire** : après les six mondes, les zones, niveaux et monuments continuent ; pas de fin sèche.
+- **Sauvegardes** : les îles 1 à 6 déjà commencées (`G.iles`, `G.ile`) deviennent les six mondes avec leurs bâtiments ; les îles 7 et plus restent visitables. Ne rien effacer.
 
 ### Problèmes connus
 - [ ] (gênant) Les jeux éducatifs laissent beaucoup de vide sur téléphone debout : agrandir questions et réponses, les mettre à portée du pouce.
@@ -56,14 +75,17 @@ L'auteur veut une **version très aboutie début janvier**. Ses mots : « le gam
 Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, publiée) avant de passer à la suivante ; mieux vaut moins mais solide.
 
 - [x] **A. Jouer ou Améliorer** (26 déc. matin) — Toucher un bâtiment ouvre une fenêtre avec deux gros boutons : *Jouer* (ce qui se passait avant) et *Améliorer* (niveau suivant, coût croissant affiché en ressources). Niveaux 1 à 5 pour tous les bâtiments (`G.niv = {k: niveau}`), sauvegarde migrée. Petites étoiles de niveau sous le bâtiment sur l'île. Chaque niveau donne un petit plus (ex. +1 ressource gagnée dans les jeux de ce bâtiment).
+- [ ] **A2. Brancher les images du village** — Chargeur à la demande depuis `art/index.json` ; dessins des bâtiments selon leur niveau (niveaux 2 à 5), chantier pendant l'amélioration, vue arrière du niveau 1 avec le bouton Retourner, icônes et étoiles, portraits dans les messages, fonds nets des jeux et des écrans.
 - [ ] **B. Écart et emprise** (26 déc. soir) — Chaque bâtiment réserve un **terrain** autour de lui (marge d'au moins 2 cases) pour pouvoir grandir. `canBuild`/`suggest` respectent ces terrains ; dessin léger du terrain (pointillés) en mode construction. Les bâtiments existants trop proches : proposer de les déplacer (pas de destruction).
-- [ ] **C. Le palais** (27 déc.) — La maison monte jusqu'au niveau 8 : 1-2 dessins `xm3`/`xm4`, puis annexes dessinées au canvas dans le style du jeu (contour encre `LN`, couleurs du kit) : aile, tour ronde au toit conique, deuxième tour, remparts, portail, drapeaux. L'emprise grandit (2×2 → 3×3 → 4×4 → 5×5). Si pas la place, on le dit et on propose « Déplacer ».
+- [ ] **C. Le palais** (27 déc.) — La maison monte jusqu'au niveau 8 : niveaux 1-2 = `xm3`/`xm4`, niveaux 3 à 8 = `art/palais/bat_maison_n3_avant` à `n8`. L'emprise grandit (2×2 → 3×3 → 4×4 → 5×5). Si pas la place, on le dit et on propose « Déplacer ».
 - [ ] **D. L'enclos** (28 déc.) — Palais niveau 6+ : bouton *Ajouter un enclos* (clôture `cloture`, herbe). Il compte les lapins capturés et les montre qui sautillent.
 - [ ] **E. Les pièges à lapins** (28-29 déc.) — Palais niveau 8 : construire des pièces-pièges (petite cabane ouverte, carotte mauve visible, corde qui tient une cage). La nuit des lapins (ou au hasard la nuit sur l'île), un lapin entre, mange la carotte, la corde se coupe, la cage tombe (animation). Le héros va chercher le lapin : il apparaît dans un **sac scellé** à porter (icône au-dessus du héros) jusqu'à l'enclos. Recharger = acheter des carottes mauves avec des ressources. Les lapins de l'enclos rapportent un peu de ressources chaque jour de jeu.
 - [ ] **F. Les ressources qui poussent** (30 déc.) — Potager niv. 2+ : des vrais arbres poussent autour (petit, moyen, grand — en *parties jouées*). Toucher un grand arbre → le couper → bois. Moulin : blé → farine ; boulangerie : farine → pain qui se vend au marché contre des pièces. Garder 1 toucher par action, icônes au-dessus des bâtiments quand c'est prêt (comme Hay Day).
-- [ ] **G. Îles plus grandes** (31 déc.) — Nouvelles îles sur une grille plus grande (environ 44×34) ; adapter `formeIle`, brume (`FOG`), cachettes (`ZH`), caméra et zoom. Zoom de départ moins éloigné sur téléphone.
-- [ ] **H. Agrandir une île** (1er janv.) — Acheter des agrandissements : la mer recule en anneaux (bande de terre ajoutée sur un côté), nouvelles places pour bâtir, nouveaux bâtiments disponibles (scierie, étable, serre, quai… dessinés au canvas ou avec les images du kit).
-- [ ] **I. La carte de l'archipel** (2 janv.) — Vue « mer » avec toutes les îles découvertes en miniature (dessinées depuis leur forme et leurs couleurs d'univers), un bateau à quai sur chaque île, toucher une île = traversée animée. Accessible depuis le bateau et le bouton carte.
+- [ ] **M1. La carte des mondes** — Écran carte avec `carte_mondes` et les îles-miniatures : l'île du Port et les six mondes visibles tous ensemble, ceux à découvrir dans la brume, le bateau à l'endroit où l'on est. Toucher un monde = y aller. Remplace la liste du bateau de Gust.
+- [ ] **M2. Le voyage lointain** — Préparation du véhicule, traversée en 3 étapes, arrivée en grand ; retour rapide ensuite.
+- [ ] **M3. Un premier monde complet : le Lagon** — Sol, décors, ponts, bâtiments et ressources du Lagon à la place des bâtiments du village ; terrain plus grand, zones à acheter, monument et niveau du monde. Migration des sauvegardes.
+- [ ] **M4. Les cinq autres mondes** — Glaces, Célestes, Bois Clairs, Feu, Brumes, avec le même moteur et leurs données.
+- [ ] **M5. L'île du Port plus grande** — Terrain plus grand, agrandissements à acheter (`ile_panneau_a_vendre`, `ile_agrandissement_terre`), dix nouveaux bâtiments (`art/batiments`) : scierie, ferme aux carottes mauves, étable, serre, chantier naval, tour de guet, musée, observatoire, atelier, kiosque.
 - [ ] **J. Surprises et finition** (3 janv.) — Effets (particules, rebonds), sons, petites fêtes quand un niveau monte, saisons ou météo, idées de studios. Vérifier téléphone debout/couché et tablette.
 - [ ] **K. Version finale** (4 janv.) — Tests complets, ancienne sauvegarde, résumé clair dans le Journal (ce qui a été fait, ce qui reste), publication.
 
@@ -94,6 +116,10 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 26 décembre 2026 (10 h) — images reçues, mondes ajoutés au plan (préparation, pas une séance)
+- 325 images rangées dans `art/` avec leur index ; rien n'est encore branché dans le jeu ni publié. Plan complété : étape A2 et étapes M1 à M5 (elles remplacent G, H et I).
+- Prochaine séance : **construction, étape A2**. Puis TEST, puis B.
 
 ### 26 décembre 2026 (9 h 30) — jeu simplifié sur téléphone
 - Constat : sur téléphone, la barre de construction et les boutons couvraient plus de la moitié de l'île ; en mode couché, « Jouer » sortait de l'écran et les panneaux se chevauchaient.
