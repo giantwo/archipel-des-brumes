@@ -94,7 +94,15 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (joli) Tas de bois dessiné sur le palais (bois à ramasser resté sous un bâtiment). Corrigé : ramassé tout seul dans `restat` (+1 bois chacun).
 - [x] (joli) Ancienne partie avancée sans `G.br` : fenêtre « La brume cache l'île » à chaque chargement. Corrigé (rien si `G.m>=8`).
 - [ ] (joli) Maison en téléphone couché : la pièce est petite (environ 210 px de large).
-- [ ] (joli) Tablette : la barre de construction ouverte au départ cache le bas de l'île (la maison du tutoriel à moitié).
+- [x] (joli) Tablette : la barre de construction ouverte au départ cachait le bas de l'île. Corrigé le 26 déc. 21 h : fermée au départ sur tout écran tactile (`PLI`), bouton Construire.
+- [x] (gênant) Marché, essai guidé : la pièce de 2 € brillait encore après l'avoir donnée (l'enfant retouchait 2 € : « Trop ! »). Corrigé le 26 déc. 21 h (`mh`).
+- [x] (bloquant en couché) Flèche vers un but hors écran : en téléphone couché, elle montrait la mauvaise direction. Corrigé le 26 déc. 21 h ; elle ne se met plus sous les boutons de gauche.
+- [x] (gênant) Tutoriel : rien ne montrait Construire pendant la pose, ni l'herbe pour les fleurs ; le Lumi caché était hors de l'écran. Corrigé le 26 déc. 21 h (flèches, `montreT`).
+- [x] (gênant) Après le tutoriel, « Choisis un bâtiment ! » sans aide ; puis « Le plan » sans essai guidé. Corrigé le 26 déc. 21 h : flèche pour les deux premiers bâtiments, plan en pointillés les deux premières fois (`G.qa.plan`).
+- [x] (gênant en couché) Fenêtre « Il te manque » : bouton coupé en bas en 740×360 ; compteurs cachés par la consigne. Corrigé le 26 déc. 21 h.
+- [ ] (joli) Téléphone couché très étroit (640×360) : la consigne sur deux lignes pousse les boutons Lumis et Réglages vers le bas.
+- [ ] (joli) Bouton flottant « Entrer » parfois posé sur la barre de construction ouverte (tablette).
+- [ ] (joli) La barque : les couloirs n'ont pas d'indice qui brille à l'essai (la consigne « Touche le 5 ! » suffit, à surveiller).
 - [ ] (à décider avec l'auteur) Jouer depuis un bâtiment = 3 touchers (bâtiment, Jouer, Jouer avec le prix) ; l'écran du milieu montre le jeu et son prix.
 
 ## Plan des étapes
@@ -162,6 +170,13 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 26 décembre 2026 (20 h 54) — séance TEST : nouvelle partie au doigt dans les quatre formats
+- Joué avec un robot qui ne touche que ce que montre le jeu (flèche, but, indice qui brille, gros bouton), en 390×700, 360×600, 740×360 et 1024×700 : année, personnage, tutoriel entier, maison guidée, puis début de partie (premiers bâtiments, plan, jeux pour apprendre). Partie de visite : carte, voyage au Lagon, fenêtres des bâtiments en couché.
+- Corrigé (voir « Problèmes connus », cases du 26 déc. 21 h) : indice du marché, flèche hors écran en couché, flèches du tutoriel (Construire, herbe des fleurs, caméra vers le Lumi caché), aide aux deux premiers bâtiments et aux deux premiers plans, fenêtres et compteurs en couché, barre fermée sur tablette.
+- Une autre séance a poussé les comptes des parents pendant ce test : mes changements sont passés par-dessus et ont été retestés ensemble (rien touché dans `compte/`, `parents.html`, `confidentialite.html` ; aucune notion nouvelle pour `matieres.js`).
+- Vérifié : partie à 7 îles chargée sans perte dans les quatre formats, 60 images par seconde, aucune erreur dans la console, aucune image nouvelle (rien à publier dans `art/`).
+- Questions du 26 déc. 17 h 54 toujours sans réponse (sauf la 3) : ne pas les reposer. Prochaine séance : TEST des jeux des mondes et de la maison en couché, ou finitions de la liste « joli ».
 
 ### 26 décembre 2026 (22 h) — construction : comptes des parents et tableau de bord
 - Demande de l'auteur : compte adulte (email ou Google), un univers par enfant, statistiques. Choix : Supabase, un groupe de familles test, jeu toujours libre sans compte.
