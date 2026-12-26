@@ -68,12 +68,15 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 ### Problèmes connus
 - [ ] (gênant, prioritaire pour l'auteur) « pas aussi fantastique que dans les art kits » : à chaque étape, comparer la capture du jeu avec les `scene_*` et réduire l'écart (décors riches, lumière, profondeur, monuments visibles). Dans les mondes, les bâtiments du village jurent encore avec le décor : à remplacer avec M3 et M4.
 - [ ] (à vérifier) Tablette en double résolution avec les quatre terres achetées : 43 images par seconde en test, contre 60 sur téléphone.
-- [ ] (gênant) Jeux éducatifs sur téléphone debout : le vide est maintenant un beau décor, mais questions et réponses restent petites. Les agrandir, réponses à portée du pouce.
+- [x] (gênant) Jeux éducatifs sur téléphone : corrigé le 26 déc. 12 h (classe `qz` : tout tient sur l'écran, réponses en bas, mode couché en deux colonnes).
+- [ ] (joli) Ponton : sur les planches très courtes (« 10 m », « 5 m »), le texte dépasse un peu.
+- [ ] (joli) Bouton « Entrer » flottant pour tous les bâtiments : pour un bâtiment, « Jouer » serait plus clair (il ouvre le menu Jouer / Améliorer).
+- [ ] (gênant) Jeux d'arcade : 3 touchers pour jouer (bâtiment, Jouer, choisir la ressource). Idée : payer d'office avec la ressource la plus abondante, et garder le choix en petit.
 - [ ] (gênant) Au niveau 5, des bâtiments voisins se touchent ou se cachent : à régler avec l'étape B.
 - [ ] (joli) Les étoiles de niveau sous les bâtiments sont trop petites quand on dézoome.
 - [ ] (à décider avec l'auteur) Quatre jeux d'arcade ont reçu de beaux décors mais ne sont plus jouables (récolte, pains sauteurs, cubes, livres), remplacés par des jeux pour apprendre. Ne pas les remettre sans son accord.
-- [ ] (gênant) Trois boutons bleus à gauche (carnet, maison, carte) se ressemblent et n'ont pas de nom : à clarifier ou regrouper.
-- [ ] (gênant) Création du personnage longue sur téléphone avant de pouvoir jouer : vérifier qu'on peut passer tout de suite.
+- [x] (gênant) Trois boutons bleus à gauche : ils portent maintenant un nom (Lumis, Menu, Jeux). Le bouton Menu garde une icône de maison, à changer si une icône de menu arrive.
+- [ ] (joli) Création du personnage : 3 « Suite » puis « C'est parti » ; c'est rapide au doigt, mais un bouton « Jouer tout de suite » dès le premier onglet aiderait les petits. Sur l'onglet Habits, la rangée des pantalons est à moitié cachée (il faut faire défiler).
 - [ ] (à vérifier) Jeux d'arcade au doigt sur téléphone : commandes, taille, le bouton Sortir qui couvre la barre du haut.
 
 ## Plan des étapes
@@ -141,6 +144,19 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 26 décembre 2026 (12 h 40) — séance TEST
+- Joué au doigt (Chrome sans écran, tactile) : nouvelle partie en 1re, création du personnage, tutoriel (bois, maison, Maïté et le ponton, Gust et la barque, marché), partie en cours (amélioration payée du marché, école, maison, décorer, carte des mondes), partie à trois îles avec voyage vers le Lagon et rechargement. Formats : 390×700, 360×600, 740×360, 1024×700. Les 20 jeux pour apprendre ouverts un par un dans chaque format, avec mesure de ce qui sort de l'écran.
+- Problèmes trouvés et corrigés :
+  - (bloquant) Marché : les pièces de 5 €, 2 €, 1 € sortaient de l'écran sur téléphone, même en 390×700 ; ponton, barque, heure, parts, filets, lettres débordaient en couché ou en 360×600. Nouvelle classe `qz` (écrans pour apprendre, posée par `screen`) : tailles adaptées ; téléphone debout = question en haut, réponses en bas sous le pouce, question et réponses plus grandes ; couché = question à gauche, réponses à droite (ponton : le trou à gauche aussi). Plus rien ne sort de l'écran.
+  - (bloquant en couché) Fenêtre « La brume cache l'île » : bouton coupé en couché, texte coupé à droite en 360 px. Titres et dessins des fenêtres limités à la largeur.
+  - (gênant) École, potager, boulangerie, livres : Jouer ouvrait une 2e fenêtre « Jouer ! ». `eduGo(k)` lance le jeu tout de suite depuis le menu du bâtiment.
+  - (gênant) Boutons de gauche sans nom : Lumis, Menu, Jeux écrits dessous. Jauge de brume plus petite sur téléphone : elle cachait l'île et prenait les touchers.
+  - (gênant) Bouton « Entrer » flottant qui passait sous la barre du haut en couché ; menu principal coupé en 360×600 ; aide du marché raccourcie (« Touche les pièces. ») ; texte « donne 2 au lieu de 2 » au niveau 1 de la maison.
+- Vérifié : sauvegarde de l'ancienne version (partie à 3 îles, maison niveau 3 sur l'île 2) chargée par la nouvelle sans perte, voyage par la carte au doigt, rechargement ; 60 images par seconde ; aucune erreur dans la console (seule la police Google est bloquée dans le bac à sable de test) ; aucune image nouvelle, toutes celles demandées sont en ligne.
+- Une autre séance a publié « Îles plus belles » à 12 h 06 pendant ce test : mes changements sont passés par-dessus, retestés ensemble.
+- Pas commencé : M3 (trop gros pour le temps restant de la séance).
+- Prochaine séance : **construction, M3 (le Lagon, premier monde complet)**.
 
 ### 26 décembre 2026 (12 h 10) — construction : le rendu des îles se rapproche de l'art kit
 - Remarque de l'auteur : le jeu n'était pas « aussi fantastique que dans les art kits ». `paintGround` refait pour toutes les îles : côtes et chemins arrondis (`contour`, `trace`), tranche de terre, eau claire et écume, relief de l'herbe, ombres des bâtiments, touffes, galets, et vrais rochers, buissons et fleurs du kit le long des bords (décor peint, qui ne bloque pas la marche). Lumière douce sur l'écran (`#lumi`).
