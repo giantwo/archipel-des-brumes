@@ -29,7 +29,29 @@ Déjà corrigé le 25 décembre (voir Journal) : pose et déplacement des bâtim
 
 Règles pour un jeu d'enfant : une action = un toucher ; pas de texte long ; voix (speak) pour les consignes ; jamais de pénalité dure ; pas d'achat réel, pas de pub.
 
-## Plan par séance (deux séances par jour, matin et soir)
+## Nouvelle consigne du 26 décembre (prioritaire)
+
+L'auteur veut une **version très aboutie début janvier**. Ses mots : « le gameplay sur mobile est trop compliqué, tu dois aussi faire des tests et améliorer ce qui ne va pas ». Il y a maintenant **6 séances par jour** (8 h 54, 11 h 54, 14 h 54, 17 h 54, 20 h 54, 23 h 54). Les dates écrites dans le plan ne comptent plus : prends l'étape suivante, dans l'ordre.
+
+**Alterner construire et tester.** Si la dernière entrée du Journal est une séance de construction, la suivante est une séance **TEST** ; après une séance TEST, on construit. Une étape non finie se termine d'abord.
+
+**Séance TEST** : ne rien ajouter, jouer et réparer.
+1. Jouer comme un enfant de 6 ans puis de 11 ans, avec de **vrais touchers** (pas en appelant les fonctions) : nouvelle partie et tutoriel entier, poser, déplacer, améliorer, jouer 3 jeux au hasard, entrer dans la maison, décorer, trouver un Lumi, sortir de chaque écran, recharger la page.
+2. Formats : téléphone debout 390×700 et petit 360×600, téléphone couché 740×360, tablette 1024×700.
+3. À chaque écran : que fait l'enfant ensuite, est-ce évident sans lire ? Rien de coupé ou caché ? Touchers d'au moins 44 px ? Une sortie visible ? Moins de 3 touchers pour arriver au jeu ?
+4. Noter les problèmes par gravité (bloquant, gênant, joli) dans « Problèmes connus », corriger les plus graves, retester, publier. Vérifier aussi la fluidité (images par seconde, poids).
+
+**Règles du téléphone** : l'île d'abord, un seul gros bouton d'action à la fois, un panneau ne s'ouvre que si on le demande et se referme seul, consignes de 6 mots au plus, toucher = y aller, glisser = regarder, deux doigts = zoomer. Toute nouveauté doit d'abord être pensée pour le téléphone.
+
+**Images** : si de nouvelles images arrivent dans le dépôt (dossier `art/` ou autre), les intégrer en priorité à la place des dessins faits par le code.
+
+### Problèmes connus
+- [ ] (gênant) Les jeux éducatifs laissent beaucoup de vide sur téléphone debout : agrandir questions et réponses, les mettre à portée du pouce.
+- [ ] (gênant) Trois boutons bleus à gauche (carnet, maison, carte) se ressemblent et n'ont pas de nom : à clarifier ou regrouper.
+- [ ] (gênant) Création du personnage longue sur téléphone avant de pouvoir jouer : vérifier qu'on peut passer tout de suite.
+- [ ] (à vérifier) Jeux d'arcade au doigt sur téléphone : commandes, taille, le bouton Sortir qui couvre la barre du haut.
+
+## Plan des étapes
 
 Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, publiée) avant de passer à la suivante ; mieux vaut moins mais solide.
 
@@ -72,6 +94,11 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 26 décembre 2026 (9 h 30) — jeu simplifié sur téléphone
+- Constat : sur téléphone, la barre de construction et les boutons couvraient plus de la moitié de l'île ; en mode couché, « Jouer » sortait de l'écran et les panneaux se chevauchaient.
+- Fait (`TEL` = largeur ≤ 600 ou hauteur ≤ 500, fonction `plie()`, état `barO`) : barre fermée par défaut, un gros bouton **Construire** (`bCons`) l'ouvre ; elle disparaît pendant la pose (seuls Annuler / Retourner / Construire restent) ; **✓ Fini** pour décorer ; toucher la carte ferme la barre. Zoom + et − et son retirés de l'écran (pincer pour zoomer ; le son est dans Réglages). Fenêtre d'un bâtiment sur deux colonnes en mode couché. Au doigt : toucher = y aller, glisser = regarder (le « suivre le doigt » ne reste qu'à la souris).
+- Testé : pose de la maison du tutoriel au doigt, construction, annulation, décor, réglages, sur téléphone debout, couché et tablette, sans erreur. Prochaine séance : étape B.
 
 ### 26 décembre 2026 (matin) — étape A
 - Fait : toucher un bâtiment (après le tutoriel, `G.m>=8`, et s'il n'est pas abîmé) ouvre `menuBat(k)` : étoiles du niveau, « Niveau N sur 5 », ce que le niveau apporte, gros boutons **Jouer** (ou **Entrer** pour la maison), **Améliorer** (bouton doré avec le coût) et Sortir. Pendant le tutoriel et pour un bâtiment abîmé : comportement d'avant (`bat0`).
