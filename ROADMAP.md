@@ -77,6 +77,8 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 ## Plan des étapes
 
 ### Ordre à suivre et calendrier
+**Mot de l'auteur (26 déc.) : « N'attends pas forcément les dates. Avance. Si on a fini plus tôt, pose-moi des questions et on ira plus loin. »** Donc : dès qu'une étape est finie, testée et publiée, commencer la suivante, plusieurs par séance si possible. Le tableau donne l'ordre, pas les jours. Quand tout est fini (K compris) avant le 4 janvier : ne rien inventer de gros, envoyer à l'auteur 3 ou 4 questions courtes, avec des choix, sur la suite.
+
 L'ordre des cases ci-dessous ne compte pas : c'est ce tableau qui commande. Il compte environ 59 séances du 26 décembre (11 h 54) au 4 janvier (23 h 54), une sur deux en construction. Les séances TEST s'intercalent. En retard : garder l'ordre, réduire les finitions, jamais les tests.
 
 | Quand | Étapes de construction |
@@ -97,8 +99,8 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 - [x] **A. Jouer ou Améliorer** (26 déc. matin) — Toucher un bâtiment ouvre une fenêtre avec deux gros boutons : *Jouer* (ce qui se passait avant) et *Améliorer* (niveau suivant, coût croissant affiché en ressources). Niveaux 1 à 5 pour tous les bâtiments (`G.niv = {k: niveau}`), sauvegarde migrée. Petites étoiles de niveau sous le bâtiment sur l'île. Chaque niveau donne un petit plus (ex. +1 ressource gagnée dans les jeux de ce bâtiment).
 - [x] **A2. Brancher les images du village** (26 déc. 10 h 25)
-- [ ] **B. Écart et emprise** (26 déc. soir) — Chaque bâtiment réserve un **terrain** autour de lui (marge d'au moins 2 cases) pour pouvoir grandir. `canBuild`/`suggest` respectent ces terrains ; dessin léger du terrain (pointillés) en mode construction. Les bâtiments existants trop proches : proposer de les déplacer (pas de destruction).
-- [ ] **C. Le palais** (27 déc.) — La maison monte jusqu'au niveau 8 : niveaux 1-2 = `xm3`/`xm4`, niveaux 3 à 8 = `art/palais/bat_maison_n3_avant` à `n8`. L'emprise grandit (2×2 → 3×3 → 4×4 → 5×5). Si pas la place, on le dit et on propose « Déplacer ».
+- [ ] **B. Écart et emprise** (en partie : la place proposée laisse 3 cases d'écart quand c'est possible ; reste le terrain en pointillés et la proposition d'écarter les bâtiments déjà collés) — Chaque bâtiment réserve un **terrain** autour de lui (marge d'au moins 2 cases) pour pouvoir grandir. `canBuild`/`suggest` respectent ces terrains ; dessin léger du terrain (pointillés) en mode construction. Les bâtiments existants trop proches : proposer de les déplacer (pas de destruction).
+- [x] **C. Le palais** (26 déc. 11 h) — La maison monte jusqu'au niveau 8 : niveaux 1-2 = `xm3`/`xm4`, niveaux 3 à 8 = `art/palais/bat_maison_n3_avant` à `n8`. L'emprise grandit (2×2 → 3×3 → 4×4 → 5×5). Si pas la place, on le dit et on propose « Déplacer ».
 - [ ] **D. L'enclos** (28 déc.) — Palais niveau 6+ : bouton *Ajouter un enclos* (clôture `cloture`, herbe). Il compte les lapins capturés et les montre qui sautillent.
 - [ ] **E. Les pièges à lapins** (28-29 déc.) — Palais niveau 8 : construire des pièces-pièges (petite cabane ouverte, carotte mauve visible, corde qui tient une cage). La nuit des lapins (ou au hasard la nuit sur l'île), un lapin entre, mange la carotte, la corde se coupe, la cage tombe (animation). Le héros va chercher le lapin : il apparaît dans un **sac scellé** à porter (icône au-dessus du héros) jusqu'à l'enclos. Recharger = acheter des carottes mauves avec des ressources. Les lapins de l'enclos rapportent un peu de ressources chaque jour de jeu.
 - [ ] **F. Les ressources qui poussent** (30 déc.) — Potager niv. 2+ : des vrais arbres poussent autour (petit, moyen, grand — en *parties jouées*). Toucher un grand arbre → le couper → bois. Moulin : blé → farine ; boulangerie : farine → pain qui se vend au marché contre des pièces. Garder 1 toucher par action, icônes au-dessus des bâtiments quand c'est prêt (comme Hay Day).
@@ -106,7 +108,7 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - [ ] **M2. Le voyage lointain** — Préparation du véhicule, traversée en 3 étapes, arrivée en grand ; retour rapide ensuite.
 - [ ] **M3. Un premier monde complet : le Lagon** — Sol, décors, ponts, bâtiments et ressources du Lagon à la place des bâtiments du village ; terrain plus grand, zones à acheter, monument et niveau du monde. Migration des sauvegardes.
 - [ ] **M4. Les cinq autres mondes** — Glaces, Célestes, Bois Clairs, Feu, Brumes, avec le même moteur et leurs données.
-- [ ] **M5. L'île du Port plus grande** — Terrain plus grand, agrandissements à acheter (`ile_panneau_a_vendre`, `ile_agrandissement_terre`), dix nouveaux bâtiments (`art/batiments`) : scierie, ferme aux carottes mauves, étable, serre, chantier naval, tour de guet, musée, observatoire, atelier, kiosque.
+- [ ] **M5. L'île du Port plus grande** (les quatre terres à acheter sont faites, sur toutes les îles ; restent les dix bâtiments) — Terrain plus grand, agrandissements à acheter (`ile_panneau_a_vendre`, `ile_agrandissement_terre`), dix nouveaux bâtiments (`art/batiments`) : scierie, ferme aux carottes mauves, étable, serre, chantier naval, tour de guet, musée, observatoire, atelier, kiosque.
 - [ ] **J. Surprises et finition** (3 janv.) — Effets (particules, rebonds), sons, petites fêtes quand un niveau monte, saisons ou météo, idées de studios. Vérifier téléphone debout/couché et tablette.
 - [ ] **K. Version finale** (4 janv.) — Tests complets, ancienne sauvegarde, résumé clair dans le Journal (ce qui a été fait, ce qui reste), publication.
 
@@ -137,6 +139,13 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 26 décembre 2026 (11 h) — construction, étapes C et début de M5 : îles à agrandir, maison qui devient palais
+- Panneau « à vendre » au bord de l'île dès 4 bâtiments : quatre terres à acheter l'une après l'autre (`G.ext`, `ZEX`, `zoneTerre`, `aVendre`, `agrandir`), prix qui monte. La grille passe à 46×36 mais l'île de départ (`WI`×`HI` = 30×24) ne change pas d'une case : les anciennes parties gardent tout.
+- La maison monte jusqu'au niveau 8 (`TPA` = emprise 2 à 5 cases, `COP` = prix). `placePalais` trouve la place la plus proche ; sinon une fenêtre propose d'agrandir l'île. Les décorations sous le palais sont remboursées.
+- Le même moteur (`ZEX`, `G.ext`) servira pour les zones des mondes (M3).
+- Testé : téléphone debout et couché, ordinateur, ancienne partie sans `ext` ni `nv`, aller-retour entre deux îles, rechargement avec palais niveau 8, 60 images par seconde, aucune erreur. Pas testé sur tablette ni sur un vrai téléphone.
+- Reste : écarter les bâtiments déjà collés (B).
 
 ### 26 décembre 2026 (10 h 25) — construction, étape A2 : les images du kit dans le jeu
 - Bâtiments dessinés selon leur niveau (1 à 5), chantier peint, poussière puis étincelles et confettis quand un niveau monte ; la fenêtre d'amélioration montre le niveau suivant.
