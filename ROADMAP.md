@@ -76,31 +76,34 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [ ] (gênant, prioritaire pour l'auteur) « pas aussi fantastique que dans les art kits » : à chaque étape, comparer la capture du jeu avec les `scene_*` et réduire l'écart (décors riches, lumière, profondeur, monuments visibles). Dans les mondes, les bâtiments du village jurent encore avec le décor : à remplacer avec M3 et M4.
 - [ ] (à vérifier) Tablette en double résolution avec les quatre terres achetées : 43 images par seconde en test, contre 60 sur téléphone.
 - [x] (gênant) Jeux éducatifs sur téléphone : corrigé le 26 déc. 12 h (classe `qz` : tout tient sur l'écran, réponses en bas, mode couché en deux colonnes).
-- [ ] (joli) Ponton : sur les planches très courtes (« 10 m », « 5 m »), le texte dépasse un peu.
+- [x] (joli) Ponton : texte plus petit sur les planches très courtes (27 déc. 0 h).
 - [x] (joli) Bouton flottant : Entrer, Jouer, Voir, Prendre ou Réparer selon le cas (26 déc. 16 h).
 - [x] (gênant) Jeux d'arcade : choisir la ressource. Corrigé le 26 déc. 15 h 30 : un seul gros bouton « Jouer » qui paie avec la ressource la plus abondante, les autres en petit dessous. Il reste 3 touchers (bâtiment, Jouer du menu, Jouer) : pour en gagner un, le bouton Jouer de `menuBat` pourrait payer directement.
 - [x] (gênant) Bâtiments collés : Réglages, « Espacer les bâtiments », avec retour en arrière (26 déc.).
 - [x] (joli) Étoiles de niveau plus grandes quand on dézoome (26 déc.).
 - [ ] (à décider avec l'auteur) Quatre jeux d'arcade ont reçu de beaux décors mais ne sont plus jouables (récolte, pains sauteurs, cubes, livres), remplacés par des jeux pour apprendre. Ne pas les remettre sans son accord.
 - [x] (gênant) Trois boutons bleus à gauche : ils portent maintenant un nom (Lumis, Menu, Jeux). Le bouton Menu garde une icône de maison, à changer si une icône de menu arrive.
-- [ ] (joli) Création du personnage : 3 « Suite » puis « C'est parti » ; c'est rapide au doigt, mais un bouton « Jouer tout de suite » dès le premier onglet aiderait les petits. Sur l'onglet Habits, la rangée des pantalons est à moitié cachée (il faut faire défiler).
+- [ ] (joli) Création du personnage : 3 « Suite » puis « C'est parti » ; c'est rapide au doigt, mais un bouton « Jouer tout de suite » dès le premier onglet aiderait les petits.
+- [x] (gênant) Création du personnage : couleurs de peau, pantalons et chaussures cachés sous les boutons sur petit téléphone ; en couché, cases énormes et onglet Ami écrasé. Corrigé le 27 déc. 0 h : tout tient sans défiler en 360×600, 390×700, 740×360 et 640×360 (tablette : 13 px de trop sur Habits, sans gêne).
 - [x] (à vérifier) Jeux d'arcade au doigt sur téléphone : vérifié le 26 déc. 15 h 30 (les six jeux, quatre formats). Bouton Sortir réduit dans la barre ; minuteur des fantômes et jauge des frites qui ne passent plus dessous ; fenêtres de paiement et de fin qui tiennent en mode couché.
 - [x] (gênant) Nuit des lapins : « Sortir » demande confirmation et n'abîme plus rien (26 déc. 16 h).
 - [x] (gênant) Caisses en 1re et 2e : 5 colonnes, 3 ou 4 rangées, plus lent, et Basile fait de la place deux fois (26 déc. 16 h).
 - [x] (gênant) Palais qui cache un bâtiment : `cacheP`, `caches` ; évité à l'agrandissement et à la pose, réparé par « Espacer les bâtiments » (26 déc. 16 h).
-- [ ] (joli) Fantômes : la lanterne est sous le doigt, donc cachée par lui.
+- [x] (joli) Fantômes : au doigt, la lanterne flotte 52 px au-dessus du doigt (`OD`), la flèche guide montre où poser le doigt (27 déc. 0 h).
 - [x] (gênant) Maison, 1re visite : après avoir posé le nid du Lumi, la flèche courait vers une autre place et rien ne montrait « OK ». Corrigé le 26 déc. 17 h 54 : « Bien ! Touche OK. » et flèche sur OK (`pose0`).
 - [x] (gênant) Lapin dans le sac perdu au rechargement (une vieille migration effaçait `G.sac`). Corrigé le 26 déc. 17 h 54.
 - [x] (joli) Tas de bois dessiné sur le palais (bois à ramasser resté sous un bâtiment). Corrigé : ramassé tout seul dans `restat` (+1 bois chacun).
 - [x] (joli) Ancienne partie avancée sans `G.br` : fenêtre « La brume cache l'île » à chaque chargement. Corrigé (rien si `G.m>=8`).
-- [ ] (joli) Maison en téléphone couché : la pièce est petite (environ 210 px de large).
+- [x] (gênant) Maison en téléphone couché : pièce petite (210 px) et, en mode Décorer, presque invisible sous le catalogue. Corrigé le 27 déc. 0 h : Plan et Décorer à droite, pièce sur toute la hauteur (environ 320 px) ; en Décorer, pièce à gauche et catalogue en colonne à droite ; plan de la maison avec les sept pièces sur une ligne.
 - [x] (joli) Tablette : la barre de construction ouverte au départ cachait le bas de l'île. Corrigé le 26 déc. 21 h : fermée au départ sur tout écran tactile (`PLI`), bouton Construire.
 - [x] (gênant) Marché, essai guidé : la pièce de 2 € brillait encore après l'avoir donnée (l'enfant retouchait 2 € : « Trop ! »). Corrigé le 26 déc. 21 h (`mh`).
 - [x] (bloquant en couché) Flèche vers un but hors écran : en téléphone couché, elle montrait la mauvaise direction. Corrigé le 26 déc. 21 h ; elle ne se met plus sous les boutons de gauche.
 - [x] (gênant) Tutoriel : rien ne montrait Construire pendant la pose, ni l'herbe pour les fleurs ; le Lumi caché était hors de l'écran. Corrigé le 26 déc. 21 h (flèches, `montreT`).
 - [x] (gênant) Après le tutoriel, « Choisis un bâtiment ! » sans aide ; puis « Le plan » sans essai guidé. Corrigé le 26 déc. 21 h : flèche pour les deux premiers bâtiments, plan en pointillés les deux premières fois (`G.qa.plan`).
 - [x] (gênant en couché) Fenêtre « Il te manque » : bouton coupé en bas en 740×360 ; compteurs cachés par la consigne. Corrigé le 26 déc. 21 h.
-- [ ] (joli) Téléphone couché très étroit (640×360) : la consigne sur deux lignes pousse les boutons Lumis et Réglages vers le bas.
+- [ ] (joli) Téléphone couché très étroit (640×360) : consigne un peu plus petite (27 déc.), elle passe encore sur deux lignes ; les boutons de gauche restent sous la barre (tout est visible).
+- [x] (gênant en couché) Bulle de Basile : elle cachait une large bande au milieu de l'île. Plus petite en couché depuis le 27 déc. 0 h (68 px de haut au lieu de 86, portrait réduit).
+- [ ] (à vérifier) Jeux dans les mondes : ils ouvrent bien partout, mais leurs fonds sont ceux du Port (en attente de la question 1 à l'auteur).
 - [ ] (joli) Bouton flottant « Entrer » parfois posé sur la barre de construction ouverte (tablette).
 - [ ] (joli) La barque : les couloirs n'ont pas d'indice qui brille à l'essai (la consigne « Touche le 5 ! » suffit, à surveiller).
 - [ ] (à décider avec l'auteur) Jouer depuis un bâtiment = 3 touchers (bâtiment, Jouer, Jouer avec le prix) ; l'écran du milieu montre le jeu et son prix.
@@ -170,6 +173,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 27 décembre 2026 (0 h) — séance TEST : maison, personnage et mondes en téléphone couché
+- Toutes les étapes de construction sont faites (K reste pour le 4 janv.) : séance TEST et finitions de la liste « joli », sans nouveauté.
+- Joué au doigt (Chrome sans écran, tactile) en 390×700, 360×600, 740×360, 640×360 et 1024×700 : création du personnage (quatre onglets), maison (plan, salon, nid du Lumi guidé jusqu'à OK, Décorer, acheter une table, la poser, Fini), refuge du Lagon, carte, voyage vers le Lagon, les Glaces et le Feu, les neuf jeux de chaque monde ouverts depuis leur bâtiment, Friterie au Port (toucher, Jouer, jeu, Sortir), fantômes avec un vrai glissé du doigt (8 attrapés).
+- Corrigé : maison et plan en couché, création du personnage (petit téléphone et couché), lanterne des fantômes au-dessus du doigt, planches courtes du ponton, bulle de Basile plus petite en couché, consigne plus petite en 640×360 (voir « Problèmes connus »).
+- Vérifié : partie de visite à 7 îles chargée, sauvée et rechargée sans rien perdre dans les quatre formats ; nouvelle partie jusqu'au tutoriel ; aucune erreur dans la console ; 60 images par seconde sur téléphone simulé (la mesure tablette en double résolution n'est pas fiable sans carte graphique : à vérifier sur un vrai appareil) ; aucune image nouvelle (rien à publier dans `art/`).
+- Remarque : `compte/config.js` du dépôt (adresse Supabase remplie) n'est pas en ligne ; en ligne, il est encore vide. Pas touché (réservé à l'auteur).
+- Questions du 26 déc. 17 h 54 (1, 2 et 4) toujours sans réponse : ne pas les reposer. Prochaine séance : construction impossible (tout est fait) → petites finitions sûres (« Jouer tout de suite » à la création, bouton Entrer sur la barre en tablette) ou TEST du tutoriel entier au doigt.
 
 ### 26 décembre 2026 (20 h 54) — séance TEST : nouvelle partie au doigt dans les quatre formats
 - Joué avec un robot qui ne touche que ce que montre le jeu (flèche, but, indice qui brille, gros bouton), en 390×700, 360×600, 740×360 et 1024×700 : année, personnage, tutoriel entier, maison guidée, puis début de partie (premiers bâtiments, plan, jeux pour apprendre). Partie de visite : carte, voyage au Lagon, fenêtres des bâtiments en couché.
