@@ -111,8 +111,8 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - [ ] **F. Les ressources qui poussent** (30 déc.) — Potager niv. 2+ : des vrais arbres poussent autour (petit, moyen, grand — en *parties jouées*). Toucher un grand arbre → le couper → bois. Moulin : blé → farine ; boulangerie : farine → pain qui se vend au marché contre des pièces. Garder 1 toucher par action, icônes au-dessus des bâtiments quand c'est prêt (comme Hay Day).
 - [x] **M1. La carte des mondes** — Écran carte avec `carte_mondes` et les îles-miniatures : l'île du Port et les six mondes visibles tous ensemble, ceux à découvrir dans la brume, le bateau à l'endroit où l'on est. Toucher un monde = y aller. Remplace la liste du bateau de Gust.
 - [x] **M2. Le voyage lointain** — Préparation du véhicule, traversée en 3 étapes, arrivée en grand ; retour rapide ensuite.
-- [ ] **M3. Un premier monde complet : le Lagon** — Sol, décors, ponts, bâtiments et ressources du Lagon à la place des bâtiments du village ; terrain plus grand, zones à acheter, monument et niveau du monde. Migration des sauvegardes.
-- [ ] **M4. Les cinq autres mondes** — Glaces, Célestes, Bois Clairs, Feu, Brumes, avec le même moteur et leurs données.
+- [x] **M3. Un premier monde complet : le Lagon** — Sol, décors, ponts, bâtiments et ressources du Lagon à la place des bâtiments du village ; terrain plus grand, zones à acheter, monument et niveau du monde. Migration des sauvegardes.
+- [x] **M4. Les cinq autres mondes** — Glaces, Célestes, Bois Clairs, Feu, Brumes, avec le même moteur et leurs données.
 - [ ] **M5. L'île du Port plus grande** (les quatre terres à acheter sont faites, sur toutes les îles ; restent les dix bâtiments) — Terrain plus grand, agrandissements à acheter (`ile_panneau_a_vendre`, `ile_agrandissement_terre`), dix nouveaux bâtiments (`art/batiments`) : scierie, ferme aux carottes mauves, étable, serre, chantier naval, tour de guet, musée, observatoire, atelier, kiosque.
 - [ ] **J. Surprises et finition** (3 janv.) — Effets (particules, rebonds), sons, petites fêtes quand un niveau monte, saisons ou météo, idées de studios. Vérifier téléphone debout/couché et tablette.
 - [ ] **K. Version finale** (4 janv.) — Tests complets, ancienne sauvegarde, résumé clair dans le Journal (ce qui a été fait, ce qui reste), publication.
@@ -144,6 +144,13 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 26 décembre 2026 (13 h) — construction, M3 et M4 : les six mondes ont leurs bâtiments
+- Les dix images de chaque monde remplacent les dix bâtiments du village (`MRO`, `MBN`, `mondB`) : mêmes cases, mêmes jeux, mêmes sauvegardes. Maison, atelier, pont, jardin, réserve, académie, producteur, arbre, source, monument. Noms propres à chaque monde. Une image `world_<monde>_<role>_n2` à `_n5` sera prise toute seule dès qu'elle existe.
+- Matériau du monde (`G.mat`, `matN`, `matP`, `MMA`) : 1 par jeu pour apprendre joué sur place (2 si le producteur est au niveau 3), 4e compteur en haut. Il sert au monument (`matQ` : 3, 5, 8, 12) et au « cadeau » (5) du voyage suivant. Les mondes déjà finis reçoivent 6.
+- Le niveau du monument est le niveau du monde (`nivM`) : bords plus fleuris, sources lumineuses, monument plus grand, feu d'artifice. Palais à 8 niveaux seulement au Port ; 5 niveaux ailleurs.
+- Testé : les six mondes, menus et achats sur téléphone debout et couché, ancienne partie, voyage complet sur trois formats ; aucune erreur.
+- Reste : une énergie propre à chaque monde (`world_*_energie` ne sert que de bâtiment et de décor), un thème de jeu dominant par monde.
 
 ### 26 décembre 2026 (12 h 40) — séance TEST
 - Joué au doigt (Chrome sans écran, tactile) : nouvelle partie en 1re, création du personnage, tutoriel (bois, maison, Maïté et le ponton, Gust et la barque, marché), partie en cours (amélioration payée du marché, école, maison, décorer, carte des mondes), partie à trois îles avec voyage vers le Lagon et rechargement. Formats : 390×700, 360×600, 740×360, 1024×700. Les 20 jeux pour apprendre ouverts un par un dans chaque format, avec mesure de ce qui sort de l'écran.
