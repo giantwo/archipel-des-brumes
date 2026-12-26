@@ -45,6 +45,13 @@ L'auteur veut une **version très aboutie début janvier**. Ses mots : « le gam
 
 **Images** : l'auteur a livré 325 images le 26 décembre, dans `art/` (WebP, 27 Mo). **Les utiliser partout à la place des dessins faits par le code.** Voir « Les images » ci-dessous.
 
+### Tout doit être progressif et accompagné (demande du 26 décembre, 14 h 41, PRIORITAIRE)
+Mots de l'auteur : « toutes les informations doivent être progressives. Chaque fois qu'il y a quelque chose de nouveau dans le jeu, ça doit être expliqué. Les premières fois, l'enfant doit être accompagné et après, il sait comment ça marche et il le fait tout seul. Au début, c'est très simple et la complexité évolue au fur et à mesure. »
+- Une seule nouveauté à la fois. Rien n'apparaît (bouton, flèche, compteur) avant sa leçon.
+- 1re fois : fenêtre « Nouveau ! » courte et lue à voix haute, caméra sur l'objet, flèche jaune jusqu'au bout du geste. 2e fois : flèche et but seulement. Ensuite : plus rien.
+- **Toute nouvelle fonction doit venir avec sa leçon.** Une ancienne partie ne reçoit pas les leçons de ce qu'elle utilise déjà.
+- **En cours dans une conversation avec l'auteur le 26 décembre dès 14 h 45 (fonctions `goals`, `target`, `menuBat`, `cards`, `question`).** Les séances automatiques ne touchent pas à cela tant que ce n'est pas marqué fini ici : faire à la place les tests des **jeux d'arcade** sur téléphone et leurs corrections.
+
 ### Les images (`art/`)
 - `art/index.json` : `images[id]` = `f` (chemin), `w`,`h`, `p` (point d'appui au sol, en px), `c` (cadre utile x,y,l,h), `e` (emprise en cases proposée), `fr` (nombre d'images d'une animation), plus `nom` et `role` pour les mondes. `mondes[]` = les six mondes dans l'ordre du jeu (`famIle` 0 à 5 : lagon, glaces, ciel, bois, feu, brumes) avec nom, couleurs, description, monument, position sur la carte.
 - Dossiers : `corrections` (vues arrière du niveau 1, fonds, jeu des frites, sols), `palais` (maison niveaux 3 à 8, enclos, pièges, lapins), `niveaux` (niveaux des 9 autres bâtiments, chantiers), `ressources`, `interface` (icônes, étoiles, ruban, 9 animations), `iles` (sols, décors et bords par univers, carte, bateaux), `personnages` (outils, lapins, portraits), `arcade`, `batiments` (10 nouveaux, niveau 1), `mondes` (12 images par monde, 6 grands paysages `scene_*`, `carte_mondes`).
