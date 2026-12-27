@@ -110,6 +110,15 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [ ] (joli) Un bâtiment caché derrière la jauge de brume (haut de l'écran) : le toucher ouvre l'explication de la brume. Le reste du bâtiment se touche normalement.
 - [ ] (joli) La barque : les couloirs n'ont pas d'indice qui brille à l'essai (la consigne « Touche le 5 ! » suffit, à surveiller).
 - [ ] (à décider avec l'auteur) Jouer depuis un bâtiment = 3 touchers (bâtiment, Jouer, Jouer avec le prix) ; l'écran du milieu montre le jeu et son prix.
+- [x] (bloquant) Tutoriel, pose de la maison : un toucher à côté posait la maison au bord de l'eau (« Pas de place ici ») et la flèche restait sur Construire, éteint. Corrigé le 27 déc. 12 h : la flèche montre une bonne place sur l'herbe (`suggest`), puis Construire ; aussi pour les deux premiers bâtiments après le tutoriel.
+- [x] (gênant) Après le tutoriel, rien à payer : « Choisis un bâtiment ! » sans issue. Corrigé : « Gagne des trésors ! Touche Jouer. » et flèche sur Jouer.
+- [x] (gênant) Deux consignes en même temps : « Entre dans ta maison ! » et Basile « Touche Construire… ». Construire n'arrive qu'après la première visite de la maison (`NAVQ.bCons`).
+- [x] (gênant) Grotte aux cristaux cachée sous un bâtiment (étable dans la partie de visite) et qui prenait ses touchers. Corrigé : elle change de rive (`GROC`, `groP`), cachée seulement si toutes ses places sont prises.
+- [x] (gênant) Kiosque collé au palais : le toucher ouvrait la maison. Corrigé : champ et kiosque jamais derrière un bâtiment (`cach`), l'objet touché passe avant son voisin (`vise`). Blé pas mûr : Basile le dit tout de suite.
+- [x] (gênant) Plan de la maison sur téléphone debout : la 3e rangée (Brumes) hors de l'écran. Corrigé : quatre colonnes, tout tient en 360×600.
+- [x] (joli) Bouton flottant « Jouer » sur le bateau : devient « Voyager ».
+- [ ] (joli) « On joue où ? » (bouton Jouer) : fond uni, sans décor.
+- [ ] (joli) Le kiosque est à côté du grand bateau : toucher l'un ou l'autre ouvre la même carte (le bateau, devant, prend le toucher).
 
 ## Plan des étapes
 
@@ -184,6 +193,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Grille 59 × 41, île de base `WI` × `HI` = 45 × 26, ponton toujours en (14,19). Brumes, cachettes, agrandissements, grotte et bouées déplacés.
 - Pose : zones possibles en jaune, terrains pris en pointillé, terrain clôturé sous le bâtiment, voisins de devant transparents, caméra qui recule.
 - Vieilles parties : `rangeUneFois()` une fois par île (`G.trn`), copie dans `brumes3…-avant-terrains-<île>`.
+
+### 27 décembre 2026 (11 h 54) — séance TEST : nouvelle interface et éléments du kit au doigt
+- Dernière entrée programmée : construction (interface simple, refuges, éléments du kit) → séance TEST. Toutes les étapes sont faites ; consigne de l'auteur du 27 déc. 12 h 30 respectée (corriger, ne pas modifier le jeu). Questions 1, 2 et 4 du 26 déc. toujours sans réponse : pas reposées.
+- Joué avec un robot qui touche seulement ce que le jeu montre (flèche, indice, fenêtre, bouton flottant, but), sinon au hasard : 14 nouvelles parties de la 1re à la 6e, en 390×700, 360×600, 740×360, 640×360 et 1024×700, avec rechargements ; tutoriel entier, maison, puis premiers bâtiments après le tutoriel. Partie de visite (7 îles) dans quatre formats : Jouer, Mon île, badges, Voyager, champ, kiosque, grotte, moulin, maison et refuges, rechargement.
+- Corrigé : voir les sept cases du 27 déc. 12 h dans « Problèmes connus » (pose de la maison bloquée, rien à payer, deux consignes, grotte cachée, kiosque, plan de la maison, bouton du bateau).
+- Vérifié : partie de visite rechargée sans rien perdre (82 bâtiments sur les 7 îles, 40 Lumis, 133 décorations) ; aucune erreur dans la console (seule la police Google bloquée) ; 60 images par seconde ; aucune image nouvelle (rien à publier dans `art/`). Les deux séances de l'auteur poussées pendant le test (vérification complète, bâtiments cachés) ont été reprises avant de publier.
+- Outils de test : robot `robot.py` (flèche `#fleche` est en `position:fixed`, donc `offsetParent` est nul : tester sa taille) ; pour glisser au doigt, `Input.dispatchTouchEvent` par CDP (le bouton flottant et la bulle de Basile prennent les glissés qui commencent dessus).
+- Prochaine séance : construction impossible (tout est fait, sauf K le 4 janv.) → petites finitions sûres de la liste « joli », sans changer le jeu.
 
 27 déc., 13 h : **bâtiments cachés**. Le jeu mesure avec la vraie forme des dessins si un bâtiment en cache un autre (plus de 30 %). Si oui, une fenêtre propose « Changer sa place » ou « Laisser comme ça », une seule fois par bâtiment caché ; rien ne bouge sans l'accord de l'enfant et on peut revenir en arrière. Les places proposées pour construire évitent aussi ce cas.
 
