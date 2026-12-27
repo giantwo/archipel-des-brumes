@@ -174,6 +174,13 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 27 décembre 2026 (9 h) — demande de l'auteur : un compte est obligatoire pour jouer
+- Le titre propose « Créer un compte » et « Se connecter », puis « Qui joue ? » avec les enfants du compte. Sans enfant choisi, `start()` refuse (`COMPTE_VERROU`).
+- Exceptions : `demo.html`, et **localhost** pour les tests (ajouter `?compte` pour voir l'accueil des comptes).
+- L'ancienne partie `brumes3` n'est pas effacée : elle est proposée à la création du premier enfant, ou dans les réglages d'un enfant qui n'a pas encore joué.
+- Le bouton Google reste caché tant que `google:false` dans `compte/config.js`.
+- La version publiée dans Claude garde un `compte/config.js` **vide** et reste jouable sans compte : **ne pas y publier la config du site** tant que l'auteur n'a pas décidé.
+
 ### 27 décembre 2026 (0 h) — séance TEST : maison, personnage et mondes en téléphone couché
 - Toutes les étapes de construction sont faites (K reste pour le 4 janv.) : séance TEST et finitions de la liste « joli », sans nouveauté.
 - Joué au doigt (Chrome sans écran, tactile) en 390×700, 360×600, 740×360, 640×360 et 1024×700 : création du personnage (quatre onglets), maison (plan, salon, nid du Lumi guidé jusqu'à OK, Décorer, acheter une table, la poser, Fini), refuge du Lagon, carte, voyage vers le Lagon, les Glaces et le Feu, les neuf jeux de chaque monde ouverts depuis leur bâtiment, Friterie au Port (toucher, Jouer, jeu, Sortir), fantômes avec un vrai glissé du doigt (8 attrapés).
