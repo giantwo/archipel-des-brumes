@@ -192,6 +192,12 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 27 décembre 2026 (16 h) — l'enfant choisit sa prochaine île (demandé par l'auteur)
+- Quand toutes les îles ouvertes sont finies (`choixOK`), les mondes pas encore ouverts brillent tous sur la carte : l'enfant touche celui qu'il veut. Une seule île en cours à la fois.
+- `G.iles` peut avoir des trous : utiliser `ouvI(i)` (ouverte ?), `ilesO()` (liste) et `nIles()` (combien, Port compris) ; jamais « i < nIles() ».
+- Le prix du bateau dépend du nombre d'îles ouvertes, pas du monde. Le bateau préparé reste prêt si l'enfant change d'avis (« Une autre île »). Le cadeau est le matériau dont il a le plus.
+- Les îles lointaines restent après les six mondes, dans l'ordre.
+
 ### 27 décembre 2026 (15 h 30) — demandes de l'auteur : accompagner, tourner, une maison par île
 - Première fois qu'on a un bâtiment du Port : une fenêtre dit à quoi il sert, puis « Montre-moi ! » et la flèche (`LECB`, une fois ; les bâtiments déjà là sont passés).
 - Un Lumi sans lit : fenêtre « … n'a pas encore de lit », la caméra montre la maison, puis le Lumi dit merci. Il passe avant les autres leçons.
