@@ -134,6 +134,11 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (joli) Préparer le bateau : rien ne brillait pour dire quoi toucher ; « Un cadeau ✓ » avait sa coche sur la même ligne. Corrigé le 27 déc. 21 h : la première chose qu'on peut payer brille (sinon la première qui manque) ; une case faite est crème avec une grande coche verte (avant : grise, comme interdite) ; en téléphone couché, cases moins hautes, « Plus tard » n'est plus coupé en bas.
 - [x] (gênant) Lettres, phrases, filets : sortir d'un jeu puis en rouvrir un dans les 8 secondes faisait briller une **mauvaise** réponse (l'aide de l'ancien écran tombait sur le nouveau) ; l'enfant touchait ce qui brille et entendait « Pas celui-là ». Corrigé le 27 déc. 21 h : l'aide ne vise que son propre écran.
 - [ ] (joli) Toucher la brume ne fait pas marcher le héros (Basile dit « Construis pour chasser la brume ! »). Depuis le 27 déc. 18 h, la flèche du bord suffit pour aller au but.
+- [x] (joli) Boutons des fenêtres : « Montre-moi ! » coupé en deux (« ! » seul en dessous) en 360 px ; en couché, « Gagner des coquillages » coupé au bord. Corrigé le 28 déc. 0 h (`boite`) : espace insécable avant « ! » et « ? », un bouton court reste sur une ligne si la place suffit, un mot trop long rapetisse (13 px au plus petit).
+- [x] (joli) La fenêtre « … n'a pas encore de lit » pouvait s'ouvrir pendant le chargement de la maison (« Entre dans ta maison » alors qu'on y entre). Corrigé : rien pendant `#charge` (aussi pour les leçons, `calme`).
+- [ ] (joli) En couché, les icônes des boutons « Gagner du bois… » (fenêtre « Il te manque ») sont écrasées à presque rien ; les remettre à leur taille fait déborder le texte. Laissé tel quel.
+- [ ] (joli) En couché, la consigne du haut (deux lignes) cache le haut du bâtiment qui est juste au-dessus du héros : le toucher à cet endroit ne l'ouvre pas (le reste du bâtiment marche).
+- [ ] (joli) Refuges des mondes : derrière la pièce, le fond est celui du Port (même remarque que les jeux des mondes).
 
 ## Plan des étapes
 
@@ -200,6 +205,15 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 28 décembre 2026 (0 h) — séance TEST : nouvelles parties, partie de visite, fenêtres en petit écran
+- Dernière entrée = TEST (20 h 54), mais toutes les étapes sont faites sauf K (4 janv.) et la consigne du 27 déc. 12 h 30 interdit les nouveautés : séance TEST et finitions « joli ». Questions 1, 2 et 4 du 26 déc. toujours sans réponse : pas reposées. Aucune image nouvelle dans `art/` (rien à brancher ni à publier).
+- Joué avec un robot qui touche ce que le jeu montre (flèche, indice, fenêtre, but de `target()`), sinon au hasard : 13 nouvelles parties de la 1re à la 6e en 390×700, 360×600, 740×360, 640×360, 1024×700 et 1024×600, rechargées à la fin (aucune perte, aucune erreur). Partie de visite jouée au hasard 250 touchers en 390×700 et 740×360 (maison, Décorer, achats, jeux), rechargée identique.
+- Partie de visite (7 îles : 22 bâtiments au Port, 60 dans les mondes, 40 Lumis, 133 décorations) chargée, maison du Port et refuges du Lagon, des Glaces et des Brumes ouverts et quittés, sauvée, rechargée sans rien perdre en 390×700, 360×600, 740×360 et 1024×700. Améliorer au doigt dans le Lagon (Atelier 3 → 4 en 360×600), niveaux gardés au rechargement. 60 images par seconde (téléphone debout et couché).
+- Vérifié au doigt : flèche du bord pendant « Qui se cache là ? » → le héros marche jusqu'au Lumi et la rencontre s'ouvre. La bulle « maison + » au-dessus de la brume est le panneau « encore un bâtiment pour chasser ce morceau » (voulu).
+- Corrigé : voir les deux cases du 28 déc. 0 h dans « Problèmes connus ». Publié : `index.html` (version 1798414135-b2ed).
+- Outils de test : robot simple (`robot.py` refait dans le bloc-notes : flèche `#fleche` → pointe, `.hint`, boutons de `#ask` verts, boutons de `#ov` au hasard, but de `target()` converti avec `I`, `view`, `z`). Attention : l'outil de lecture d'images peut garder en cache une capture réécrite au même nom, changer le nom à chaque fois.
+- Prochaine séance : construction impossible (tout est fait, sauf K) → brancher les prochains lots d'images de l'auteur s'ils arrivent, sinon finitions « joli » sûres.
 
 ### 27 décembre 2026 (20 h 54) — séance TEST : aides qui brillent au mauvais endroit, préparation du bateau
 - Dernière entrée programmée = TEST (17 h 54) mais toutes les étapes sont faites sauf K (4 janv.) et la consigne du 27 déc. 12 h 30 interdit les nouveautés : séance TEST et finitions « joli ». Questions 1, 2 et 4 du 26 déc. toujours sans réponse : pas reposées.
