@@ -119,6 +119,12 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (joli) Bouton flottant « Jouer » sur le bateau : devient « Voyager ».
 - [ ] (joli) « On joue où ? » (bouton Jouer) : fond uni, sans décor.
 - [ ] (joli) Le kiosque est à côté du grand bateau : toucher l'un ou l'autre ouvre la même carte (le bateau, devant, prend le toucher).
+- [x] (gênant, tablette basse) Jeux pour apprendre en 1024×600 et 1180×640 : planches du ponton et pièces du marché coupées en bas (jusqu'à 105 px). Corrigé le 27 déc. 15 h : si un écran pour apprendre dépasse, il est réduit juste ce qu'il faut (`#in` `zoom`, 80 % au plus sur téléphone, 72 % ailleurs) ; aussi le 5 c du marché en 360×600.
+- [x] (gênant, tablette basse) Fenêtre d'un bâtiment en 1024×600 : Améliorer à moitié caché, Sortir hors du cadre. Corrigé : dessin à gauche, boutons sur une ligne (hauteur 501 à 660 px, ✕ pour fermer).
+- [x] (gênant) Anciennes parties rangées : la fenêtre « Île agrandie ! » attendait que tous les Lumis soient logés (jamais dans la partie de visite). Elle vient maintenant dès que l'île est calme.
+- [x] (joli) « Le plan » : « Périmètre » et « : 16 m » coupés sur deux lignes (espaces insécables).
+- [ ] (à vérifier sur un vrai téléphone) Ouvrir la pose d'un bâtiment repeint tout le sol (la caméra recule) : 0,25 s en test sur téléphone simulé, 0,5 s en tablette. Peut se sentir sur un vieux téléphone.
+- [ ] (joli) Pose : si l'enfant glisse le bâtiment sous la brume, il disparaît sous les nuages ; la flèche et « Touche sous la flèche » le ramènent.
 
 ## Plan des étapes
 
@@ -193,6 +199,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Une maison par île : au Port le salon et les quatre premiers Lumis ; dans un monde, son refuge et ses Lumis. Le plan de la maison n'est plus proposé. Les rencontres d'un monde donnent des Lumis de ce monde.
 - La maison des mondes monte jusqu'au niveau 8, comme au Port (même dessin en attendant le kit).
 - En attente du nouveau kit : intérieurs vides en deux couches (les murs et le sol coupent les plantes), intérieur qui change à quatre étapes, niveaux 2 à 5 des mondes, vues de dos.
+### 27 décembre 2026 (14 h 54) — séance TEST : terrains, anciennes îles, tablettes basses
+- Dernière entrée = construction (terrains, demandée par l'auteur) → séance TEST, sans nouveauté (consigne du 27 déc. 12 h 30). Questions 1, 2 et 4 du 26 déc. toujours sans réponse : pas reposées.
+- Joué avec un robot qui touche ce que le jeu montre (flèche, indice, fenêtre, Continuer), sinon au hasard : 11 nouvelles parties de la 1re à la 6e en 390×700, 360×600, 740×360, 1024×700 et 1024×600, avec rechargement. Aucune erreur. Le robot au hasard bloque dans le ponton et la barque (normal), il pose la maison et le marché.
+- Pose au doigt après le tutoriel (390×700, 740×360, 1024×700) : place proposée valide, flèche « Touche sous la flèche » si la place ne va pas, plan en pointillés colorié puis validé, bâtiments posés et gardés au rechargement.
+- Ancienne partie à 7 îles d'avant les terrains (`demo-partie.json` d'avant 979b231) : les 82 bâtiments gardés, aucun chevauchement, aucun dans l'eau, 40 Lumis, copies `-avant-terrains-0` à `-6`, rechargement identique (390×700 et 740×360). Petite partie en cours (2 bâtiments, tutoriel) sans `trn` : rangée sans perte.
+- Tous les jeux pour apprendre (ponton, barque, marché, cuisine, filets, 9 jeux des bâtiments), six années, 9 formats dont 768×950, 1024×600 et 1180×640 : plus rien ne sort de l'écran après correction.
+- Corrigé : voir les quatre cases du 27 déc. 15 h dans « Problèmes connus ». 60 images par seconde (jeu et pose). Aucune image nouvelle (rien à publier dans `art/`). Publié : `index.html`.
+- Prochaine séance : construction impossible (tout est fait, sauf K le 4 janv.) → petites finitions sûres de la liste « joli », ou TEST des mondes (zones, monument) après les terrains.
 
 ### 27 décembre 2026 (après-midi) — des terrains prévus pour grandir (demandé par l'auteur)
 - Choix de l'auteur : placement **libre**, grand espace réservé autour de chaque bâtiment, îles en cours **rangées automatiquement**, île de base plus grande qui **s'ouvre peu à peu** (brume).

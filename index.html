@@ -105,6 +105,7 @@ body:has(#conf:not([hidden])) #toast{display:none!important}
 #cOk::before,#ask .row:has(.amel) .vert::before,#ask .amel .up::before{content:"";display:inline-block;width:30px;height:30px;margin-right:6px;vertical-align:-7px;background:center/contain no-repeat url(art/interface/ico_valider.webp)}
 #ask .row:has(.amel) .vert::before{background-image:url(art/interface/ico_jouer.webp)}#ask .amel .up::before{background-image:url(art/interface/ico_ameliorer.webp)}
 
+@media(min-width:601px) and (min-height:501px) and (max-height:660px){#ask>div:has(.niv){width:min(680px,100%);display:grid;grid-template-columns:170px 1fr;column-gap:16px;align-items:center}#ask>div:has(.niv) h2,#ask>div:has(.niv) .row{grid-column:1/-1}#ask>div:has(.niv)>canvas:first-of-type{grid-column:1;grid-row:2/6;width:160px!important;height:auto!important}#ask>div:has(.niv) :is(.niv,p){grid-column:2;margin:0}#ask>div:has(.niv) .row{flex-wrap:nowrap}#ask>div:has(.niv) .row .sort{display:none}}
 </style>
 </head>
 <body>
@@ -1386,7 +1387,7 @@ const ecole=bk=>{ret=bk||null;quiz('L’école',null,mix([...mix([0,1,2]).slice(
 
 /* ---------- le plan du chantier : aire et périmètre ---------- */
 function plan(k,done){const a=G.an,C=8,L=6,w=R(2,a==1?3:a==2?5:a==6?8:6),h=R(2,a==1?3:a==2?4:5),A=w*h,P=2*(w+h),on=new Set();let err=0,fin=0,trait=null;
- const q=a==6?`Périmètre : ${P} m. Un côté : ${w} m.`:a<=2?`Dessine ${h} rangées de ${w}.`:a==3?`Dessine un rectangle de ${A} cases.`:a==4?`Dessine ${A} cases, avec un côté de ${w}.`:`Aire : ${A} m². Périmètre : ${P} m.`;
+ const q=a==6?`Périmètre : ${P} m. Un côté : ${w} m.`:a<=2?`Dessine ${h} rangées de ${w}.`:a==3?`Dessine un rectangle de ${A} cases.`:a==4?`Dessine ${A} cases, avec un côté de ${w}.`:`Aire : ${A} m². Périmètre : ${P} m.`;
  screen('Le plan',1,`<div class="ask"><b style="font-size:26px">${q}</b></div><div class="grid" id="gr">${'<button></button>'.repeat(C*L)}</div><p class="msg" id="msg">Touche les cases, ou glisse ton doigt.</p><div class="row"><button id="pNo" disabled>Effacer</button><button id="pOk" class="go" disabled>Valider</button></div>`);
  const cs=[...$('gr').children];G.qa=G.qa||{};const gu=!REAL&&(G.qa.plan||0)<2&&nb()<5&&!G.ile,msg0=gu?'Colorie les pointillés !':'Touche les cases, ou glisse ton doigt.';/* deux premières fois : le bon rectangle est en pointillés */
  if(gu){cs.forEach((c,i)=>c.classList.toggle('aide',i%C<w&&(i/C|0)<h));$('msg').textContent=msg0;setTimeout(()=>speak(q.replace('m²','mètres carrés')+' '+msg0),400)}
@@ -2154,7 +2155,7 @@ function ranger1(){const dec=G.deco.filter(d=>d.k),tous=[...G.bat].sort((a,b)=>a
  NBF=null;G.trn=1;restat();const[x,y]=quai();G.px=x+.5;G.py=y+.5;sync();path=[];trail=[];pan=[0,0];return[rate,pire]}
 /* les îles d'avant : rangées une seule fois, avec une copie de secours */
 function rangeUneFois(){if(G.trn)return;if(!G.bat.length){G.trn=1;return}try{localStorage.setItem(KEY+'-avant-terrains-'+(G.ile||0),JSON.stringify({bat:G.bat,deco:G.deco,ext:G.ext}))}catch(e){}try{ranger();G.trm=1}catch(e){console.warn(e);NBF=null}}
-let trN=0;setInterval(()=>{if(!G.trm||!calme()||imgB(0)[0]!='@'&&trN++<6)return;delete G.trm;save();speak('Ton île est plus grande ! Chaque bâtiment a son terrain pour grandir.');boite('Île agrandie !',vueBat(0),['Chaque bâtiment a maintenant son terrain pour grandir.'],[['Super !',null,'vert']])},1500);
+let trN=0;setInterval(()=>{/* pas besoin d'attendre que les Lumis soient logés : l'enfant doit savoir tout de suite pourquoi son île a changé */if(!G.trm||!(mode=='play'&&!REAL&&G.m>=8&&tool==null&&$('ask').hidden&&$('ov').hidden&&!vol&&!$('mond')&&!$('trav'))||imgB(0)[0]!='@'&&trN++<6)return;delete G.trm;save();speak('Ton île est plus grande ! Chaque bâtiment a son terrain pour grandir.');boite('Île agrandie !',vueBat(0),['Chaque bâtiment a maintenant son terrain pour grandir.'],[['Super !',null,'vert']])},1500);
 let adulte=0;
 const espace=()=>{const d=$('adu');if(!d)return;if(!adulte){const x=R(12,19),y=R(6,9);d.innerHTML=`<p>Pour entrer, calcule ${x} × ${y}.</p><div class="row" style="justify-content:flex-start"><input id="adI" inputmode="numeric" aria-label="Résultat" size="5"><button id="adO">Valider</button></div>`;$('adO').onclick=()=>{if(+$('adI').value==x*y){adulte=1;espace()}else{nope();$('adI').value=''}};$('adI').onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')$('adO').click()};return}
  d.innerHTML='<p>Essais gratuits. Ils ne changent pas la partie.</p>';const r=document.createElement('div');r.className='row';r.style.justifyContent='flex-start';const b=(t,f)=>{const e=document.createElement('button');e.textContent=t;e.onclick=()=>{leave();f()};r.append(e)};b('La nuit des lapins',()=>regleNuit(1));for(const k of Object.keys(JEU).map(Number))b(JEU[k].n,()=>borne(k,1));d.append(r);d.append(parents());if(pret()){const q=document.createElement('p');q.textContent='Dans la vraie partie :';const r2=r.cloneNode(false);const n=document.createElement('button');n.textContent='Faire tomber la nuit';n.onclick=()=>{leave();aube=0;G.nd=G.nd||0;G.nt=G.nd+DUREE-6000};r2.append(n);d.append(q,r2)}};
@@ -2792,6 +2793,8 @@ setInterval(()=>{if(mode!='play'||REAL||!G.le)return;if(LEC&&(!LEC.c()||alogee()
  if(LEC||!calme()||performance.now()<leT)return;const L=LECONS.find(l=>(G.le[l.id]||0)<l.n&&l.c());if(!L)return;LEC=L;hud();G.lv=G.lv||{};if(!G.lv[L.id]){G.lv[L.id]=1;save();lecMontre(L)}else beep(523,659)},500);
 /* un Lumi sans lit : on explique, puis on montre la maison */
 setInterval(()=>{if(mode!='play'||REAL||G.m<8||!has(0)||tool!=null||vol||!$('ask').hidden||!$('ov').hidden||!$('toast').hidden||$('mond')||$('mer')||$('trav'))return;const l=alogee()[0];if(l==null)return;G.lv=G.lv||{};if(G.lv['lit'+l])return;G.lv['lit'+l]=1;save();hud();const n=LUM[l].n;speak(n+' n’a pas encore de lit. Entre dans ta maison pour lui choisir une place !');boite(n,clone(LUM[l].c),[n+' n’a pas encore de lit.','Entre dans ta maison pour lui choisir une place !'],[['Montre-moi !',()=>{const o=batS(0);if(o)panV(o)},'vert']])},700);
+/* écrans pour apprendre : si rien d'autre ne suffit, tout est un peu réduit pour tenir dans l'écran (80 % au plus sur téléphone, 72 % ailleurs) */
+setInterval(()=>{const o=$('ov'),i=$('in');if(!o||!i)return;if(o.hidden||!o.classList.contains('qz')){if(i.style.zoom)i.style.zoom='';return}i.style.zoom='';const h=i.offsetHeight,a=o.clientHeight-24;i.style.zoom=h>a+2?String(Math.max(TEL.matches?.8:.72,Math.floor(a/h*100)/100)):''},300);
 /* flèche jaune sur un bouton de l'écran */
 let GUI=null;let fleT=null;
 setInterval(()=>{let e=null,pt=null;if(GUI&&$('ask').hidden){const g=GUI();if(Array.isArray(g))pt=g;else e=g}else if(LEC&&LEC.d&&(mode=='play'||!$('menu')?.hidden)){const q=LEC.d();if(q&&!dlg(/^Nouveau/))for(const x of q.split('|')){e=document.querySelector(x);if(e&&e.offsetParent!==null)break;e=null}if(e&&!e.closest('#ask')&&!$('ask').hidden)e=null}
