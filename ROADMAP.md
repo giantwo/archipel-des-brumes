@@ -177,6 +177,11 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 27 décembre 2026 (12 h 30) — vérification complète, et consigne de l'auteur
+- **Consigne de l'auteur : « on va juste améliorer, mais pas modifier le jeu ».** Les séances programmées corrigent les défauts, la lisibilité, la fluidité et les textes. Pas de nouveau contenu, de nouvelle règle ni de changement d'aspect sans son accord.
+- Vérifié : tous les jeux pour les six années, les six mondes, cinq tailles d'écran, quatre parties au hasard (900 actions), anciennes sauvegardes, comptes. Aucune erreur. Sur la vraie base : temps, réponses et partie bien enregistrés.
+- Corrigé : fenêtres coupées en 320 px et en couché ; « Tout recommencer » demande le calcul des adultes et garde une copie (`…-avant`).
+
 ### 27 décembre 2026 (12 h) — demande de l'auteur : utiliser les éléments oubliés des kits
 - **Récoltes** : champ de blé (`champ`, quatre dessins) qui mûrit en deux jeux pour apprendre ; le héros porte le blé, la farine puis le pain (`porteD`). Potager : une récolte tous les trois jeux (`potM`, `G.rp`).
 - **Port** : observatoire-coquillage, kiosque de voyage près du quai, grotte aux cristaux (trois énigmes par jour, `G.gro`). Champ et kiosque : objets `VIF`, placés seuls (`G.vp`), ils se poussent si on construit dessus.

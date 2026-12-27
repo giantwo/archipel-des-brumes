@@ -440,6 +440,10 @@ button.vert:active{border-image-source:url(ui/b-green-pressed.webp)!important;tr
 @media(orientation:portrait) and (max-width:600px){#menu .mc b{font-size:19px!important}#menu .mc span{font-size:12px}#menu .mc img{width:min(62px,8.5vh)!important;height:min(62px,8.5vh)!important}#menu .mg{gap:10px}}
 @media(max-width:430px) and (orientation:portrait){#hud #res:not(.q4){gap:4px}#hud #res:not(.q4)>div{padding:0 7px 0 0}#hud #res:not(.q4) b{font-size:18px!important}#hud #res:not(.q4) canvas{width:28px!important;height:28px!important}}
 @media(max-height:560px){#menu .mg{grid-template-columns:repeat(6,minmax(0,120px))!important}.bdg canvas{width:52px!important;height:52px!important}}
+/* très petits écrans et téléphone couché : tout tient sans être coupé */
+@media(max-width:345px){#ask>div>*:not(.fx){zoom:.8}#menu .mc b{font-size:17px!important}#menu .mg{gap:6px!important}}
+@media(max-height:600px) and (orientation:portrait){#menu .ml{width:min(200px,50vw)!important}#menu .mc img{width:44px!important;height:44px!important}#menu .mc span{display:none}}
+@media(max-height:500px) and (orientation:landscape){#ask .mis{grid-template-columns:1fr 1fr;gap:12px 22px}#ask .mi button{min-width:76px}}
 </style>
 <script src="compte/config.js"></script>
 <script src="compte/matieres.js"></script>
@@ -2107,10 +2111,10 @@ const espace=()=>{const d=$('adu');if(!d)return;if(!adulte){const x=R(12,19),y=R
 
 $('bJeu').onclick=()=>{if(!idle())return;screen('On joue où ?',0,'<div class="ch" id="ch"></div>');
  $('ch').append(...['Le ponton','La barque','Le marché'].map((n,i)=>{const b=document.createElement('button');const c=ico(i);c.style.cssText='width:84px;height:84px;margin:6px auto';b.append(c,n);b.style.fontSize='19px';if(G.proj!=null&&!has(G.proj)&&BAT[G.proj].cost[i]>G.res[i]&&!BAT[G.proj].cost.slice(0,i).some((c,j)=>c>G.res[j]))b.className='vert';b.onclick=()=>{leave();jeu(i)};return b}))};
-$('bSet').onclick=()=>{if(!idle())return;screen('Réglages',0,`<div class="book"><h2>Mon personnage</h2><button id="mod">Changer de look</button><h2>Mon année</h2><div class="row" id="an2" style="justify-content:flex-start"></div><h2>Son</h2><div class="row" style="justify-content:flex-start"><button id="sonR"></button><button id="musR"></button></div><h2>Mon île</h2><button id="espB">Espacer les bâtiments</button><h2>Partie</h2><button id="rst">Tout recommencer</button><h2>Pour les adultes</h2><div id="adu"></div></div>`);
+$('bSet').onclick=()=>{if(!idle())return;adulte=0;screen('Réglages',0,`<div class="book"><h2>Mon personnage</h2><button id="mod">Changer de look</button><h2>Mon année</h2><div class="row" id="an2" style="justify-content:flex-start"></div><h2>Son</h2><div class="row" style="justify-content:flex-start"><button id="sonR"></button><button id="musR"></button></div><h2>Mon île</h2><button id="espB">Espacer les bâtiments</button><h2>Partie</h2><button id="rst">Tout recommencer</button><h2>Pour les adultes</h2><div id="adu"></div></div>`);
  const mR=()=>$('musR').textContent=G.mus===0?'Remettre la musique':'Couper la musique';mR();$('musR').onclick=()=>{G.mus=G.mus===0?1:0;save();mR()};$('espB').onclick=()=>{leave();if(colles())espacer();else boite('Mon île',null,['Tes bâtiments ont déjà assez de place !'],[['Super',null,'vert']])};$('mod').onclick=()=>creator();espace();const sR=()=>$('sonR').textContent=son?'Couper le son':'Remettre le son';sR();$('sonR').onclick=()=>{$('bSon').onclick();sR()};
  const yr=()=>$('an2').replaceChildren(...[1,2,3,4,5,6].map(n=>{const b=document.createElement('button');b.textContent=ord(n);if(G.an==n)b.className='go';b.onclick=()=>{G.an=n;save();yr()};return b}));yr();
- let sure=0;$('rst').onclick=e=>{if(!sure){sure=1;e.target.textContent='Sûr ? Touche encore';return}G=fresh();save();leave();home()}};
+ let sure=0;$('rst').onclick=e=>{if(!adulte){e.target.textContent='Demande à un adulte';speak('Demande à un adulte.');$('adu').scrollIntoView({block:'center'});return}if(!sure){sure=1;e.target.textContent='Sûr ? Touche encore';return}try{localStorage.setItem(KEY+'-avant',JSON.stringify(G))}catch(_){}G=fresh();save();leave();home()}};
 $('bZm').onclick=()=>zoomer(.7);$('bZp').onclick=()=>zoomer(1/.7);$('bMen').onclick=()=>{if(mode=='play'&&$('ov').hidden&&$('ask').hidden)menu()};$('bSon').onclick=()=>{son=!son;if(!son)window.speechSynthesis?.cancel();const b=$('bSon');b.querySelector('.on').style.display=son?'':'none';b.querySelector('.off').style.display=son?'none':'';b.setAttribute('aria-label',son?'Couper le son':'Remettre le son');b.blur()};
 $('act').onclick=()=>{if(cand&&mode=='play'){last0=cand;TALK[cand.t](cand)}};
 
