@@ -192,6 +192,10 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 27 décembre 2026 (16 h 30) — murs et sol derrière les décos (signalé par l'auteur)
+- Les trois cadres du salon (`cadre_1..3`) sont redécoupés le long du dessin : glycines, fleurs, poutres et lanterne entières, devant les murs. Le mur monte jusque sous le toit et ne dépasse plus des piliers.
+- « Chut… Touche pour te réveiller » s'efface au réveil.
+
 ### 27 décembre 2026 (16 h) — l'enfant choisit sa prochaine île (demandé par l'auteur)
 - Quand toutes les îles ouvertes sont finies (`choixOK`), les mondes pas encore ouverts brillent tous sur la carte : l'enfant touche celui qu'il veut. Une seule île en cours à la fois.
 - `G.iles` peut avoir des trous : utiliser `ouvI(i)` (ouverte ?), `ilesO()` (liste) et `nIles()` (combien, Port compris) ; jamais « i < nIles() ».
