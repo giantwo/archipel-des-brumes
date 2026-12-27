@@ -177,6 +177,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 27 décembre 2026 (12 h) — demande de l'auteur : utiliser les éléments oubliés des kits
+- **Récoltes** : champ de blé (`champ`, quatre dessins) qui mûrit en deux jeux pour apprendre ; le héros porte le blé, la farine puis le pain (`porteD`). Potager : une récolte tous les trois jeux (`potM`, `G.rp`).
+- **Port** : observatoire-coquillage, kiosque de voyage près du quai, grotte aux cristaux (trois énigmes par jour, `G.gro`). Champ et kiosque : objets `VIF`, placés seuls (`G.vp`), ils se poussent si on construit dessus.
+- **Douze** décorations du kit au total, par paliers. Paysage du titre différent selon le jour.
+- **Badges** par matière (`G.bd`, 20 / 60 / 150 bonnes réponses du premier coup, 70 % de réussite), dans Mon île et dans l'espace parents. Effet magique au changement de niveau.
+- Écarté : cadre d'arcade (trop étroit sur téléphone), lapin endormi (déjà un dessin dans l'enclos), étapes du piège (animation existante plus claire), anciens niveaux flous.
+- Anciennes images des niveaux 2 et plus : plus jamais chargées, retirées de la version Claude (limite de 512 fichiers), gardées ici.
+
 ### 27 décembre 2026 (11 h) — demande de l'auteur : l'intérieur des maisons avec ses dessins
 - Les six refuges sont les pièces peintes du kit maison (`art/pieces/piece_*.webp`, avant réduites à des vignettes) ; les Lumis dorment sur les quatre coussins (`COU`, `coussins`). Les anciens objets sont replacés une fois (`range`, `ch.p3`), remboursés s'ils ne tiennent plus. La cabane des refuges devient une balle.
 - Salon : 7 × 7 cases, murs et sol toujours au choix, sous un cadre tiré du kit (`cadre_1` niveaux 1-2, `cadre_2` niveaux 3-4, `cadre_3` à partir du niveau 5).
