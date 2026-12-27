@@ -125,6 +125,14 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (joli) « Le plan » : « Périmètre » et « : 16 m » coupés sur deux lignes (espaces insécables).
 - [ ] (à vérifier sur un vrai téléphone) Ouvrir la pose d'un bâtiment repeint tout le sol (la caméra recule) : 0,25 s en test sur téléphone simulé, 0,5 s en tablette. Peut se sentir sur un vieux téléphone.
 - [ ] (joli) Pose : si l'enfant glisse le bâtiment sous la brume, il disparaît sous les nuages ; la flèche et « Touche sous la flèche » le ramènent.
+- [x] (gênant) Flèche au bord de l'écran (but hors de vue) : la toucher ne faisait rien, et toucher la brume dans sa direction non plus (« Construis pour chasser la brume ! ») ; le robot restait bloqué sur « Entre dans ta maison ! » après le tutoriel. Corrigé le 27 déc. 18 h : toucher la flèche du bord = y aller (`flB`).
+- [x] (gênant en couché) Cette flèche du bord passait sous la consigne du haut (« Kartié cherche un lit ! »). Corrigé : jamais plus haut que le bas de `#goal` (`goalB`).
+- [x] (gênant) « Kartié n'a pas encore de lit » : un visiteur arrivait juste après, la caméra et la flèche partaient vers lui. Corrigé : pas de visiteur pendant 2 minutes après cette fenêtre tant qu'un Lumi n'a pas de lit (`litT`).
+- [x] (gênant) Tutoriel, « Qui se cache là ? » : le bouton Jouer apparaissait avec Basile « Touche Jouer pour gagner des trésors ! » et brillait ; deux consignes, et l'enfant (le robot aussi) partait au marché. Corrigé le 27 déc. 18 h : Jouer n'arrive qu'à la fin du tutoriel (`NAVQ.bJeu`), avec sa présentation, en même temps que « Gagne des trésors ! Touche Jouer. ».
+- [x] (joli) Ponton (6e, couché) et marché (couché) : « 0,05 m », « 100 m », « 1 € » débordaient des planches et des pièces courtes. Corrigé : texte réduit jusqu'à 11 px, puis sans l'unité (`fitT`) ; la largeur ne change pas.
+- [ ] (joli) Déplacer un bâtiment sur téléphone : la caméra recule beaucoup (zoom 0,31), le bâtiment déplacé est petit. Voulu (zones jaunes visibles), à surveiller.
+- [ ] (joli) Préparer le bateau : rien ne brille pour dire quoi toucher (quatre cases au choix) ; « Un cadeau ✓ » a sa coche sur la même ligne.
+- [ ] (joli) Toucher la brume ne fait pas marcher le héros (Basile dit « Construis pour chasser la brume ! »). Depuis le 27 déc. 18 h, la flèche du bord suffit pour aller au but.
 
 ## Plan des étapes
 
@@ -191,6 +199,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 27 décembre 2026 (17 h 54) — séance TEST : flèche du bord, lit des Lumis, choix de l'île, planches
+- Dernière entrée = demandes de l'auteur (construction) → séance TEST, sans nouveauté (consigne du 27 déc. 12 h 30). Toutes les étapes sont faites sauf K (4 janv.) ; questions 1, 2 et 4 du 26 déc. toujours sans réponse : pas reposées.
+- Joué avec un robot qui touche ce que le jeu montre (flèche, indice, bouton vert, but de `target()`, flèche du bord), sinon au hasard : nouvelles parties en 1re, 2e, 3e, 4e, 5e, 6e, en 390×700, 360×600, 740×360 et 1024×700 (le robot au hasard reste longtemps dans le ponton, la barque et le marché : normal). Une partie de 1re a fini le tutoriel, mais restait bloquée sur « Entre dans ta maison ! » : corrigé (flèche du bord).
+- Testé au doigt sur les ajouts de l'après-midi : Lumi sans lit (fenêtre, Montre-moi, marcher jusqu'au palais, Entrer, nid, OK, merci) en 390×700, 740×360, 640×360, 1024×700 ; choix de la prochaine île (partie Port + Lagon finis : cinq mondes qui brillent, bateau préparé, « Une autre île », il reste prêt, départ vers les Bois Clairs) ; Retourner un bâtiment déplacé (le marché tourne sur place) ; voyage vers le Lagon et les Bois Clairs.
+- Corrigé : voir les cinq cases du 27 déc. 18 h dans « Problèmes connus ». Les robots restaient tous bloqués à « Qui se cache là ? » (ils partaient au marché) : c'était la 2e consigne.
+- Vérifié : partie de visite (7 îles) et ancienne partie d'avant les terrains chargées, sauvées, rechargées sans rien perdre (22 bâtiments au Port, 60 dans les mondes, 40 Lumis) dans les quatre formats ; aucune erreur dans la console (seule la police Google est bloquée) ; 60 images par seconde ; aucune image nouvelle (rien à publier dans `art/`). Publié : `index.html` (version 1798393852-4629).
+- Prochaine séance : construction impossible (tout est fait, sauf K) → petites finitions sûres de la liste « joli », sans changer le jeu.
 
 ### 27 décembre 2026 (17 h) — les 30 places de l'offre sont comptées (demandé par l'auteur)
 - Table `offre` (30 places) et déclencheur `t_prendre_place` : une place est prise quand un compte parent est terminé (email confirmé, accord donné), dans l'ordre. Une place prise le reste, même si le compte est effacé. Les responsables du jeu n'en prennent pas.
