@@ -88,10 +88,36 @@ alter table public.admins enable row level security;
 revoke all on public.admins from anon,authenticated;
 create or replace function public.est_admin() returns boolean language sql stable security definer set search_path='' as $$
   select exists(select 1 from public.admins where id=(select auth.uid())) $$;
+-- offre de lancement : 30 places, prises dans l'ordre où les comptes parents sont terminés (email confirmé, accord donné).
+-- Une place prise le reste, même si le compte est effacé ; les responsables du jeu n'en prennent pas.
+create table if not exists public.offre(
+  place smallint primary key check (place between 1 and 30),
+  parent uuid unique references public.parents(id) on delete set null,
+  prise_le timestamptz not null default now());
+alter table public.offre enable row level security;
+revoke all on public.offre from anon,authenticated;
+grant select on public.offre to authenticated;
+drop policy if exists p_offre on public.offre;
+create policy p_offre on public.offre for select to authenticated using (parent=(select auth.uid()));
+create or replace function public.prendre_place() returns trigger language plpgsql security definer set search_path='' as $$
+declare n integer; begin
+  if exists(select 1 from public.admins where id=new.id) then return new; end if;
+  perform pg_advisory_xact_lock(hashtext('offre'));
+  select count(*) into n from public.offre;
+  if n<30 then insert into public.offre(place,parent) values(n+1,new.id) on conflict do nothing; end if;
+  return new; end $$;
+revoke all on function public.prendre_place() from public,anon,authenticated;
+drop trigger if exists t_prendre_place on public.parents;
+create trigger t_prendre_place after insert on public.parents for each row execute function public.prendre_place();
+-- lu par la page d'accueil, sans compte : un seul nombre, rien sur les familles
+create or replace function public.places_offre() returns integer language sql stable security definer set search_path='' as $$
+  select greatest(0,30-count(*))::int from public.offre $$;
+revoke all on function public.places_offre() from public;
+grant execute on function public.places_offre() to anon,authenticated;
 -- les prénoms ne sont pas transmis : seulement l'année et les chiffres
 create or replace function public.admin_inscrits() returns jsonb language plpgsql stable security definer set search_path='' as $$
 begin if not public.est_admin() then raise exception 'réservé au responsable'; end if;
-return coalesce((select jsonb_agg(jsonb_build_object('email',u.email,'cree',u.created_at,'confirme',u.email_confirmed_at is not null,'enfants',
+return coalesce((select jsonb_agg(jsonb_build_object('email',u.email,'cree',u.created_at,'confirme',u.email_confirmed_at is not null,'place',(select o.place from public.offre o where o.parent=u.id),'enfants',
   coalesce((select jsonb_agg(jsonb_build_object('id',e.id,'annee',e.annee,'dernier',(select max(j.jour) from public.jours j where j.enfant=e.id),
     'total',(select coalesce(sum(j.secondes),0) from public.jours j where j.enfant=e.id),
     's7',(select coalesce(sum(j.secondes),0) from public.jours j where j.enfant=e.id and j.jour>current_date-7),

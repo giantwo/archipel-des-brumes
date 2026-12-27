@@ -192,6 +192,12 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 27 décembre 2026 (17 h) — les 30 places de l'offre sont comptées (demandé par l'auteur)
+- Table `offre` (30 places) et déclencheur `t_prendre_place` : une place est prise quand un compte parent est terminé (email confirmé, accord donné), dans l'ordre. Une place prise le reste, même si le compte est effacé. Les responsables du jeu n'en prennent pas.
+- `places_offre()` rend le nombre de places restantes, sans compte : lu par `accueil.html`. Sans réponse de la base, aucun chiffre n'est affiché ; à zéro, la page dit que les places sont prises.
+- `parents.html` : le parent voit sa place et la date de fin ; « Tous les inscrits » montre le total et la place de chaque famille.
+- Toujours aucun paiement : rien ne se ferme après l'année offerte.
+
 ### 27 décembre 2026 (16 h 30) — murs et sol derrière les décos (signalé par l'auteur)
 - Les trois cadres du salon (`cadre_1..3`) sont redécoupés le long du dessin : glycines, fleurs, poutres et lanterne entières, devant les murs. Le mur monte jusque sous le toit et ne dépasse plus des piliers.
 - « Chut… Touche pour te réveiller » s'efface au réveil.

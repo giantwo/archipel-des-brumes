@@ -117,6 +117,7 @@ section{padding:56px 0;position:relative}
 /* prix */
 .soleil{background:var(--sun)}
 .offre .gros{font:800 clamp(4rem,17vw,7rem)/.9 var(--display);color:var(--brick);margin:0}
+.jauge{height:22px;border:3px solid var(--ink);border-radius:99px;background:var(--paper);overflow:hidden;margin-top:14px;max-width:420px}.jauge i{display:block;height:100%;background:var(--brick)}
 .barre{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin-bottom:14px;font-weight:800}
 .barre i{grid-column:1/-1;height:20px;border-radius:10px;background:var(--wood)}
 .barre i.nous{background:#3f8f1c}
@@ -160,7 +161,7 @@ footer p{margin:0 0 .5em}
     <p class="chapo">Chaque bonne réponse l'aide à rebâtir son village et à retrouver des créatures magiques, les Lumis.</p>
     <p class="q" id="q-an">Il ou elle est en quelle année ?</p>
     <div class="an" id="annees" role="group" aria-labelledby="q-an"></div>
-    <p style="margin:18px 0 0"><b>Première année offerte aux 30 premières familles.</b> Sans carte bancaire.</p>
+    <p style="margin:18px 0 0"><b class="promo">Première année offerte aux 30 premières familles.</b> <span class="reste"></span> Sans carte bancaire.</p>
   </div>
 </div></section>
 
@@ -242,10 +243,11 @@ footer p{margin:0 0 .5em}
 
 <section class="soleil offre"><div class="w deux">
   <div>
-    <h2>Sa première année est offerte</h2>
-    <p class="gros">0 €</p>
-    <p class="chapo" style="margin-top:14px">Pour les 30 premières familles, au lieu de 93 €. En échange, tu nous donnes ton avis une fois par mois, en 2 minutes. Le groupe WhatsApp est facultatif.</p>
-    <div class="cta" style="align-items:flex-start"><a class="btn vert" href="#inscription">Je prends une des 30 places</a><small>Sans carte bancaire. Tu arrêtes quand tu veux.</small></div>
+    <h2 id="o-titre">Sa première année est offerte</h2>
+    <p class="gros" id="o-prix">0 €</p>
+    <div id="o-places" hidden><div class="jauge"><i></i></div><p class="reste" style="font-weight:800;margin:8px 0 0"></p></div>
+    <p class="chapo" id="o-texte" style="margin-top:14px">Pour les 30 premières familles, au lieu de 93 €. En échange, tu nous donnes ton avis une fois par mois, en 2 minutes. Le groupe WhatsApp est facultatif.</p>
+    <div class="cta" style="align-items:flex-start"><a class="btn vert" href="#inscription" id="o-btn">Je prends une des 30 places</a><small>Sans carte bancaire. Tu arrêtes quand tu veux.</small></div>
     <img loading="lazy" src="accueil/groupe.webp" width="900" height="626" alt="Deux enfants et leurs Lumis" style="width:min(400px,100%);margin-top:22px">
   </div>
   <div class="panneau">
@@ -268,7 +270,7 @@ footer p{margin:0 0 .5em}
     <label>Ton adresse e-mail<input id="email" name="email" type="email" autocomplete="email" required placeholder="prenom@exemple.be"></label>
     <p id="erreur" class="erreur" role="alert"></p>
     <button class="btn vert" type="submit" id="envoi">Offrir l'aventure à mon enfant</button>
-    <p class="fin centre">Première année offerte aux 30 premières familles. Sans carte bancaire. <a href="confidentialite.html">Quelles données sont gardées ?</a></p>
+    <p class="fin centre"><span class="promo">Première année offerte aux 30 premières familles.</span> <span class="reste"></span> Sans carte bancaire. <a href="confidentialite.html">Quelles données sont gardées ?</a></p>
   </form>
 </div></section>
 
@@ -286,6 +288,7 @@ footer p{margin:0 0 .5em}
 
 <div class="pouce cache" id="pouce"><a class="btn" id="pouce-b" href="#inscription">Offrir l'aventure à mon enfant</a></div>
 
+<script src="compte/config.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -330,6 +333,18 @@ rail.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();v
 /* le bouton du bas : caché sur l'accueil et sur le formulaire */
 const vus=new Set(),oeil=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?vus.add(e.target):vus.delete(e.target);$('pouce').classList.toggle('cache',vus.size>0)},{threshold:.12});
 oeil.observe(document.querySelector('.hero'));oeil.observe($('inscription'));
+
+/* Places de l'offre : le vrai nombre, compté par la base. Sans réponse, la page n'affiche aucun chiffre. */
+const TOT=30,places=n=>{
+  if(!Number.isInteger(n)||n<0||n>TOT)return;
+  const t=n>1?'Il reste '+n+' places.':n?'Il reste 1 place.':'';
+  for(const e of document.querySelectorAll('.reste'))e.textContent=t;
+  if(n){$('o-places').hidden=false;document.querySelector('.jauge i').style.width=Math.round(100*(TOT-n)/TOT)+'%';$('o-btn').textContent=n>1?'Je prends une des '+n+' places':'Je prends la dernière place';return}
+  for(const e of document.querySelectorAll('.promo'))e.textContent='Les 30 places offertes sont prises.';
+  $('o-titre').textContent='Les 30 places offertes sont prises';$('o-prix').textContent='11,95 €';$('o-texte').textContent='Par mois, ou 93 € par an. Tu peux créer ton compte dès maintenant.';$('o-btn').textContent='Créer mon compte';
+};
+const C=window.COMPTE_CFG||{};
+if(C.url)fetch(C.url+'/rest/v1/rpc/places_offre',{method:'POST',headers:{apikey:C.cle,'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():null).then(places).catch(()=>{});
 
 /* Inscription : l'espace parents crée le vrai compte ; il reprend l'e-mail et l'année gardés ici. */
 $('form-inscription').addEventListener('submit',e=>{
