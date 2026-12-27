@@ -186,6 +186,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 27 décembre 2026 (15 h 30) — demandes de l'auteur : accompagner, tourner, une maison par île
+- Première fois qu'on a un bâtiment du Port : une fenêtre dit à quoi il sert, puis « Montre-moi ! » et la flèche (`LECB`, une fois ; les bâtiments déjà là sont passés).
+- Un Lumi sans lit : fenêtre « … n'a pas encore de lit », la caméra montre la maison, puis le Lumi dit merci. Il passe avant les autres leçons.
+- « Retourner » : le bâtiment tourne sur place (4 cases au plus). Vues de dos : le jeu les prend seul dès qu'elles existent (`port_<nom>_n<niveau>_dos`, `world_<monde>_<rôle>_n<niveau>_dos`).
+- Une maison par île : au Port le salon et les quatre premiers Lumis ; dans un monde, son refuge et ses Lumis. Le plan de la maison n'est plus proposé. Les rencontres d'un monde donnent des Lumis de ce monde.
+- La maison des mondes monte jusqu'au niveau 8, comme au Port (même dessin en attendant le kit).
+- En attente du nouveau kit : intérieurs vides en deux couches (les murs et le sol coupent les plantes), intérieur qui change à quatre étapes, niveaux 2 à 5 des mondes, vues de dos.
+
 ### 27 décembre 2026 (après-midi) — des terrains prévus pour grandir (demandé par l'auteur)
 - Choix de l'auteur : placement **libre**, grand espace réservé autour de chaque bâtiment, îles en cours **rangées automatiquement**, île de base plus grande qui **s'ouvre peu à peu** (brume).
 - `finF` / `finB` : place au sol et dessin au dernier niveau. La maison réserve 5 × 5 dès le départ et grandit au centre (`decT`), sans rien bouger. `NIVP` : règles de la plus confortable à la plus serrée ; `places(k)` prend la première qui laisse du choix. Ne pas remettre d'ancien contrôle de taille actuelle.
