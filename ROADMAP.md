@@ -83,7 +83,7 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (joli) Étoiles de niveau plus grandes quand on dézoome (26 déc.).
 - [ ] (à décider avec l'auteur) Quatre jeux d'arcade ont reçu de beaux décors mais ne sont plus jouables (récolte, pains sauteurs, cubes, livres), remplacés par des jeux pour apprendre. Ne pas les remettre sans son accord.
 - [x] (gênant) Trois boutons bleus à gauche : ils portent maintenant un nom (Lumis, Menu, Jeux). Le bouton Menu garde une icône de maison, à changer si une icône de menu arrive.
-- [ ] (joli) Création du personnage : 3 « Suite » puis « C'est parti » ; c'est rapide au doigt, mais un bouton « Jouer tout de suite » dès le premier onglet aiderait les petits.
+- [x] (joli) Création du personnage : bouton « Jouer tout de suite ▶ » dès l'onglet Tête (sous les couleurs ; en téléphone couché, sous le prénom). Fait le 27 déc. 9 h.
 - [x] (gênant) Création du personnage : couleurs de peau, pantalons et chaussures cachés sous les boutons sur petit téléphone ; en couché, cases énormes et onglet Ami écrasé. Corrigé le 27 déc. 0 h : tout tient sans défiler en 360×600, 390×700, 740×360 et 640×360 (tablette : 13 px de trop sur Habits, sans gêne).
 - [x] (à vérifier) Jeux d'arcade au doigt sur téléphone : vérifié le 26 déc. 15 h 30 (les six jeux, quatre formats). Bouton Sortir réduit dans la barre ; minuteur des fantômes et jauge des frites qui ne passent plus dessous ; fenêtres de paiement et de fin qui tiennent en mode couché.
 - [x] (gênant) Nuit des lapins : « Sortir » demande confirmation et n'abîme plus rien (26 déc. 16 h).
@@ -104,7 +104,10 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [ ] (joli) Téléphone couché très étroit (640×360) : consigne un peu plus petite (27 déc.), elle passe encore sur deux lignes ; les boutons de gauche restent sous la barre (tout est visible).
 - [x] (gênant en couché) Bulle de Basile : elle cachait une large bande au milieu de l'île. Plus petite en couché depuis le 27 déc. 0 h (68 px de haut au lieu de 86, portrait réduit).
 - [ ] (à vérifier) Jeux dans les mondes : ils ouvrent bien partout, mais leurs fonds sont ceux du Port (en attente de la question 1 à l'auteur).
-- [ ] (joli) Bouton flottant « Entrer » parfois posé sur la barre de construction ouverte (tablette).
+- [x] (joli) Bouton flottant « Entrer » parfois posé sur la barre de construction ouverte (tablette). Corrigé le 27 déc. 9 h : jamais plus bas que le haut de la barre (`actB`).
+- [x] (gênant) Tutoriel : après la pose de la maison, la caméra part montrer la brume ; un toucher sur Maïté ou le marché pendant ce vol ouvrait la maison. Corrigé le 27 déc. 9 h : un toucher pendant ce vol (`vol.z`) ramène la caméra, sans rien ouvrir ; et le but de la flèche (personnage, Lumi) passe avant un bâtiment dessiné devant lui (pas pour un bâtiment, sinon le palais prendrait les touchers des voisins).
+- [ ] (joli) Les couleurs de cheveux et de peau de la création font 36 px sur téléphone (moins que 44) ; elles restent faciles à toucher, à surveiller.
+- [ ] (joli) Un bâtiment caché derrière la jauge de brume (haut de l'écran) : le toucher ouvre l'explication de la brume. Le reste du bâtiment se touche normalement.
 - [ ] (joli) La barque : les couloirs n'ont pas d'indice qui brille à l'essai (la consigne « Touche le 5 ! » suffit, à surveiller).
 - [ ] (à décider avec l'auteur) Jouer depuis un bâtiment = 3 touchers (bâtiment, Jouer, Jouer avec le prix) ; l'écran du milieu montre le jeu et son prix.
 
@@ -173,6 +176,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 27 décembre 2026 (8 h 54) — séance TEST : tutoriel au doigt, ancienne partie, création du personnage
+- Toutes les étapes sont faites (K reste pour le 4 janv.) et les questions du 26 déc. 17 h 54 (1, 2 et 4) sont toujours sans réponse : séance TEST, sans nouveauté, sans reposer les questions.
+- Joué avec un robot qui ne touche que ce que le jeu montre (flèche `#fleche`, indice qui brille `.hint`/`.hl`, fenêtre, bouton flottant, but de `target()`), et qui essaie au hasard quand rien n'est montré : nouvelle partie en 1re, 2e, 3e, 4e et 6e, tutoriel entier jusqu'à la maison et aux premiers bâtiments, rechargements au milieu ; formats 390×700, 360×600, 740×360, 640×360 (création) et 1024×700. Partie de visite (7 îles) et la même sans ses champs récents (`le`, `qa`, `ag`, `br`, `sac`, `urb`, `mat`…) : chargées sans perte dans quatre formats, bâtiment touché, Jouer, jeu, Sortir, rechargement.
+- Trouvé et corrigé (voir « Problèmes connus ») : la maison qui s'ouvrait à la place de Maïté ou du marché pendant le vol de la caméra (gênant, plusieurs fois par partie dans le robot), bouton « Jouer tout de suite » à la création, bouton flottant sur la barre.
+- Vérifié : aucune erreur dans la console (seule la police Google est bloquée dans le bac à sable) ; aucune image nouvelle (rien à publier dans `art/`). Rien touché dans `compte/`, `parents.html`, `confidentialite.html` ; les changements de l'auteur poussés pendant la séance (partie minutée, inscrits) ont été repris avant de publier.
+- Outil de test (pour les prochaines séances) : le robot est simple à refaire, voir ci-dessus ; attention, `.sc` est aussi la classe de l'écran entier de la création.
+- Prochaine séance : construction impossible (tout est fait) → TEST des mondes (voyage, zones, monument) au doigt en couché, ou petites finitions « joli ».
 
 ### 27 décembre 2026 (9 h 30) — demande de l'auteur : voir tous les inscrits
 - `parents.html` : bouton « Tous les inscrits » pour le seul compte inscrit dans la table `admins` (non modifiable depuis le site). Emails, année, temps et résultats ; les prénoms ne sont pas transmis. Droit vérifié par la base, testé avec un autre compte et sans compte.
