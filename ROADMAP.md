@@ -131,7 +131,8 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (gênant) Tutoriel, « Qui se cache là ? » : le bouton Jouer apparaissait avec Basile « Touche Jouer pour gagner des trésors ! » et brillait ; deux consignes, et l'enfant (le robot aussi) partait au marché. Corrigé le 27 déc. 18 h : Jouer n'arrive qu'à la fin du tutoriel (`NAVQ.bJeu`), avec sa présentation, en même temps que « Gagne des trésors ! Touche Jouer. ».
 - [x] (joli) Ponton (6e, couché) et marché (couché) : « 0,05 m », « 100 m », « 1 € » débordaient des planches et des pièces courtes. Corrigé : texte réduit jusqu'à 11 px, puis sans l'unité (`fitT`) ; la largeur ne change pas.
 - [ ] (joli) Déplacer un bâtiment sur téléphone : la caméra recule beaucoup (zoom 0,31), le bâtiment déplacé est petit. Voulu (zones jaunes visibles), à surveiller.
-- [ ] (joli) Préparer le bateau : rien ne brille pour dire quoi toucher (quatre cases au choix) ; « Un cadeau ✓ » a sa coche sur la même ligne.
+- [x] (joli) Préparer le bateau : rien ne brillait pour dire quoi toucher ; « Un cadeau ✓ » avait sa coche sur la même ligne. Corrigé le 27 déc. 21 h : la première chose qu'on peut payer brille (sinon la première qui manque) ; une case faite est crème avec une grande coche verte (avant : grise, comme interdite) ; en téléphone couché, cases moins hautes, « Plus tard » n'est plus coupé en bas.
+- [x] (gênant) Lettres, phrases, filets : sortir d'un jeu puis en rouvrir un dans les 8 secondes faisait briller une **mauvaise** réponse (l'aide de l'ancien écran tombait sur le nouveau) ; l'enfant touchait ce qui brille et entendait « Pas celui-là ». Corrigé le 27 déc. 21 h : l'aide ne vise que son propre écran.
 - [ ] (joli) Toucher la brume ne fait pas marcher le héros (Basile dit « Construis pour chasser la brume ! »). Depuis le 27 déc. 18 h, la flèche du bord suffit pour aller au but.
 
 ## Plan des étapes
@@ -199,6 +200,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 27 décembre 2026 (20 h 54) — séance TEST : aides qui brillent au mauvais endroit, préparation du bateau
+- Dernière entrée programmée = TEST (17 h 54) mais toutes les étapes sont faites sauf K (4 janv.) et la consigne du 27 déc. 12 h 30 interdit les nouveautés : séance TEST et finitions « joli ». Questions 1, 2 et 4 du 26 déc. toujours sans réponse : pas reposées.
+- Joué avec un robot qui touche ce que le jeu montre (flèche, indice qui brille **et qui n'est pas caché**, fenêtre, but de `target()`), sinon au hasard : 12 nouvelles parties de la 1re à la 6e en 390×700, 360×600, 740×360 et 1024×700, rechargées à la fin. Partie de visite : lit de Kartié, carte, voyage vers le Lagon, Atelier (Jouer, Améliorer, prix), préparation du bateau.
+- Trouvé et corrigé : aide fausse dans les lettres, les phrases et les filets (gênant), préparation du bateau (voir « Problèmes connus », 27 déc. 21 h).
+- Vérifié : partie de visite (7 îles : 22 bâtiments au Port, 60 dans les mondes, 40 Lumis, 133 décorations) chargée, sauvée, rechargée sans rien perdre dans les quatre formats ; aucune erreur dans la console (seule la police Google est bloquée) ; aucune image nouvelle (rien à publier dans `art/`). La séance « Les îles grandissent » publiée pendant ce test a été reprise : mes changements sont passés par-dessus et retestés ensemble. Publié : `index.html` (version 1798403570-a56a).
+- Remarqué, pas changé : en couché, un bouton flottant vert « Jouer » près d'un bâtiment et le gros Jouer du bas en même temps (la flèche montre le bon) ; « On joue où ? » toujours sur fond uni.
+- Prochaine séance : construction impossible (tout est fait, sauf K) → brancher les prochains lots d'images de l'auteur s'ils arrivent, sinon finitions « joli ».
 
 ### 27 décembre 2026 (21 h) — kits « Les îles grandissent » de l'auteur (lot 1 intérieurs, lot 2 Lagon et Glaces)
 - **Limite de la version Claude : 512 fichiers, 511 utilisés.** Les images sont donc rangées en planches (atlas) : une entrée d'`art/index.json` = `f` (la planche) + `c` (le rectangle). Le chargeur `aim` découpe déjà selon `c`. Prochains lots : **une planche par monde**, jamais une image par fichier.
