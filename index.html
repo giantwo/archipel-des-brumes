@@ -1131,7 +1131,7 @@ function canBuild(k,x,y){const b0=BAT[k],b={w:rot?b0.h:b0.w,h:rot?b0.w:b0.h},inn
  for(let j=y-1;j<y+b.h+2;j++)for(let i=x-1;i<x+b.w+2;i++)if(M[j]?.[i]&&M[j][i]!='w'&&fogAt(i,j)>=0)return 4;
  const r=reach(inn);let front=0;if(rot){for(let j=y;j<y+b.h;j++)if(r.seen.has((x+b.w)+','+j))front=1}else for(let i=x;i<x+b.w;i++)if(r.seen.has(i+','+(y+b.h)))front=1;return front&&allOk(inn,r)?1:2}
 /* propose tout de suite une bonne place, près du héros */
-const suggest=k=>{let best=null,bd=99;const RD=routeD();for(let y=0;y<H;y++)for(let x=0;x<W;x++){const pf=porte({k,x,y,r:rot}),dr=RD[pf+'']??30,d=Math.hypot(x+BAT[k].w/2-G.px,y+BAT[k].h/2-G.py+1.5)*.45+dr*1.2+(G.bat.some(o=>x<o.x+BAT[o.k].w+3&&y<o.y+BAT[o.k].h+3&&x+BAT[k].w+3>o.x&&y+BAT[k].h+3>o.y)?9:0)+(G.bat.some(o=>x<o.x+BAT[o.k].w+2&&y<o.y+BAT[o.k].h+2&&x+BAT[k].w+2>o.x&&y+BAT[k].h+2>o.y)?9:0)+caches({k,x,y,r:rot})*12;if(d<bd&&canBuild(k,x,y)==1){bd=d;best=[x,y]}}return best};
+const suggest=k=>{let best=null,bd=99;const RD=routeD();for(let y=0;y<H;y++)for(let x=0;x<W;x++){const pf=porte({k,x,y,r:rot}),dr=RD[pf+'']??30,d=Math.hypot(x+BAT[k].w/2-G.px,y+BAT[k].h/2-G.py+1.5)*.45+dr*1.2+(G.bat.some(o=>x<o.x+BAT[o.k].w+3&&y<o.y+BAT[o.k].h+3&&x+BAT[k].w+3>o.x&&y+BAT[k].h+3>o.y)?9:0)+(G.bat.some(o=>x<o.x+BAT[o.k].w+2&&y<o.y+BAT[o.k].h+2&&x+BAT[k].w+2>o.x&&y+BAT[k].h+2>o.y)?9:0)+caches({k,x,y,r:rot},.15)*12;if(d<bd&&canBuild(k,x,y)==1){bd=d;best=[x,y]}}return best};
 function place(x,y){
  if(isB()){const b=BAT[tool-100];gh=[x-(b.w>2?1:0),y-(b.h>1?1:0)];beep(440);conf();return}
  const r=canPut(x,y);
@@ -1142,7 +1142,7 @@ function place(x,y){
   c.forEach((n,i)=>G.res[i]-=n);G.nc=(G.nc||0)+1;G.deco.push({k:tool,x,y});beep(523,784)}
  restat();paintGround();hud();save()}
 const note2=t=>{$('gSub').textContent=t;$('gSub').hidden=false};
-function conf(){const on=isB()&&mode=='play';$('conf').hidden=!on;$('cards').parentNode.classList.toggle('slim',on);if(!on)return;const r=gh?canBuild(tool-100,...gh):0;$('cOk').disabled=r!=1;$('cNo').hidden=G.m<2&&!moving;$('cOk').textContent=moving?'Poser':'Construire';note2(r==1?(moving?'':'Ça coûte '+costT(BAT[tool-100].cost)+'. ')+(TEL.matches?'Fais-le glisser.':'Fais-le glisser, ou touche l’herbe pour changer de place.'):r==2?'Ça bloque le passage.':r==4?'Trop près de la brume.':'Pas de place ici.')}
+function conf(){const on=isB()&&mode=='play';$('conf').hidden=!on;$('cards').parentNode.classList.toggle('slim',on);if(!on)return;const r=gh?canBuild(tool-100,...gh):0;$('cOk').disabled=r!=1;$('cNo').hidden=G.m<2&&!moving;$('cOk').textContent=moving?'Poser':'Construire';note2(r==1?(moving?'':'Ça coûte '+costT(BAT[tool-100].cost)+'. ')+(caches({k:tool-100,x:gh[0],y:gh[1],r:rot})?'Attention, on le verra mal ici.':TEL.matches?'Fais-le glisser.':'Fais-le glisser, ou touche l’herbe pour changer de place.'):r==2?'Ça bloque le passage.':r==4?'Trop près de la brume.':'Pas de place ici.')}
 $('cOk').onclick=()=>{if(!gh)return;const k=tool-100,[x,y]=gh;if(has(k)&&!moving)return setTool(null);if(canBuild(k,x,y)!=1)return nope();
  if(moving){const b=G.bat.find(b=>b.k==k);b.x=x;b.y=y;b.r=rot;b.dos=rdos;setTool(null);restat();relier(b);settle();beep(523,784);save();return}
  if(nb()>=3)plan(k,()=>finish(k,x,y));else finish(k,x,y)};
@@ -2098,13 +2098,23 @@ function miroirs(essai){const a=G.an,n=a<3?5:6,NV=5,TP=(a<3?[90,170]:[75,150]).m
 /* ---------- réglages : l'espace des adultes ---------- */
 /* espacer les bâtiments trop collés : chacun bouge le moins possible, et on peut revenir en arrière */
 const ecartB=(a,b)=>{const t=o=>{const B=BAT[o.k];return[o.r?B.h:B.w,o.r?B.w:B.h]},[aw,ah]=t(a),[bw,bh]=t(b);return Math.max(a.x-b.x-bw,b.x-a.x-aw,a.y-b.y-bh,b.y-a.y-ah)};
-const caches=b=>{const o=G.bat.find(o=>!o.k);return o?cacheP(b,o.x,o.y,BAT[0].w):0},colles=()=>G.bat.filter((b,i)=>caches(b)||G.bat.some((o,j)=>j<i&&ecartB(b,o)<2)).length;
-function espacer(){const avant=JSON.stringify([G.bat,G.deco]);let n=0;const hx=G.px,hy=G.py;G.px=G.py=-9;
- for(const b of [...G.bat].sort((a,c)=>c.k-a.k)){if(!b.k||!caches(b)&&!G.bat.some(o=>o!==b&&ecartB(b,o)<2))continue;G.bat=G.bat.filter(o=>o!==b);restat();rot=b.r||0;let best=null,bd=1e9;
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const d=Math.hypot(x-b.x,y-b.y);if(d>=bd)continue;const c={k:b.k,x,y,r:b.r};if(caches(c)||G.bat.some(o=>ecartB(c,o)<2)||canBuild(b.k,x,y)!=1)continue;bd=d;best=[x,y]}
+/* silhouette réelle d'un dessin sur 16 × 16 cases (tant que l'image n'est pas chargée : une forme moyenne) */
+const SILH={},SILM=Array.from({length:256},(_,i)=>Math.abs(i%16-7.5)<16*(.45+.5*Math.min(1,(i>>4)/16*1.5))/2?1:0),silh=key=>{if(SILH[key])return SILH[key];const im=IM[key];if(!im||!(im.naturalWidth||im.width))return SILM;try{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,64,64);const d=g.getImageData(0,0,64,64).data,m=new Array(256).fill(0);for(let i=0;i<4096;i++)if(d[i*4+3]>120)m[(i>>8)*16+((i&63)>>2)]+=1/16;if(!m.some(v=>v))return SILM;return SILH[key]=m}catch(e){return SILH[key]=SILM}};
+/* place d'un bâtiment à l'écran, avec la vraie taille de son dessin ; t = côté du palais à essayer */
+const boxB=(b,t)=>{const B=BAT[b.k],w=t||(b.r?B.h:B.w),h=t||(b.r?B.w:B.h),key=imgB(b.k),M=KM[key],q=t?Math.min(t*96*(ILE?1:MTP[0])/M.w,700/M.w,690/M.h):taiB(b.k,key,nivB(b.k)),c=I(b.x+w/2,b.y+h/2),y=I(b.x+w,b.y+h)[1]+4;return{x:c[0],y,w:M.w*q,h:M.h*q,s:b.x+w/2+b.y+h/2,m:silh(key)}};
+/* part de a cachée par o quand o est devant */
+const cacheF=(a,o)=>{if(a.s>=o.s||Math.abs(a.x-o.x)>(a.w+o.w)/2||a.y<o.y-o.h||o.y<a.y-a.h)return 0;let n=0,c=0;for(let i=0;i<256;i++){const v=a.m[i];if(!v)continue;n+=v;const u=((a.x+((i%16+.5)/16-.5)*a.w-o.x)/o.w+.5)*16|0,r=(1-(o.y-a.y+a.h*(1-((i>>4)+.5)/16))/o.h)*16;if(r>=0&&r<16&&u>=0&&u<16)c+=v*o.m[(r|0)*16+u]}return n?c/n:0};
+const CMAX=.3,caches=(b,m=CMAX)=>{if(b.k>19)return 0;const a=boxB(b);return G.bat.some(o=>{if(o.k==b.k||o.k>19)return 0;const c=boxB(o);return cacheF(a,c)>m||cacheF(c,a)>m})?1:0},cachesL=()=>G.bat.filter(b=>{if(b.k>19)return 0;const a=boxB(b);return G.bat.some(o=>o!==b&&o.k<20&&cacheF(a,boxB(o))>CMAX)});
+const colles=()=>G.bat.filter((b,i)=>caches(b)||G.bat.some((o,j)=>j<i&&ecartB(b,o)<2)).length;
+function espacer(seuls){const LC=seuls&&new Set(cachesL()),avant=JSON.stringify([G.bat,G.deco]);let n=0;const[QX,QY]=quai(),hx=G.px,hy=G.py;G.px=G.py=-9;/* pas devant le bateau */
+ for(const b of [...G.bat].sort((a,c)=>c.k-a.k)){if(!b.k||(LC?!LC.has(b):!caches(b)&&!G.bat.some(o=>o!==b&&ecartB(b,o)<2)))continue;G.bat=G.bat.filter(o=>o!==b);restat();rot=b.r||0;let best=null,bd=1e9;
+  /* d'abord une place où tout se voit bien, sinon une place acceptable */
+  for(const m of [.12,CMAX])if(!best)for(let y=0;y<H;y++)for(let x=0;x<W;x++){const d=Math.hypot(x-b.x,y-b.y);if(d>=bd)continue;const c={k:b.k,x,y,r:b.r};if(Math.hypot(x-QX,y-QY)<6&&(x!=b.x||y!=b.y)||G.bat.some(o=>ecartB(c,o)<(LC?1:2))||caches(c,m)||canBuild(b.k,x,y)!=1)continue;bd=d;best=[x,y]}
   if(best){[b.x,b.y]=best;n++}G.bat.push(b);restat()}
- G.px=hx;G.py=hy;rot=0;for(const b of G.bat)relier(b);if(!free(Math.floor(hx),Math.floor(hy))){const[x,y]=quai();G.px=x+.5;G.py=y+.5}sync();restat();paintGround();path=[];trail=[];pan=[0,0];hud();save();const reste=colles();
+ G.px=hx;G.py=hy;rot=0;for(const b of G.bat)relier(b);if(!free(Math.floor(hx),Math.floor(hy))){const[x,y]=quai();G.px=x+.5;G.py=y+.5}sync();restat();paintGround();path=[];trail=[];pan=[0,0];hud();save();const reste=LC?cachesL().length:colles();
  boite(n?'C’est fait !':'Pas assez de place',null,[n?n+' bâtiment'+(n>1?'s ont':' a')+' bougé.':'Agrandis l’île pour avoir plus de place.',...(n&&reste?['Il manque de la place pour le reste : agrandis l’île.']:[])],[['C’est bien',null,'vert'],...(n?[['Remettre comme avant',()=>{[G.bat,G.deco]=JSON.parse(avant);restat();paintGround();const[x,y]=quai();G.px=x+.5;G.py=y+.5;sync();hud();save()}]]:[])])}
+/* un bâtiment caché par un plus grand : Basile propose de le déplacer, une fois par situation ; l'enfant décide */
+setInterval(()=>{if(!calme()||LEC||G.bat.length<2)return;const L=cachesL().filter(b=>b.k);if(!L.length)return;const cle=L.map(b=>b.k+':'+b.x+','+b.y).join();if(G.cvu===cle)return;G.cvu=cle;save();const n=laD(L[0].k),un=L.length<2;speak(un?'On ne voit plus bien '+n+'. On change sa place ?':'Des bâtiments sont cachés. On change leur place ?');boite('C’est caché !',vueBat(L[0].k),[un?n[0].toUpperCase()+n.slice(1)+' est derrière un grand bâtiment.':L.length+' bâtiments sont derrière un grand bâtiment.'],[[un?'Changer sa place':'Changer leur place',()=>espacer(1),'vert'],['Laisser comme ça',null]])},3000);
 let adulte=0;
 const espace=()=>{const d=$('adu');if(!d)return;if(!adulte){const x=R(12,19),y=R(6,9);d.innerHTML=`<p>Pour entrer, calcule ${x} × ${y}.</p><div class="row" style="justify-content:flex-start"><input id="adI" inputmode="numeric" aria-label="Résultat" size="5"><button id="adO">Valider</button></div>`;$('adO').onclick=()=>{if(+$('adI').value==x*y){adulte=1;espace()}else{nope();$('adI').value=''}};$('adI').onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')$('adO').click()};return}
  d.innerHTML='<p>Essais gratuits. Ils ne changent pas la partie.</p>';const r=document.createElement('div');r.className='row';r.style.justifyContent='flex-start';const b=(t,f)=>{const e=document.createElement('button');e.textContent=t;e.onclick=()=>{leave();f()};r.append(e)};b('La nuit des lapins',()=>regleNuit(1));for(const k of Object.keys(JEU).map(Number))b(JEU[k].n,()=>borne(k,1));d.append(r);d.append(parents());if(pret()){const q=document.createElement('p');q.textContent='Dans la vraie partie :';const r2=r.cloneNode(false);const n=document.createElement('button');n.textContent='Faire tomber la nuit';n.onclick=()=>{leave();aube=0;G.nd=G.nd||0;G.nt=G.nd+DUREE-6000};r2.append(n);d.append(q,r2)}};
@@ -2638,9 +2648,9 @@ function agrandir(z){lecFini('terre');G.ext=[...(G.ext||[]),z];surIle();restat()
 const TPA=[2,2,2,3,3,4,4,5,5];
 /* où poser la maison agrandie : au plus près d'où elle est ; null s'il n'y a pas de place */
 /* un bâtiment est caché s'il est juste derrière le palais (taille t, posé en x,y) */
-const cacheP=(b,x,y,t)=>{if(t<4||!b.k)return 0;const B=BAT[b.k],w=b.r?B.h:B.w,h=b.r?B.w:B.h,p=I(b.x+w/2,b.y+h/2),q=I(x+t/2,y+t/2);return Math.abs(p[0]-q[0])<t*34&&p[1]<q[1]&&p[1]>q[1]-t*66?1:0};
+const cacheP2=(b,x,y,t)=>{if(!b.k||b.k>19)return 0;const a=boxB(b),o=boxB({k:0,x,y,r:0},t);return Math.max(cacheF(a,o),cacheF(o,a))*2.5};
 function placePalais(b,t){const B0=[b.x,b.y];moving=OB.find(o=>o.t=='bat'&&o.k==0);let best=null,bd=1e9;
- for(let y=1;y<H-t-1;y++)for(let x=1;x<W-t-1;x++){const d=Math.hypot(x+t/2-b.x-BAT[0].w/2,y+t/2-b.y-BAT[0].w/2)+G.bat.reduce((a,o)=>a+cacheP(o,x,y,t),0)*8;if(d>=bd)continue;let ok=1;
+ for(let y=1;y<H-t-1;y++)for(let x=1;x<W-t-1;x++){const d=Math.hypot(x+t/2-b.x-BAT[0].w/2,y+t/2-b.y-BAT[0].w/2)+G.bat.reduce((a,o)=>a+cacheP2(o,x,y,t),0)*8;if(d>=bd)continue;let ok=1;
   for(let j=y-1;ok&&j<=y+t;j++)for(let i=x-1;i<=x+t;i++){const o=S[i+','+j],dans=i>=x&&j>=y&&i<x+t&&j<y+t;if(dans?(!['g','s'].includes(M[j]?.[i])||fogAt(i,j)>=0||NB.has(i+','+j)||o&&o!==moving):o&&o.t=='bat'&&o!==moving){ok=0;break}}
   if(!ok)continue;const inn=(i,j)=>i>=x&&j>=y&&i<x+t&&j<y+t,q=quai(),r=reach(inn,...q);if(inn(...q))continue;let f=0;for(let i=x;i<x+t;i++)if(r.seen.has(b.r?(x+t)+','+(i-x+y):i+','+(y+t)))f=1;if(f&&allOk(inn,r)){bd=d;best=[x,y]}}
  moving=null;return best}

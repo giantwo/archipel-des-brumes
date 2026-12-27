@@ -177,6 +177,8 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+27 déc., 13 h : **bâtiments cachés**. Le jeu mesure avec la vraie forme des dessins si un bâtiment en cache un autre (plus de 30 %). Si oui, une fenêtre propose « Changer sa place » ou « Laisser comme ça », une seule fois par bâtiment caché ; rien ne bouge sans l'accord de l'enfant et on peut revenir en arrière. Les places proposées pour construire évitent aussi ce cas.
+
 ### 27 décembre 2026 (12 h 30) — vérification complète, et consigne de l'auteur
 - **Consigne de l'auteur : « on va juste améliorer, mais pas modifier le jeu ».** Les séances programmées corrigent les défauts, la lisibilité, la fluidité et les textes. Pas de nouveau contenu, de nouvelle règle ni de changement d'aspect sans son accord.
 - Vérifié : tous les jeux pour les six années, les six mondes, cinq tailles d'écran, quatre parties au hasard (900 actions), anciennes sauvegardes, comptes. Aucune erreur. Sur la vraie base : temps, réponses et partie bien enregistrés.
