@@ -2756,8 +2756,10 @@ TALK.arbre=o=>{if(!boisOK()||!o.hit)return;const p=I(o.x+.5,o.y+.5);if(stA(o)<3)
  G.co=G.co||{};G.co[o.x+','+o.y]=eduN();lecFini('arbre');G.res[0]+=3;fxA('anim_feuilles',p[0],p[1]-40,170,1000);fxA('anim_poussiere',p[0],p[1],120,800);pop.push([[p[0],p[1]-70],'+3',tick]);BR.hache();hud();save();if(!G.coV){G.coV=1;say('Basile',['+3 bois ! L’arbre va repousser.'])}};
 /* du blé au pain : moulin, puis boulangerie, puis marché ; un toucher à chaque fois. G.pr.s = étape */
 const PRK=[-1,6,4,1],PRI=[0,'prod_sac_farine','prod_pain','r2'],prOK=()=>!G.ile&&G.m>=8&&has(6)&&has(4)&&has(1)&&(G.prV||nb()>=8&&connu('arbre'));
-setInterval(()=>{if(mode!='play'||REAL||!prOK())return;if(!G.pr)G.pr={s:0,n:eduN()};if(!OB.some(o=>o.t=='champ')){if(!G.vpT){G.vpT=1;restat()}else if(!G.pr.s&&eduN()-G.pr.n>=2){G.pr.s=1;save()}}},1000);
+setInterval(()=>{if(mode!='play'||REAL||!prOK())return;if(!G.pr)G.pr={s:0,n:eduN()};if(vifK&&!OB.some(o=>o.t=='champ')&&!G.pr.s&&eduN()-G.pr.n>=2){G.pr.s=1;save()}},1000);
 const prPret=k=>prOK()&&!casse(k)&&!!G.pr?.s&&PRK[G.pr.s]==k;
+/* au lancement et à chaque nouveauté, le champ et le kiosque prennent leur place */
+let vifK='';setInterval(()=>{if(mode!='play'||REAL||tool!=null)return;const k=[G.ile||0,prOK(),!G.ile&&NAVQ.bVoy()&&voyageOK(),nb()].join();if(k!=vifK){restat();vifK=k}},1000);
 TALK.champ=o=>{const q=I(o.x+.5,o.y+.5);if(champM()){G.pr.s=1;beep(523,659,784);fxA('anim_feuilles',q[0],q[1]-20,170,1000);say('Basile',G.prV?['Du blé ! Porte-le au moulin.']:['Du beau blé doré !','Porte-le au moulin !']);hud();return save()}beep(330);say('Basile',G.pr?.s?['Le blé est coupé.','Suis la bulle !']:['Le blé pousse…','Joue pour apprendre : il va mûrir !'])};
 TALK.kiosk=()=>{beep(523,659);voyage()};
 /* le potager : pommes, carottes, citrouilles, une récolte tous les trois jeux pour apprendre */
