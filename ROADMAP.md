@@ -177,6 +177,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 27 décembre 2026 (après-midi) — des terrains prévus pour grandir (demandé par l'auteur)
+- Choix de l'auteur : placement **libre**, grand espace réservé autour de chaque bâtiment, îles en cours **rangées automatiquement**, île de base plus grande qui **s'ouvre peu à peu** (brume).
+- `finF` / `finB` : place au sol et dessin au dernier niveau. La maison réserve 5 × 5 dès le départ et grandit au centre (`decT`), sans rien bouger. `NIVP` : règles de la plus confortable à la plus serrée ; `places(k)` prend la première qui laisse du choix. Ne pas remettre d'ancien contrôle de taille actuelle.
+- `canB0` : terrain possible (les arbres et les chemins s'effacent) ; `canBuild` ajoute 5 = trop près, 6 = l'un cacherait l'autre.
+- Grille 59 × 41, île de base `WI` × `HI` = 45 × 26, ponton toujours en (14,19). Brumes, cachettes, agrandissements, grotte et bouées déplacés.
+- Pose : zones possibles en jaune, terrains pris en pointillé, terrain clôturé sous le bâtiment, voisins de devant transparents, caméra qui recule.
+- Vieilles parties : `rangeUneFois()` une fois par île (`G.trn`), copie dans `brumes3…-avant-terrains-<île>`.
+
 27 déc., 13 h : **bâtiments cachés**. Le jeu mesure avec la vraie forme des dessins si un bâtiment en cache un autre (plus de 30 %). Si oui, une fenêtre propose « Changer sa place » ou « Laisser comme ça », une seule fois par bâtiment caché ; rien ne bouge sans l'accord de l'enfant et on peut revenir en arrière. Les places proposées pour construire évitent aussi ce cas.
 
 ### 27 décembre 2026 (12 h 30) — vérification complète, et consigne de l'auteur
