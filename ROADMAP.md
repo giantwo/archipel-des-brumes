@@ -177,6 +177,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 27 décembre 2026 (10 h) — construction : interface simple pour les 6-7 ans et Port v3
+- Demande de l'auteur : interface intuitive qui s'ouvre petit à petit, Port proche des maquettes, sans rien retirer au jeu ni refaire le moteur.
+- **Interface** : en haut « Mon île », les trésors, les réglages ; en bas `#nav` : Construire, Jouer, Voyager. Chaque bouton arrive à son moment (`NAVQ`, `navM`, `G.bv` = déjà présentés). Un trésor s'affiche quand on en a gagné. Plus de menu au démarrage. Choix de 3, puis 5, puis tous les bâtiments ; décorations par paliers.
+- **Emplacement « + »** (`PLOT`) : quand un bâtiment peut être payé, sa place apparaît sur l'île ; la toucher ouvre la pose. Une seule bulle marteau (`amB`) remplace les flèches vertes. Étoiles de niveau visibles seulement près du bâtiment.
+- **Port** : kit v3 de l'auteur dans `art/port3/` (74 images, affinées à partir des originaux). Un dessin par niveau pour maison, marché, boulangerie, école, moulin, bibliothèque, phare. Friterie et beffroi : ancien kit, toits passés au bleu. Allées en dalles, rochers, cascades, quai, bateaux. Cinq décorations de plus.
+- Pas dans le kit : friterie, beffroi, niveaux du potager, les dix bâtiments du grand port, les autres mondes.
+- Tests à adapter : il n'y a plus de `#menu` au démarrage ; `#bCar` est caché (album dans Mon île).
+
 ### 27 décembre 2026 (8 h 54) — séance TEST : tutoriel au doigt, ancienne partie, création du personnage
 - Toutes les étapes sont faites (K reste pour le 4 janv.) et les questions du 26 déc. 17 h 54 (1, 2 et 4) sont toujours sans réponse : séance TEST, sans nouveauté, sans reposer les questions.
 - Joué avec un robot qui ne touche que ce que le jeu montre (flèche `#fleche`, indice qui brille `.hint`/`.hl`, fenêtre, bouton flottant, but de `target()`), et qui essaie au hasard quand rien n'est montré : nouvelle partie en 1re, 2e, 3e, 4e et 6e, tutoriel entier jusqu'à la maison et aux premiers bâtiments, rechargements au milieu ; formats 390×700, 360×600, 740×360, 640×360 (création) et 1024×700. Partie de visite (7 îles) et la même sans ses champs récents (`le`, `qa`, `ag`, `br`, `sac`, `urb`, `mat`…) : chargées sans perte dans quatre formats, bâtiment touché, Jouer, jeu, Sortir, rechargement.
