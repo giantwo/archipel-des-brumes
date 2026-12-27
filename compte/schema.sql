@@ -79,3 +79,28 @@ create or replace function public.effacer_compte() returns void language plpgsql
 begin if auth.uid() is null then raise exception 'non connecté'; end if; delete from auth.users where id=auth.uid(); end $$;
 revoke all on function public.ajouter(uuid,uuid,jsonb),public.sauver(uuid,integer,jsonb),public.effacer_compte() from public,anon;
 grant execute on function public.ajouter(uuid,uuid,jsonb),public.sauver(uuid,integer,jsonb),public.effacer_compte() to authenticated;
+
+
+-- responsables du jeu : liste fermée, invisible et non modifiable depuis le site.
+-- Ajouter un responsable, depuis Supabase seulement : insert into public.admins select id from auth.users where email='…';
+create table if not exists public.admins(id uuid primary key references auth.users(id) on delete cascade);
+alter table public.admins enable row level security;
+revoke all on public.admins from anon,authenticated;
+create or replace function public.est_admin() returns boolean language sql stable security definer set search_path='' as $$
+  select exists(select 1 from public.admins where id=(select auth.uid())) $$;
+-- les prénoms ne sont pas transmis : seulement l'année et les chiffres
+create or replace function public.admin_inscrits() returns jsonb language plpgsql stable security definer set search_path='' as $$
+begin if not public.est_admin() then raise exception 'réservé au responsable'; end if;
+return coalesce((select jsonb_agg(jsonb_build_object('email',u.email,'cree',u.created_at,'confirme',u.email_confirmed_at is not null,'enfants',
+  coalesce((select jsonb_agg(jsonb_build_object('id',e.id,'annee',e.annee,'dernier',(select max(j.jour) from public.jours j where j.enfant=e.id),
+    'total',(select coalesce(sum(j.secondes),0) from public.jours j where j.enfant=e.id),
+    's7',(select coalesce(sum(j.secondes),0) from public.jours j where j.enfant=e.id and j.jour>current_date-7),
+    'e7',(select coalesce(sum(r.essais),0) from public.resultats r where r.enfant=e.id and r.jour>current_date-7),
+    'r7',(select coalesce(sum(r.reussis),0) from public.resultats r where r.enfant=e.id and r.jour>current_date-7)) order by e.cree_le)
+    from public.enfants e where e.parent=u.id),'[]')) order by u.created_at desc) from auth.users u),'[]'); end $$;
+create or replace function public.admin_suivi(p_enfant uuid,p_depuis date) returns jsonb language plpgsql stable security definer set search_path='' as $$
+begin if not public.est_admin() then raise exception 'réservé au responsable'; end if;
+return jsonb_build_object('jours',coalesce((select jsonb_agg(jsonb_build_object('jour',jour,'secondes',secondes)) from public.jours where enfant=p_enfant and jour>=p_depuis),'[]'),
+  'resultats',coalesce((select jsonb_agg(jsonb_build_object('jour',jour,'notion',notion,'annee',annee,'essais',essais,'reussis',reussis)) from public.resultats where enfant=p_enfant and jour>=p_depuis),'[]')); end $$;
+revoke all on function public.est_admin(),public.admin_inscrits(),public.admin_suivi(uuid,date) from public,anon;
+grant execute on function public.est_admin(),public.admin_inscrits(),public.admin_suivi(uuid,date) to authenticated;

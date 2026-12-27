@@ -174,6 +174,10 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 27 décembre 2026 (9 h 30) — demande de l'auteur : voir tous les inscrits
+- `parents.html` : bouton « Tous les inscrits » pour le seul compte inscrit dans la table `admins` (non modifiable depuis le site). Emails, année, temps et résultats ; les prénoms ne sont pas transmis. Droit vérifié par la base, testé avec un autre compte et sans compte.
+- Accord du parent et `confidentialite.html` mis à jour en conséquence.
+
 ### 27 décembre 2026 (9 h 15) — demande de l'auteur : lancer une partie minutée depuis l'espace parents
 - « Jouer » demande la durée (10 à 60 min ou sans minuteur), puis `index.html?jouer` ouvre l'île directement, sans titre ni menu, là où l'enfant s'était arrêté.
 - La durée est dans `lumis-seance-<id>` et passe avant la limite du jour. Annonces à 5 et 1 minute ; la fin attend l'épreuve en cours, deux minutes au plus. Recharger la page ne la contourne pas.
