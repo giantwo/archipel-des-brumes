@@ -195,6 +195,11 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 ### 27 décembre 2026 (16 h 30) — murs et sol derrière les décos (signalé par l'auteur)
 - Les trois cadres du salon (`cadre_1..3`) sont redécoupés le long du dessin : glycines, fleurs, poutres et lanterne entières, devant les murs. Le mur monte jusque sous le toit et ne dépasse plus des piliers.
 - « Chut… Touche pour te réveiller » s'efface au réveil.
+### 27 décembre 2026 (16 h 30) — page d'accueil pour les parents (demandé par l'auteur)
+- `accueil.html` (images dans `accueil/`) : présentation, essai de trois questions par année, captures, prix, inscription. Site GitHub Pages seulement : **ne pas la publier dans la version Claude** (limite de 512 fichiers).
+- `index.html` reste le jeu. Un petit script après `compte/config.js` envoie vers `accueil.html` les visiteurs jamais venus (aucune clé `brumes3`, `lumis-` ou `sb-`). Sans effet avec `?jouer`, `?jeu`, `?compte`, dans `demo.html`, sur localhost (ajouter `?accueil` pour tester) et dans la version Claude (config vide).
+- L'e-mail et l'année donnés sur l'accueil passent par `localStorage.inscription` et préremplissent `parents.html?neuf` puis le premier enfant.
+- À faire par l'auteur : la limite des 30 familles et les prix sont annoncés, mais rien ne les applique encore.
 
 ### 27 décembre 2026 (16 h) — l'enfant choisit sa prochaine île (demandé par l'auteur)
 - Quand toutes les îles ouvertes sont finies (`choixOK`), les mondes pas encore ouverts brillent tous sur la carte : l'enfant touche celui qu'il veut. Une seule île en cours à la fois.
