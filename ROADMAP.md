@@ -177,6 +177,12 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 27 décembre 2026 (11 h) — demande de l'auteur : l'intérieur des maisons avec ses dessins
+- Les six refuges sont les pièces peintes du kit maison (`art/pieces/piece_*.webp`, avant réduites à des vignettes) ; les Lumis dorment sur les quatre coussins (`COU`, `coussins`). Les anciens objets sont replacés une fois (`range`, `ch.p3`), remboursés s'ils ne tiennent plus. La cabane des refuges devient une balle.
+- Salon : 7 × 7 cases, murs et sol toujours au choix, sous un cadre tiré du kit (`cadre_1` niveaux 1-2, `cadre_2` niveaux 3-4, `cadre_3` à partir du niveau 5).
+- Originaux du kit maison absents de l'espace de travail : images agrandies depuis les vignettes de 360 px.
+- La version publiée dans Claude est limitée à 512 fichiers (506 utilisés).
+
 ### 27 décembre 2026 (10 h) — construction : interface simple pour les 6-7 ans et Port v3
 - Demande de l'auteur : interface intuitive qui s'ouvre petit à petit, Port proche des maquettes, sans rien retirer au jeu ni refaire le moteur.
 - **Interface** : en haut « Mon île », les trésors, les réglages ; en bas `#nav` : Construire, Jouer, Voyager. Chaque bouton arrive à son moment (`NAVQ`, `navM`, `G.bv` = déjà présentés). Un trésor s'affiche quand on en a gagné. Plus de menu au démarrage. Choix de 3, puis 5, puis tous les bâtiments ; décorations par paliers.
