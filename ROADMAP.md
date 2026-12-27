@@ -174,6 +174,11 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 27 décembre 2026 (9 h 15) — demande de l'auteur : lancer une partie minutée depuis l'espace parents
+- « Jouer » demande la durée (10 à 60 min ou sans minuteur), puis `index.html?jouer` ouvre l'île directement, sans titre ni menu, là où l'enfant s'était arrêté.
+- La durée est dans `lumis-seance-<id>` et passe avant la limite du jour. Annonces à 5 et 1 minute ; la fin attend l'épreuve en cours, deux minutes au plus. Recharger la page ne la contourne pas.
+- Corrigé : le temps passé dans la maison et les jeux d'arcade n'était pas compté dans le suivi.
+
 ### 27 décembre 2026 (9 h) — demande de l'auteur : un compte est obligatoire pour jouer
 - Le titre propose « Créer un compte » et « Se connecter », puis « Qui joue ? » avec les enfants du compte. Sans enfant choisi, `start()` refuse (`COMPTE_VERROU`).
 - Exceptions : `demo.html`, et **localhost** pour les tests (ajouter `?compte` pour voir l'accueil des comptes).
