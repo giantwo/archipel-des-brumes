@@ -146,6 +146,8 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [ ] (joli) Une leçon (« Nouveau ! ») peut s'ouvrir par-dessus l'écran d'une maison si elle a été décidée juste avant d'entrer (vu une fois en test, en ouvrant un refuge par le code). Fenêtre normale, sans blocage.
 - [ ] (joli) Téléphone couché 740×360 : la « flèche du bord » qui montre la maison se dessine presque au milieu de l'écran (peu de hauteur entre la consigne et les boutons) ; elle montre la bonne direction et se touche.
 - [ ] (joli) Potager, « 9 tomates et encore 9 » : chaque groupe passe à la ligne (8 + 1) sur tablette ; lisible.
+- [ ] (joli) En couché, le héros est vers le haut de l'écran : un bâtiment juste derrière lui passe sous la consigne et son toucher prend la consigne (vu avec la scierie). Même cas que plus haut.
+- [x] (gênant, en ligne seulement) Bulles du potager (pommes, carottes, citrouille), blé porté et bulle du champ : leurs images n'étaient pas en ligne (limite de 512 fichiers). Corrigé le 28 déc. 21 h : rangées avec les planches dans la planche `art/ressources/prod_sac_farine.webp` (agrandie, la farine garde sa place). Restent hors ligne : les éléments des quatre jeux d'arcade retirés.
 - [ ] (joli) En arrivant dans un monde fini, un visiteur peut arriver tout de suite : « Un Lumi est arrivé » en même temps que « Une nouvelle île t'attend ! ».
 
 
@@ -170,10 +172,11 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] Missions du jour : récompense « +3 » sur fond crème (avant : bouton gris), coffre « +5 » avec les trois icônes (28 déc. 15 h).
 - [x] Fantômes : la flèche fait le geste, elle glisse de la lanterne jusqu'au fantôme (28 déc. 15 h).
 3. Faire comprendre que construire fait avancer :
-- [ ] Progression visible de l'île et des niveaux ; suggestions de construction au bon moment ; « + » de la brume qui explique et ouvre la construction ; écran « il te manque » clair avec le bon jeu (cas de l'école).
+- [x] Progression visible de l'île et des niveaux ; suggestions de construction au bon moment ; « + » de la brume qui explique et ouvre la construction ; écran « il te manque » clair avec le bon jeu (cas de l'école). Fait le 28 déc. 21 h : pastille verte « 4/10 » sur Mon île (`.pg`, cachée pendant le tutoriel et quand l'île est finie, aussi dans les mondes ; « N bâtiments sur 10 » aussi dans le menu des mondes) ; « Il te manque » : **un seul gros bouton vert** (ce qui manque le plus), les autres ressources en petits boutons-icônes (`autre ga2`), « Touche le bouton vert ! », « Plus tard » remplacé par ✕ sur téléphone. Suggestions : le « + » (`PLOT`) et les habitants (`conseil`) suffisent.
 - [x] Habitants : un toucher = l'habitant s'arrête et dit la chose utile à faire maintenant (`conseil` : Lumi à installer, « + », ce qui manque et quel jeu, bâtiment à améliorer, bateau). Toucher la brume ouvre la construction (28 déc. 17 h 30).
 - [x] Phare seulement au bord de l'eau (Port : 2 cases au plus de l'eau, dans `canB0` ; un phare déjà posé ne bouge pas). 28 déc. 17 h 45.
 4. Ressources :
+- [x] Chaîne du bois (28 déc. 21 h, `G.pl`, `plOK`, `plK`, `plPret`, `plPrend`, leçon `planches`) : au Port, avec scierie et marché, une fois tous les deux jeux pour apprendre et si l'on a 3 bois : bulle de planches sur la scierie (−3 bois) → le héros porte les planches → atelier (s'il existe : petit voilier `h_voilier_miniature`) → marché : pièces (planches 3 + niveau scierie ; voilier 4 + niveaux scierie et atelier). Les habitants le disent. Ce qu'on porte a un halo clair au-dessus de la tête.
 - [~] Trop de bois gratuit (fait le 28 déc. 17 h 45 : 2 coupes par jeu pour apprendre, 4 d'avance au plus, plus de coupe au-delà de 40 bois, hache cachée quand on ne peut pas couper ; `coupes`, `BOISMAX`, `G.ct`. Reste : bois éparpillé après le tutoriel, coquillages et pièces, chaîne du bois) (72 bois, 3 coquillages, 2 pièces) : limiter les coupes, repousse plus lente, plafond ; plus de bois éparpillé après le tutoriel ; source limitée pour coquillages et pièces ; chaîne arbre → scierie → atelier → marché (comme blé → moulin → boulangerie).
 5. Plus tard : vélo sur les grandes îles (gagné en construisant, rapide sur les chemins).
 
@@ -242,6 +245,13 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 28 décembre 2026 (20 h 54) — construction : « construire fait avancer » et chaîne du bois
+- Dernière entrée = TEST (17 h 54) : séance de construction, suite des retours du bêta-test dans l'ordre (point 3, puis point 4).
+- Fait : pastille « 4/10 » sur Mon île ; « Il te manque » avec un seul gros bouton vert ; chaîne du bois scierie → atelier → marché (source de pièces limitée, un tour tous les deux jeux) avec sa leçon et le conseil des habitants (détails dans les cases cochées).
+- Images : la version Claude est pleine (512 fichiers). `ico_planche`, `bois_pile_planches`, `prod_gerbe_ble`, `prod_panier_pommes`, `prod_caisse_carottes`, `prod_citrouille` (réduites à 200 px de haut) sont ajoutées à droite de `prod_sac_farine.webp` ; `index.json` et `index.js` pointent dessus (`c`). Les fichiers d'origine restent dans le dépôt. Pour d'autres images : même méthode.
+- Testé : chaîne complète au doigt (scierie, atelier, marché) en 390×700, 360×600, 740×360, 1024×700 ; leçon « Nouveau ! » ; « Il te manque » dans quatre formats ; pastille et menu ; bulles servies par la planche (fichiers séparés retirés dans la copie de test) ; partie de visite (7 îles, 22 bâtiments au Port, niveaux, 40 Lumis, 133 décorations) rechargée identique avec `G.pl` ; nouvelle partie jusqu'au tutoriel ; aucune erreur dans la console. Publié : `index.html`, `art/index.js`, `art/index.json`, `art/ressources/prod_sac_farine.webp` (version 1798488703-1622).
+- Reste : « Trop de bois » (coquillages déjà limités ; le bois éparpillé est réglé), vélo plus tard, puis K. Prochaine séance : TEST.
 
 ### 28 décembre 2026 (17 h 54) — séance TEST : partie neuve, partie de visite, maison
 - Dernière entrée programmée = construction (14 h 54) : séance TEST. Pendant ce test, une autre séance (17 h à 18 h 15) a poussé la partie « Clarté » : mes propres essais sur les mêmes points (une suggestion à la fois, lits, qui parle) ont été **abandonnés** au profit des siens ; je suis reparti de sa version (780ef1c) et je n'y ai ajouté que ce qui manquait à la case « Maison ».
