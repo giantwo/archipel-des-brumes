@@ -143,6 +143,9 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (gênant) Dans un monde, le voilier du ponton (13,21) cachait la moitié d'un bâtiment posé juste derrière (champignon des Bois Clairs dans la partie de visite) : toucher le milieu du bâtiment ouvrait la carte, surtout quand le but était le bateau. Corrigé le 28 déc. midi : le voilier ne prend que les touchers sur sa coque (70 px au-dessus de son pied) quand un bâtiment est touché derrière lui.
 - [x] (gênant) Lumi sans lit : après « Montre-moi ! », la fenêtre de la maison s'ouvrait sans rien montrer. Corrigé le 28 déc. midi : la flèche montre « Entrer » (`lA`).
 - [ ] (joli) Marché en téléphone couché : si l'enfant met beaucoup de petites pièces dans la barre, leurs textes se serrent (« 1 50 c »). Rien de faux, juste peu lisible.
+- [ ] (joli) Une leçon (« Nouveau ! ») peut s'ouvrir par-dessus l'écran d'une maison si elle a été décidée juste avant d'entrer (vu une fois en test, en ouvrant un refuge par le code). Fenêtre normale, sans blocage.
+- [ ] (joli) Téléphone couché 740×360 : la « flèche du bord » qui montre la maison se dessine presque au milieu de l'écran (peu de hauteur entre la consigne et les boutons) ; elle montre la bonne direction et se touche.
+- [ ] (joli) Potager, « 9 tomates et encore 9 » : chaque groupe passe à la ligne (8 + 1) sur tablette ; lisible.
 - [ ] (joli) En arrivant dans un monde fini, un visiteur peut arriver tout de suite : « Un Lumi est arrivé » en même temps que « Une nouvelle île t'attend ! ».
 
 
@@ -161,7 +164,7 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 2. Clarté :
 - [x] Une seule suggestion à la fois (ex. « agrandir l'île » et « construire une maison » ensemble).
 - [x] Lits des Lumis : « … cherche un lit » laisse croire qu'il faut acheter un nid par Lumi ; montrer la place libre, rien à acheter s'il y en a une.
-- [ ] Maison : bouton principal selon ce qu'il y a à faire (installer, nourrir, coffre, sinon « Retour à l'île ») ; « Décorer » en secondaire ; sortir aussi en touchant la porte ; perspective des meubles (lit) différente des murs (à mesurer, peut-être à refaire dans l'art kit).
+- [x] Maison : bouton principal selon ce qu'il y a à faire (installer, nourrir, coffre, sinon « Retour à l'île ») ; « Décorer » en secondaire ; sortir aussi en touchant la porte. Fait le 28 déc. 18 h (`rS` + `prin` : « Nourrir », « Donner à boire », « Jouer avec eux » dans les refuges, « Ouvrir le coffre » une fois par jour, sinon « Retour à l'île » ; libellé sur une ligne ; porte à gauche **et** marche du coin avant du kit). Reste : perspective des meubles (lit) différente des murs (à mesurer, peut-être à refaire dans l'art kit).
 - [x] Phrases « Viens me voir là-bas » : qui parle (portrait, nom) et où (caméra + flèche).
 - [x] Premier Lumi : apparaître dans un endroit dégagé, facile à toucher.
 - [x] Missions du jour : récompense « +3 » sur fond crème (avant : bouton gris), coffre « +5 » avec les trois icônes (28 déc. 15 h).
@@ -239,6 +242,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 28 décembre 2026 (17 h 54) — séance TEST : partie neuve, partie de visite, maison
+- Dernière entrée programmée = construction (14 h 54) : séance TEST. Pendant ce test, une autre séance (17 h à 18 h 15) a poussé la partie « Clarté » : mes propres essais sur les mêmes points (une suggestion à la fois, lits, qui parle) ont été **abandonnés** au profit des siens ; je suis reparti de sa version (780ef1c) et je n'y ai ajouté que ce qui manquait à la case « Maison ».
+- Robot refait (bloc-notes) : flèche `#fleche`, fenêtre (bouton vert surtout), indice, flèche du bord seulement sur l'île (`flB` reste vrai pendant un jeu : à ne pas toucher alors), but de `target()`, Sortir de temps en temps, sinon au hasard ; rechargement au milieu ; option partie de visite.
+- Joué : 14 nouvelles parties (1re à 6e) en 390×700, 360×600, 740×360, 1024×700, et 12 parcours de la partie de visite (7 îles) : rechargées sans rien perdre (bâtiments par île, niveaux, Lumis, 133 décorations), aucune erreur dans la console. Le robot va jusqu'au voyage dans les mondes.
+- Vérifié au doigt sur la version finale : Kartié → Montre-moi → Entrer → nid → OK → « Retour à l'île » ; coffre (+9) ; refuge du Lagon (« Donner à boire » → besoin rempli) ; porte (coin avant) qui ramène sur l'île ; quatre formats.
+- Ajouté (case Maison) : bouton principal selon ce qu'il y a à faire, marche du coin avant = sortir, « Retour à l'île » sur une ligne en 360-390 px. Publié : `index.html` (version 1798480134-2d12). Aucune image nouvelle.
+- Reste (ordre de l'auteur) : « construire fait avancer » (progression visible, écran « il te manque »), puis ressources (pièces, chaîne du bois). Prochaine séance : construction.
 
 ### 28 décembre 2026 (17 h) — demande de l'auteur : partie « Clarté » des retours du bêta-test
 - Une seule suggestion à la fois : pas d'emplacement « + » pendant une leçon, pas de nouvelle leçon tant que le « + » attend (`PLOT`, `LEC`).
