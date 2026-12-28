@@ -140,7 +140,9 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [ ] (joli) En couché, la consigne du haut (deux lignes) cache le haut du bâtiment qui est juste au-dessus du héros : le toucher à cet endroit ne l'ouvre pas (le reste du bâtiment marche).
 - [ ] (joli) Refuges des mondes : derrière la pièce, le fond est celui du Port (même remarque que les jeux des mondes).
 - [x] (gênant) Partie chargée avec un Lumi sans lit : un visiteur arrivait avant la fenêtre « … n'a pas encore de lit » (Basile « Va vite le chercher ! » sous la consigne « Entre dans ta maison »). Corrigé le 28 déc. 9 h : pas de visiteur tant que cette fenêtre n'a pas été montrée (`visiteur`).
-- [ ] (joli) Dans un monde, le voilier du ponton (13,21) peut cacher la moitié d'un bâtiment posé juste derrière (atelier des Bois Clairs dans la partie de visite) : toucher le bas ouvre la carte, le toit ouvre le bâtiment. « Changer sa place » ne compte que les bâtiments, pas le voilier.
+- [x] (gênant) Dans un monde, le voilier du ponton (13,21) cachait la moitié d'un bâtiment posé juste derrière (champignon des Bois Clairs dans la partie de visite) : toucher le milieu du bâtiment ouvrait la carte, surtout quand le but était le bateau. Corrigé le 28 déc. midi : le voilier ne prend que les touchers sur sa coque (70 px au-dessus de son pied) quand un bâtiment est touché derrière lui.
+- [x] (gênant) Lumi sans lit : après « Montre-moi ! », la fenêtre de la maison s'ouvrait sans rien montrer. Corrigé le 28 déc. midi : la flèche montre « Entrer » (`lA`).
+- [ ] (joli) Marché en téléphone couché : si l'enfant met beaucoup de petites pièces dans la barre, leurs textes se serrent (« 1 50 c »). Rien de faux, juste peu lisible.
 - [ ] (joli) En arrivant dans un monde fini, un visiteur peut arriver tout de suite : « Un Lumi est arrivé » en même temps que « Une nouvelle île t'attend ! ».
 
 ## Plan des étapes
@@ -208,6 +210,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 28 décembre 2026 (11 h 54) — séance TEST : lit des Lumis, voilier devant un bâtiment, partie de visite
+- Dernière séance programmée = TEST (8 h 54), mais les entrées suivantes sont des constructions de l'auteur (comptes, tunnel, polices) : séance TEST. Toutes les étapes sont faites sauf K (4 janv.) ; consigne du 27 déc. 12 h 30 respectée (corriger, pas de nouveauté). Questions 1, 2 et 4 du 26 déc. toujours sans réponse : pas reposées. Aucune image nouvelle dans `art/`.
+- Vérifié d'abord : `index.html` en ligne = celui du dépôt ; `polices.css` en ligne, polices bien chargées (Baloo 2, Nunito) sans Google. La version Claude reste à 512 fichiers.
+- Joué avec le robot (flèche, indice, fenêtre, flèche du bord, but de `target()`, sinon au hasard) : 8 nouvelles parties de la 1re à la 6e en 390×700, 360×600, 740×360 et 1024×700, rechargées deux fois en route (après « Continuer ») et à la fin : rien de perdu, aucune erreur. Partie de visite (7 îles) jouée au hasard en 390×700, 360×600, 740×360 et 1024×700 : rechargée identique.
+- Parcours au doigt dans les quatre formats : fenêtre du lit de Kartié → Montre-moi → marche → Entrer → nid → merci ; leçon « Coupe un arbre » ; Voyager → Bois Clairs ; un bâtiment du monde ; Friterie (Jouer, payer, jouer, Sortir) ; rechargement : les 7 îles, niveaux, Lumis et île courante gardés.
+- Corrigé : voilier qui prenait les touchers du bâtiment derrière lui (gênant), flèche sur « Entrer » pour le lit (gênant). Noté : pièces serrées au marché en couché (joli). Publié : `index.html` (version 1798456694-e00b).
+- Prochaine séance : construction impossible (tout est fait, sauf K) → brancher les prochains lots d'images s'ils arrivent, sinon finitions « joli » sûres.
 
 ### 28 décembre 2026 (12 h 30) — demande de l'auteur : aucune porte vers le jeu sans compte
 - `index.html` (sur le site) : sans session de parent (`sb-…-auth-token`), on arrive **toujours** sur `accueil.html`, même avec une ancienne partie sur l'appareil ; l'ancien passe-droit `?jeu` est retiré (seul `?compte` reste, pour les essais). L'ancienne partie n'est pas perdue : elle est proposée à l'étape 3 de l'inscription.
