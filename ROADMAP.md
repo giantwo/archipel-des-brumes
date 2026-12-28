@@ -148,6 +148,10 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [ ] (joli) Potager, « 9 tomates et encore 9 » : chaque groupe passe à la ligne (8 + 1) sur tablette ; lisible.
 - [ ] (joli) En couché, le héros est vers le haut de l'écran : un bâtiment juste derrière lui passe sous la consigne et son toucher prend la consigne (vu avec la scierie). Même cas que plus haut.
 - [x] (gênant, en ligne seulement) Bulles du potager (pommes, carottes, citrouille), blé porté et bulle du champ : leurs images n'étaient pas en ligne (limite de 512 fichiers). Corrigé le 28 déc. 21 h : rangées avec les planches dans la planche `art/ressources/prod_sac_farine.webp` (agrandie, la farine garde sa place). Restent hors ligne : les éléments des quatre jeux d'arcade retirés.
+- [x] (bloquant en couché) Tutoriel, « Qui se cache là ? » : en 740×360 et 640×360, la flèche du bord se dessinait sur le marché ; la toucher ouvrait le marché au lieu d'aller au Lumi (les robots restaient bloqués à chaque fois). Corrigé le 29 déc. 0 h : la flèche du bord passe avant tout ce qui est dessous.
+- [x] (gênant) Leçon « Coupe un arbre » proposée avec 40 bois ou plus (ou sans coupe disponible) : l'enfant touchait l'arbre et Basile disait « réserve pleine », la flèche restait. Corrigé le 29 déc. 0 h : la leçon attend qu'on puisse vraiment couper.
+- [ ] (joli) Maison, nid du Lumi : la flèche au-dessus de « OK » cache le compteur de bois.
+- [ ] (joli) La bulle de Basile (en bas, quelques secondes) peut couvrir un bâtiment : le toucher à cet endroit ne l'ouvre pas.
 - [ ] (joli) En arrivant dans un monde fini, un visiteur peut arriver tout de suite : « Un Lumi est arrivé » en même temps que « Une nouvelle île t'attend ! ».
 
 
@@ -177,7 +181,7 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] Phare seulement au bord de l'eau (Port : 2 cases au plus de l'eau, dans `canB0` ; un phare déjà posé ne bouge pas). 28 déc. 17 h 45.
 4. Ressources :
 - [x] Chaîne du bois (28 déc. 21 h, `G.pl`, `plOK`, `plK`, `plPret`, `plPrend`, leçon `planches`) : au Port, avec scierie et marché, une fois tous les deux jeux pour apprendre et si l'on a 3 bois : bulle de planches sur la scierie (−3 bois) → le héros porte les planches → atelier (s'il existe : petit voilier `h_voilier_miniature`) → marché : pièces (planches 3 + niveau scierie ; voilier 4 + niveaux scierie et atelier). Les habitants le disent. Ce qu'on porte a un halo clair au-dessus de la tête.
-- [~] Trop de bois gratuit (fait le 28 déc. 17 h 45 : 2 coupes par jeu pour apprendre, 4 d'avance au plus, plus de coupe au-delà de 40 bois, hache cachée quand on ne peut pas couper ; `coupes`, `BOISMAX`, `G.ct`. Reste : bois éparpillé après le tutoriel, coquillages et pièces, chaîne du bois) (72 bois, 3 coquillages, 2 pièces) : limiter les coupes, repousse plus lente, plafond ; plus de bois éparpillé après le tutoriel ; source limitée pour coquillages et pièces ; chaîne arbre → scierie → atelier → marché (comme blé → moulin → boulangerie).
+- [x] Trop de bois gratuit (tout fait au 28 déc. 21 h ; fait le 28 déc. 17 h 45 : 2 coupes par jeu pour apprendre, 4 d'avance au plus, plus de coupe au-delà de 40 bois, hache cachée quand on ne peut pas couper ; `coupes`, `BOISMAX`, `G.ct`. Reste : bois éparpillé après le tutoriel, coquillages et pièces, chaîne du bois) (72 bois, 3 coquillages, 2 pièces) : limiter les coupes, repousse plus lente, plafond ; plus de bois éparpillé après le tutoriel ; source limitée pour coquillages et pièces ; chaîne arbre → scierie → atelier → marché (comme blé → moulin → boulangerie).
 5. Plus tard : vélo sur les grandes îles (gagné en construisant, rapide sur les chemins).
 
 ## Plan des étapes
@@ -245,6 +249,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 29 décembre 2026 (0 h) — séance TEST : tutoriel en couché, chaîne du bois, « Il te manque »
+- Dernière entrée = construction (20 h 54) : séance TEST. Toutes les étapes sont faites sauf K (4 janv.) ; les retours du bêta-test sont tous traités, sauf le vélo (« plus tard »).
+- Robot refait (bloc-notes : `robot.py`, `lib.py` avec `swipe` par CDP et `montre`, `settle`). 9 nouvelles parties de la 1re à la 6e en 390×700, 360×600, 740×360, 640×360 et 1024×700, rechargées au milieu, aucune erreur dans la console.
+- Trouvé et corrigé : (bloquant en couché) la flèche du bord tombait sur le marché pendant « Qui se cache là ? » : 0 partie sur 3 finissait le tutoriel en couché, **5 sur 5 après correction** ; (gênant) leçon « Coupe un arbre » impossible avec 40 bois ou plus.
+- Vérifié au doigt : partie de visite (Kartié → Montre-moi → Entrer → nid → OK → Retour à l'île) ; chaîne du bois scierie → atelier → marché (+8 pièces) en 390×700, 740×360, 1024×700 ; « Il te manque » (un seul bouton vert → jeu → Sortir) en 390×700 et 740×360 ; pastille « 3/10 » ; carte et voyage vers le Lagon et les Glaces ; partie de visite rechargée sans rien perdre (7 îles, 22 bâtiments au Port, 40 Lumis, 133 décorations, `G.pl`).
+- Publié : `index.html` (version 1798500228-44e8). Aucune image nouvelle.
+- Questions sur la suite envoyées à l'auteur (vélo, chaînes dans les mondes, priorité des prochains jours, test sur vrai téléphone) : **attendre ses réponses, ne pas les reposer**. Prochaine séance : construction impossible (tout est fait sauf K et le vélo, en attente) → finitions « joli » sûres ou TEST.
 
 ### 28 décembre 2026 (20 h 54) — construction : « construire fait avancer » et chaîne du bois
 - Dernière entrée = TEST (17 h 54) : séance de construction, suite des retours du bêta-test dans l'ordre (point 3, puis point 4).
