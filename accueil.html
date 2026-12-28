@@ -145,6 +145,21 @@ footer p{margin:0 0 .5em}
 .pouce.cache{transform:translateY(110%);visibility:hidden}
 @media(min-width:820px){.pouce{display:none}body{padding-bottom:0}}
 @media(max-width:819px){.haut .btn{display:none}.haut .w{min-height:50px}html{scroll-padding-top:64px}}
+
+/* téléphone : l'année à choisir dès le premier écran, l'essai tient sur un écran */
+@media(max-width:560px){
+ .haut .w{min-height:50px;padding:0 14px}.haut .haut-offre{display:none!important}.haut b{font-size:1.08rem}
+ .haut .lien{border:2px solid #fff9;border-radius:12px;padding:7px 12px;font-size:.95rem;text-decoration:none;white-space:nowrap}
+ .hero .w{padding-top:8px;padding-bottom:22px}.hero .logo{width:142px}.hero .gosses{width:min(270px,74%);margin:-4px 0 -4px}
+ .hero h1{font-size:1.55rem;margin-bottom:.3em}.hero .chapo{font-size:.98rem;margin-bottom:.6em;line-height:1.4}
+ .hero .q{font-size:1.15rem;margin-bottom:10px}.an{gap:8px}.an button{min-height:56px;font-size:1.3rem;border-radius:14px}
+ .hero .panneau>p:last-child{font-size:.9rem;margin-top:12px!important;line-height:1.35}
+ .essai{padding:18px 0 26px}.essai h2{font-size:1.45rem;margin-bottom:.2em}.essai .chapo{font-size:.95rem;margin-bottom:.4em}
+ .jeu{gap:8px}.scene{display:flex;align-items:center;justify-content:center;gap:10px}.scene img{width:96px;margin:0}.niv{margin:0;font-size:.95rem;padding:6px 14px}
+ .essai .panneau{padding:14px 16px}.quest{font-size:1.2rem;margin:2px 0 10px}.rep{gap:9px}.rep button{min-height:50px;font-size:1.15rem}.dit{margin-top:8px}
+ section{padding:40px 0}.port .gosses{display:none}.port .chapo{font-size:1rem}
+ .port .fb{font-size:.92rem}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -261,7 +276,7 @@ footer p{margin:0 0 .5em}
 </div></section>
 
 <section class="port" id="inscription" aria-labelledby="titre-form"><div class="w">
-  <div class="centre clair"><h2 id="titre-form">Son île l'attend</h2><p class="chapo">Ton e-mail, un mot de passe, et tu ajoutes ton enfant.</p><p class="chapo"><a href="https://www.facebook.com/groups/29662419270104944" target="_blank" rel="noopener">Tu as déjà rejoint le groupe Facebook ? Continue ici.</a></p></div>
+  <div class="centre clair"><h2 id="titre-form">Son île l'attend</h2><p class="chapo">Ton e-mail, un mot de passe, et tu ajoutes ton enfant.</p><p class="chapo fb"><a style="color:#fff" href="https://www.facebook.com/groups/29662419270104944" target="_blank" rel="noopener">Tu viens du groupe Facebook ? Inscris-toi ici aussi.</a></p></div>
   <img class="gosses" loading="lazy" src="accueil/enfants.webp" width="1000" height="388" alt="">
   <form id="form-inscription" class="panneau" novalidate>
     <label>Mon enfant est en
@@ -330,9 +345,9 @@ rail.addEventListener('scroll',()=>{$('pos').textContent=(ici()+1)+' / '+vues.le
 $('prec').onclick=()=>va(ici()-1);$('suiv').onclick=()=>va(ici()+1);
 rail.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();va(ici()+1)}if(e.key=='ArrowLeft'){e.preventDefault();va(ici()-1)}});
 
-/* le bouton du bas : caché sur l'accueil et sur le formulaire */
+/* le bouton du bas : caché sur l'accueil, pendant l'essai et sur le formulaire */
 const vus=new Set(),oeil=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?vus.add(e.target):vus.delete(e.target);$('pouce').classList.toggle('cache',vus.size>0)},{threshold:.12});
-oeil.observe(document.querySelector('.hero'));oeil.observe($('inscription'));
+oeil.observe(document.querySelector('.hero'));oeil.observe($('inscription'));oeil.observe($('essai'));
 
 /* Places de l'offre : le vrai nombre, compté par la base. Sans réponse, la page n'affiche aucun chiffre. */
 const TOT=30,places=n=>{

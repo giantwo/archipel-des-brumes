@@ -1850,7 +1850,7 @@ function jeu(i,back){CB=null;HOTE=i;const m=()=>{ret=back||null;[ponton,barque,m
 
 function creator(then){const m={...ME0,...(G.me||{})};let co=G.comp||0,tb=0,joy=0,run=1;const first=!G.me;
  screen('',0,`<div class="cr"><div class="sc"><canvas id="pv" width="520" height="600" aria-label="Ton personnage"></canvas><input id="nom" maxlength="12" autocomplete="off" aria-label="Ton prénom" placeholder="Ton prénom"></div><div class="pn"><div class="tb" id="tbs"></div><div class="op" id="op"></div><div class="row"><button id="alea">Au hasard</button><button id="ok" class="vert"></button></div></div></div>`,'sc');
- $('in').querySelector('header').hidden=true;$('nom').value=m.n;$('nom').oninput=e=>{m.n=e.target.value.trim()};
+ $('in').querySelector('header').hidden=true;if(first&&!m.n&&window.ENFANT?.prenom)m.n=ENFANT.prenom.slice(0,12);$('nom').value=m.n;$('nom').oninput=e=>{m.n=e.target.value.trim()};
  const T=first?['Tête','Habits','Extras','Ami']:['Tête','Habits','Extras'];
  const c=$('pv').getContext('2d');const anim=()=>{if(!run||!$('pv'))return;const t=performance.now();c.clearRect(0,0,520,600);el(c,260,574,tb==3?235:150,20,'#5d9e3c',LN,5);el(c,260,568,tb==3?235:150,20,'#8fd158',LN,5);c.save();c.translate(tb==3?215:260,572);const j=joy>t?Math.abs(Math.sin((joy-t)/90))*26:0;c.translate(0,-j);c.scale(2.15,2.15*(1+Math.sin(t/420)*.008));doll(c,m,{joy:joy>t,smile:1,blink:t%3400<130});c.restore();if(tb==3){const L=IM['L'+co],M=KM['L'+co],s=1.15;c.drawImage(L,375-M.w*s/2,570-M.h*s-Math.abs(Math.sin(t/300))*12,M.w*s,M.h*s)}requestAnimationFrame(anim)};
  const set=f=>()=>{f();joy=performance.now()+650;beep(523,659);ren()};

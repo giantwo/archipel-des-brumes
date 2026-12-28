@@ -209,6 +209,11 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 28 décembre 2026 (11 h 30) — demande de l'auteur : le parcours d'inscription sur téléphone
+- `accueil.html` (téléphone, ≤ 560 px) : barre du haut sur une ligne (nom + « Se connecter »), logo et enfants plus petits, les six années visibles dès le premier écran ; l'essai (maison, question, trois réponses) tient sur un écran ; le bouton du bas se cache pendant l'essai ; formulaire sans l'image des enfants, lien Facebook lisible. Ordinateur inchangé.
+- `parents.html` : mot de passe de 8 caractères avec « Voir » ; écran « Confirme ton adresse » en trois étapes ; après la confirmation, **un seul écran** (prénom, année déjà choisie sur l'accueil, code à 4 chiffres, accord) puis le jeu s'ouvre directement sur la création du personnage, avec le prénom déjà écrit. Durée de jeu et matières : plus tard dans Réglages.
+- Avant : accueil → formulaire → mot de passe → email → code et accord → liste vide → formulaire de l'enfant → durée → jeu. Après : accueil → formulaire → mot de passe → email → un écran → jeu.
+
 ### 28 décembre 2026 (11 h) — demande de l'auteur : abonnements Mollie, pages légales, polices sans Google
 - Choix de l'auteur : abonnement automatique (11,95 € par mois ou 93 € par an), **un par famille**, essai de **3 jours** puis blocage doux, renonciation au droit de rétractation cochée au paiement. Vendeur : GNST SRL (BE 1038.440.329), contact yo@leebr.be.
 - Base (`compte/schema.sql`, fin) : tables `abonnements`, `paiements`, fonction `acces()` (offre 1 an, essai 3 jours, abonnement payé + 7 jours de marge si actif), `effacer_compte` refuse tant qu'un abonnement tourne.
