@@ -149,23 +149,23 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 ### Retours du bêta-test de l'auteur (28 déc., 12 h à 14 h) — à traiter dans cet ordre
 **Paiement : en place et vérifié en réel le 28 déc. (clé live dans Supabase, paiement live remboursé). Ne plus y toucher sans l'auteur.**
 1. Vrais bugs :
-- [ ] Question « 60 − 70 = ? » (réponse 10) : aucun résultat négatif au primaire (chercher le générateur de soustractions).
-- [ ] Mots qui dépassent des boutons et des cases sur téléphone : « Quel est ce mot ? » (systématique), phrases à remettre en ordre (« Le crabe est content »), boutons de la maison ; jeu des paniers (filets) : toucher « adjectif » ne marche pas toujours.
-- [ ] Le « + » de construction ne répond pas toujours ; il doit ouvrir la liste des bâtiments possibles (dessin, nom, rôle, prix, « conseillé »).
-- [ ] Bouton flottant « Jouer » au-dessus des bâtiments (aussi après la nuit des lapins) : le retirer pour les jeux ; touchers en trop sur Jouer (jeux lancés sans le vouloir).
-- [ ] Frites : le crabe touché à grande vitesse n'est pas compté ; tête du héros coupée par le décor à la fin ; client du fond vu de haut, héros de profil.
-- [ ] Poser une fontaine : touchers refusés puis un jeu s'ouvre (bibliothèque) — pendant une pose, jamais d'ouverture de bâtiment.
-- [ ] Noms des bâtiments (la bibliothèque s'appelle « Livres ») : tout vérifier.
-- [ ] Le héros tourne en rond en croisant des habitants ou un obstacle.
-- [ ] Glisser la carte vers le bas impossible quand le héros est loin.
+- [x] Question « 60 − 70 = ? » (réponse 10) : aucun résultat négatif au primaire. Corrigé le 28 déc. 15 h (`calcPlus`, 2e : le plus grand devant ; tous les `PB` vérifiés 200 fois par année, aucun autre).
+- [x] Mots qui dépassent des boutons et des cases sur téléphone. Corrigé le 28 déc. 15 h (`ajuB`) : sur téléphone, réponses trop longues l'une sous l'autre, sinon texte réduit (13 px au plus petit), pour toutes les fenêtres ; l'image de « Quel est ce mot ? » était cachée en 360×600 (revenue). Filets : mots à double sens retirés (calme, rouge, rire, pêcher, lire, voisin, marché, méchant). Pas reproduit en test : phrases et maison tiennent ; à revérifier sur le téléphone de l'auteur.
+- [x] Le « + » de construction : ouvre la liste des bâtiments (dessin, nom, rôle `rolB`, prix, étiquette « Conseillé ») ; il répond aussi quand un arbre, du bois ou une déco est dessous (28 déc. 15 h).
+- [x] Bouton flottant « Jouer » retiré (les autres : Entrer, Voyager, Prendre… restent). Une fenêtre qui s'ouvre ignore les touchers pendant 0,6 s (0,35 s pour un écran de jeu), pas quand elle se redessine (28 déc. 15 h).
+- [x] Frites : crabe compté même en passant vite (`heurte` aussi au départ d'un pas), tête du héros dessinée hors du cadre en haut (28 déc. 15 h). Reste : client vu de haut / héros de profil = images du kit, à refaire par l'auteur.
+- [x] Poser une fontaine : quand il n'y a plus assez, la pose s'arrête avant la fenêtre « Il te manque » (dont un bouton ouvrait un jeu), et la fenêtre ignore les touchers 0,6 s (28 déc. 15 h).
+- [x] Noms : Bibliothèque, Observatoire, Atelier, Tour de guet, Chantier naval au Port ; dans les mondes Bibliothèque, Atelier, Tour du savoir, Jardin, Cristaux (28 déc. 15 h).
+- [x] Le héros tournait en rond autour des habitants : il ne bute plus sur eux, ils s'écartent (`gene0`, `fuit`) (28 déc. 15 h). Obstacles fixes : contour inchangé, à surveiller.
+- [x] Glisser la carte : la vue ne revient plus vers le héros qui marche tant que le doigt glisse, et va jusqu'aux bords de l'île (`panB`) (28 déc. 15 h).
 2. Clarté :
 - [ ] Une seule suggestion à la fois (ex. « agrandir l'île » et « construire une maison » ensemble).
 - [ ] Lits des Lumis : « … cherche un lit » laisse croire qu'il faut acheter un nid par Lumi ; montrer la place libre, rien à acheter s'il y en a une.
 - [ ] Maison : bouton principal selon ce qu'il y a à faire (installer, nourrir, coffre, sinon « Retour à l'île ») ; « Décorer » en secondaire ; sortir aussi en touchant la porte ; perspective des meubles (lit) différente des murs (à mesurer, peut-être à refaire dans l'art kit).
 - [ ] Phrases « Viens me voir là-bas » : qui parle (portrait, nom) et où (caméra + flèche).
 - [ ] Premier Lumi : apparaître dans un endroit dégagé, facile à toucher.
-- [ ] Missions du jour : montrer la récompense de chaque mission.
-- [ ] Fantômes : montrer le geste (glisser pour bouger la lanterne).
+- [x] Missions du jour : récompense « +3 » sur fond crème (avant : bouton gris), coffre « +5 » avec les trois icônes (28 déc. 15 h).
+- [x] Fantômes : la flèche fait le geste, elle glisse de la lanterne jusqu'au fantôme (28 déc. 15 h).
 3. Faire comprendre que construire fait avancer :
 - [ ] Progression visible de l'île et des niveaux ; suggestions de construction au bon moment ; « + » de la brume qui explique et ouvre la construction ; écran « il te manque » clair avec le bon jeu (cas de l'école).
 - [ ] Habitants : un toucher = un signe et une phrase utile sur ce qu'il y a à faire (validé par l'auteur).
@@ -239,6 +239,13 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 28 décembre 2026 (14 h 54) — construction : retours du bêta-test, partie « Vrais bugs »
+- Dernière entrée programmée = TEST (11 h 54) : séance de construction. Toutes les étapes du plan sont faites sauf K ; le travail est la liste « Retours du bêta-test » de l'auteur, dans l'ordre. Rien touché dans `compte/`, `supabase/`, `parents.html`, pages légales, paiement.
+- Fait : les 9 « vrais bugs » (cochés ci-dessus, détail dans chaque case), plus deux points de « Clarté » (missions, fantômes).
+- Testé : générateurs de calcul (200 tirages par jeu et par année, aucun négatif) ; jeux pour apprendre (Lire, mots, lecture, problèmes, filets, phrases) en 360×600, 390×700, 740×360 ; « + » → liste → pose → Construire au doigt en 390×700, 740×360, 1024×700 ; frites (crabe, héros en haut) ; glissé de carte pendant la marche ; missions ; partie de visite (7 îles) rechargée sans rien perdre ; monde des Bois Clairs (liste, noms) ; 5 nouvelles parties au robot (1re, 2e, 3e, 5e, 6e ; quatre formats, 300 touchers) : tutoriel fini dans 4, rechargées identiques ; aucune erreur dans la console. Aucune image nouvelle. Publié : `index.html` (version 1798468034-9a49).
+- Robot : ajouter `#in button:not(#quit),.pl,.coin,.tray>*` à ce qu'il touche dans les jeux (sinon il reste au ponton). Attendre 0,7 s après l'ouverture d'une fenêtre (touchers ignorés 0,6 s).
+- Reste (dans l'ordre de l'auteur) : « Clarté » (une seule suggestion à la fois, lits des Lumis, bouton principal de la maison et sortie par la porte, qui parle et où, premier Lumi dégagé), puis « construire fait avancer », puis les ressources (trop de bois gratuit). Prochaine séance : TEST.
 
 ### 28 décembre 2026 (14 h) — demandes de l'auteur : accès payant ou offre des 30, accueil refait
 - Base installée par l'auteur (`compte/schema.sql`, fin) : plus de place offerte automatique ; `prendre_offre(facebook, tel)` ; `acces()` sans essai (offre 1 an ou abonnement payé) ; `admin_inscrits` montre Facebook, téléphone, abonnement. La famille bêta (place n° 1) garde son année.
