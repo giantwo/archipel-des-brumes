@@ -449,7 +449,7 @@ button.vert:active{border-image-source:url(ui/b-green-pressed.webp)!important;tr
 </style>
 <script src="compte/config.js"></script>
 <script>/* premier passage sur le site : page d'accueil des parents. Jamais pour qui a déjà joué, s'est déjà connecté ou vient de l'espace parents, ni dans la démo, sur localhost (sauf ?accueil) ou la version Claude (config vide) */
-if(window.COMPTE_CFG&&COMPTE_CFG.url&&!/demo\.html/.test(location.pathname)&&!/[?&](jouer|compte|jeu)\b/.test(location.search)&&(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||/[?&]accueil\b/.test(location.search)))try{if(!Object.keys(localStorage).some(k=>/^(brumes3|lumis-|sb-)/.test(k)))location.replace('accueil.html'+location.search+location.hash)}catch(e){}</script>
+if(window.COMPTE_CFG&&COMPTE_CFG.url&&!/demo\.html/.test(location.pathname)&&!/[?&]compte\b/.test(location.search)&&(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||/[?&]accueil\b/.test(location.search)))try{/* sur le site, pas de jeu sans compte : sans session de parent, on arrive toujours sur l'accueil */if(!Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k)))location.replace('accueil.html'+location.hash)}catch(e){}</script>
 <script src="compte/matieres.js"></script>
 <script>if(window.COMPTE_CFG&&COMPTE_CFG.url)document.write('<script src="compte/supabase.js"><\/script>')</script>
 <script src="compte/compte.js"></script>

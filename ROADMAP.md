@@ -209,6 +209,10 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 28 décembre 2026 (12 h 30) — demande de l'auteur : aucune porte vers le jeu sans compte
+- `index.html` (sur le site) : sans session de parent (`sb-…-auth-token`), on arrive **toujours** sur `accueil.html`, même avec une ancienne partie sur l'appareil ; l'ancien passe-droit `?jeu` est retiré (seul `?compte` reste, pour les essais). L'ancienne partie n'est pas perdue : elle est proposée à l'étape 3 de l'inscription.
+- `parents.html` : plus de lien « Retour au jeu » ; connecté : « Jouer ▶ » ou « Aller jouer ».
+
 ### 28 décembre 2026 (12 h) — demande de l'auteur : tout le tunnel revu (inspiré de Duolingo, Netflix, Prodigy)
 - Deux chemins séparés. **Nouveau** : accueil → année → essai de 3 questions → « Garder son palais : créer son compte » → `parents.html?neuf` en 3 étapes avec barre de progression (1. email + mot de passe, 2. adresse confirmée, 3. prénom + année + accord) → le jeu s'ouvre sur la création du personnage. **Qui revient** : « Se connecter » → `parents.html?connexion` → « Qui joue ? » dans le jeu (bouton « Espace parents » en haut).
 - Tous les boutons de l'accueil mènent directement au tunnel (plus de formulaire e-mail sur l'accueil, l'année choisie est gardée dans `localStorage.inscription`). Bouton du bas : « Essayer gratuitement ».
