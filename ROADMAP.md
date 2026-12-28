@@ -117,7 +117,7 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (gênant) Kiosque collé au palais : le toucher ouvrait la maison. Corrigé : champ et kiosque jamais derrière un bâtiment (`cach`), l'objet touché passe avant son voisin (`vise`). Blé pas mûr : Basile le dit tout de suite.
 - [x] (gênant) Plan de la maison sur téléphone debout : la 3e rangée (Brumes) hors de l'écran. Corrigé : quatre colonnes, tout tient en 360×600.
 - [x] (joli) Bouton flottant « Jouer » sur le bateau : devient « Voyager ».
-- [ ] (joli) « On joue où ? » (bouton Jouer) : fond uni, sans décor.
+- [x] (joli) « On joue où ? » (bouton Jouer) : fond uni, sans décor. Corrigé le 28 déc. 9 h : paysage de l'île où l'on est (`port_paysage` au Port, `scene_<monde>` dans les mondes, déjà en ligne).
 - [ ] (joli) Le kiosque est à côté du grand bateau : toucher l'un ou l'autre ouvre la même carte (le bateau, devant, prend le toucher).
 - [x] (gênant, tablette basse) Jeux pour apprendre en 1024×600 et 1180×640 : planches du ponton et pièces du marché coupées en bas (jusqu'à 105 px). Corrigé le 27 déc. 15 h : si un écran pour apprendre dépasse, il est réduit juste ce qu'il faut (`#in` `zoom`, 80 % au plus sur téléphone, 72 % ailleurs) ; aussi le 5 c du marché en 360×600.
 - [x] (gênant, tablette basse) Fenêtre d'un bâtiment en 1024×600 : Améliorer à moitié caché, Sortir hors du cadre. Corrigé : dessin à gauche, boutons sur une ligne (hauteur 501 à 660 px, ✕ pour fermer).
@@ -139,6 +139,9 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [ ] (joli) En couché, les icônes des boutons « Gagner du bois… » (fenêtre « Il te manque ») sont écrasées à presque rien ; les remettre à leur taille fait déborder le texte. Laissé tel quel.
 - [ ] (joli) En couché, la consigne du haut (deux lignes) cache le haut du bâtiment qui est juste au-dessus du héros : le toucher à cet endroit ne l'ouvre pas (le reste du bâtiment marche).
 - [ ] (joli) Refuges des mondes : derrière la pièce, le fond est celui du Port (même remarque que les jeux des mondes).
+- [x] (gênant) Partie chargée avec un Lumi sans lit : un visiteur arrivait avant la fenêtre « … n'a pas encore de lit » (Basile « Va vite le chercher ! » sous la consigne « Entre dans ta maison »). Corrigé le 28 déc. 9 h : pas de visiteur tant que cette fenêtre n'a pas été montrée (`visiteur`).
+- [ ] (joli) Dans un monde, le voilier du ponton (13,21) peut cacher la moitié d'un bâtiment posé juste derrière (atelier des Bois Clairs dans la partie de visite) : toucher le bas ouvre la carte, le toit ouvre le bâtiment. « Changer sa place » ne compte que les bâtiments, pas le voilier.
+- [ ] (joli) En arrivant dans un monde fini, un visiteur peut arriver tout de suite : « Un Lumi est arrivé » en même temps que « Une nouvelle île t'attend ! ».
 
 ## Plan des étapes
 
@@ -205,6 +208,13 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 28 décembre 2026 (8 h 54) — séance TEST : parties chargées, mondes, choix du jeu
+- Dernière entrée = TEST, mais toutes les étapes sont faites sauf K (4 janv.) et la consigne du 27 déc. 12 h 30 interdit les nouveautés : séance TEST et finitions « joli ». Questions 1, 2 et 4 du 26 déc. toujours sans réponse : pas reposées. Aucune image nouvelle dans `art/`. L'auteur a ajouté `CNAME` (domaine archipeldeslumis.leebr.be) : pas touché.
+- Robot refait (bloc-notes) : flèche `#fleche`, indices, fenêtres, **flèche du bord dessinée sur le canvas** (`flB`, à convertir avec `view` et `z`), but de `target()`, sinon au hasard en évitant Sortir. 8 nouvelles parties de la 1re à la 6e en 390×700, 360×600, 740×360, 1024×700 (300 à 600 touchers) : tutoriel fini dans 4, les autres arrêtées par les réponses au hasard (rencontre du Lumi, barque) ; rechargées sans perte, aucune erreur.
+- Partie de visite (7 îles : 22 bâtiments au Port, 60 dans les mondes, 40 Lumis, 133 décorations) en 390×700, 360×600, 740×360, 1024×700 : fenêtre du lit, Montre-moi, marche, maison, nid de Kartié, Décorer (achats), Fini ; carte, voyage au Lagon, aux Bois Clairs, au Feu et aux Brumes ; fenêtre de l'Atelier et de l'Alchimie ; « On joue où ? » ; sauvé et rechargé sans rien perdre (82 bâtiments, niveaux gardés, île courante gardée).
+- Corrigé : visiteur avant la fenêtre du lit (gênant), fond de « On joue où ? » (joli). Notés : voilier qui cache un bâtiment, visiteur à l'arrivée dans un monde (joli). Publié : `index.html` (version 1798445722-3069).
+- Prochaine séance : construction impossible (tout est fait, sauf K) → brancher les prochains lots d'images s'ils arrivent, sinon finitions « joli » sûres (voilier devant un bâtiment).
 
 ### 28 décembre 2026 (0 h) — séance TEST : nouvelles parties, partie de visite, fenêtres en petit écran
 - Dernière entrée = TEST (20 h 54), mais toutes les étapes sont faites sauf K (4 janv.) et la consigne du 27 déc. 12 h 30 interdit les nouveautés : séance TEST et finitions « joli ». Questions 1, 2 et 4 du 26 déc. toujours sans réponse : pas reposées. Aucune image nouvelle dans `art/` (rien à brancher ni à publier).
