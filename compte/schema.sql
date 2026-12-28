@@ -131,9 +131,26 @@ return jsonb_build_object('jours',coalesce((select jsonb_agg(jsonb_build_object(
 revoke all on function public.est_admin(),public.admin_inscrits(),public.admin_suivi(uuid,date) from public,anon;
 grant execute on function public.est_admin(),public.admin_inscrits(),public.admin_suivi(uuid,date) to authenticated;
 
--- ---------- abonnements (Mollie) ----------
--- Une famille = un compte parent. Accès au jeu : place offerte (1 an), essai de 3 jours après l'inscription, ou abonnement payé.
--- Seules les fonctions serveur (clé service_role) écrivent ici ; le parent lit sa ligne.
+-- ---------- abonnements (Mollie) et offre des 30 ----------
+-- Une famille = un compte parent. Accès au jeu : place offerte (1 an) ou abonnement payé (paiement dès l'inscription, pas d'essai).
+-- La place offerte n'est plus prise toute seule : la famille la demande (prendre_offre), en confirmant le groupe Facebook ou en donnant son numéro pour WhatsApp.
+drop trigger if exists t_prendre_place on public.parents;
+alter table public.offre add column if not exists facebook boolean not null default false;
+alter table public.offre add column if not exists telephone text check (telephone is null or telephone ~ '^\+?[0-9 ./-]{8,20}$');
+create or replace function public.prendre_offre(p_facebook boolean,p_tel text) returns smallint language plpgsql security definer set search_path='' as $$
+declare u uuid:=auth.uid(); n integer; t text:=nullif(trim(coalesce(p_tel,'')),''); pl smallint; begin
+  if u is null then raise exception 'non connecté'; end if;
+  if not exists(select 1 from public.parents where id=u) then raise exception 'compte incomplet'; end if;
+  if not coalesce(p_facebook,false) and t is null then raise exception 'facebook ou téléphone'; end if;
+  if t is not null and t !~ '^\+?[0-9 ./-]{8,20}$' then raise exception 'téléphone'; end if;
+  select place into pl from public.offre where parent=u; if pl is not null then return pl; end if;
+  perform pg_advisory_xact_lock(hashtext('offre'));
+  select count(*) into n from public.offre;
+  if n>=30 then raise exception 'plus de place'; end if;
+  insert into public.offre(place,parent,facebook,telephone) values(n+1,u,coalesce(p_facebook,false),t) returning place into pl;
+  return pl; end $$;
+revoke all on function public.prendre_offre(boolean,text) from public,anon;
+grant execute on function public.prendre_offre(boolean,text) to authenticated;
 create table if not exists public.abonnements(
   parent uuid primary key references public.parents(id) on delete cascade,
   client text,
@@ -161,16 +178,15 @@ drop policy if exists p_paiements on public.paiements;
 create policy p_paiements on public.paiements for select to authenticated using (parent=(select auth.uid()));
 -- l'accès de la famille connectée ; un abonnement actif garde 7 jours de marge (un prélèvement SEPA peut prendre quelques jours)
 create or replace function public.acces() returns jsonb language plpgsql stable security definer set search_path='' as $$
-declare u uuid:=auth.uid(); cree timestamptz; o timestamptz; a public.abonnements; fin timestamptz;
+declare u uuid:=auth.uid(); o timestamptz; a public.abonnements; fin timestamptz;
 begin
   if u is null then return jsonb_build_object('ok',false,'raison','connexion'); end if;
   if exists(select 1 from public.admins where id=u) then return jsonb_build_object('ok',true,'raison','responsable'); end if;
-  select created_at into cree from auth.users where id=u;
   select prise_le+interval '1 year' into o from public.offre where parent=u;
   select * into a from public.abonnements where parent=u;
-  fin:=greatest(cree+interval '3 days',coalesce(o,'-infinity'),coalesce(a.paye_jusqu+case when a.statut='actif' then interval '7 days' else interval '0' end,'-infinity'));
-  return jsonb_build_object('ok',fin>now(),'fin',fin,'essai',cree+interval '3 days','offre',o,'statut',a.statut,'formule',a.formule,'paye_jusqu',a.paye_jusqu,
-    'raison',case when o>now() then 'offre' when a.paye_jusqu>now() then 'abonnement' when cree+interval '3 days'>now() then 'essai' else 'fini' end); end $$;
+  fin:=greatest(coalesce(o,'-infinity'),coalesce(a.paye_jusqu+case when a.statut='actif' then interval '7 days' else interval '0' end,'-infinity'));
+  return jsonb_build_object('ok',fin>now(),'fin',case when fin>'-infinity' then fin end,'offre',o,'statut',a.statut,'formule',a.formule,'paye_jusqu',a.paye_jusqu,'places',(select greatest(0,30-count(*))::int from public.offre),
+    'raison',case when o>now() then 'offre' when a.paye_jusqu>now() then 'abonnement' when o is null and a.paye_jusqu is null then 'aucun' else 'fini' end); end $$;
 revoke all on function public.acces() from public,anon;
 grant execute on function public.acces() to authenticated;
 -- on n'efface pas un compte qui a encore un abonnement en cours chez Mollie : l'espace parents l'arrête d'abord
@@ -178,3 +194,15 @@ create or replace function public.effacer_compte() returns void language plpgsql
 begin if auth.uid() is null then raise exception 'non connecté'; end if;
   if exists(select 1 from public.abonnements where parent=auth.uid() and statut='actif' and sub is not null) then raise exception 'abonnement en cours'; end if;
   delete from auth.users where id=auth.uid(); end $$;
+-- la liste du responsable montre aussi l'offre (Facebook, téléphone pour WhatsApp) et l'abonnement
+create or replace function public.admin_inscrits() returns jsonb language plpgsql stable security definer set search_path='' as $$
+begin if not public.est_admin() then raise exception 'réservé au responsable'; end if;
+return coalesce((select jsonb_agg(jsonb_build_object('email',u.email,'cree',u.created_at,'confirme',u.email_confirmed_at is not null,'place',(select o.place from public.offre o where o.parent=u.id),
+  'facebook',(select o.facebook from public.offre o where o.parent=u.id),'telephone',(select o.telephone from public.offre o where o.parent=u.id),
+  'abonnement',(select a.statut||coalesce(' '||a.formule,'') from public.abonnements a where a.parent=u.id),'enfants',
+  coalesce((select jsonb_agg(jsonb_build_object('id',e.id,'annee',e.annee,'dernier',(select max(j.jour) from public.jours j where j.enfant=e.id),
+    'total',(select coalesce(sum(j.secondes),0) from public.jours j where j.enfant=e.id),
+    's7',(select coalesce(sum(j.secondes),0) from public.jours j where j.enfant=e.id and j.jour>current_date-7),
+    'e7',(select coalesce(sum(r.essais),0) from public.resultats r where r.enfant=e.id and r.jour>current_date-7),
+    'r7',(select coalesce(sum(r.reussis),0) from public.resultats r where r.enfant=e.id and r.jour>current_date-7)) order by e.cree_le)
+    from public.enfants e where e.parent=u.id),'[]')) order by u.created_at desc) from auth.users u),'[]'); end $$;
