@@ -159,11 +159,11 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] Le héros tournait en rond autour des habitants : il ne bute plus sur eux, ils s'écartent (`gene0`, `fuit`) (28 déc. 15 h). Obstacles fixes : contour inchangé, à surveiller.
 - [x] Glisser la carte : la vue ne revient plus vers le héros qui marche tant que le doigt glisse, et va jusqu'aux bords de l'île (`panB`) (28 déc. 15 h).
 2. Clarté :
-- [ ] Une seule suggestion à la fois (ex. « agrandir l'île » et « construire une maison » ensemble).
-- [ ] Lits des Lumis : « … cherche un lit » laisse croire qu'il faut acheter un nid par Lumi ; montrer la place libre, rien à acheter s'il y en a une.
+- [x] Une seule suggestion à la fois (ex. « agrandir l'île » et « construire une maison » ensemble).
+- [x] Lits des Lumis : « … cherche un lit » laisse croire qu'il faut acheter un nid par Lumi ; montrer la place libre, rien à acheter s'il y en a une.
 - [ ] Maison : bouton principal selon ce qu'il y a à faire (installer, nourrir, coffre, sinon « Retour à l'île ») ; « Décorer » en secondaire ; sortir aussi en touchant la porte ; perspective des meubles (lit) différente des murs (à mesurer, peut-être à refaire dans l'art kit).
-- [ ] Phrases « Viens me voir là-bas » : qui parle (portrait, nom) et où (caméra + flèche).
-- [ ] Premier Lumi : apparaître dans un endroit dégagé, facile à toucher.
+- [x] Phrases « Viens me voir là-bas » : qui parle (portrait, nom) et où (caméra + flèche).
+- [x] Premier Lumi : apparaître dans un endroit dégagé, facile à toucher.
 - [x] Missions du jour : récompense « +3 » sur fond crème (avant : bouton gris), coffre « +5 » avec les trois icônes (28 déc. 15 h).
 - [x] Fantômes : la flèche fait le geste, elle glisse de la lanterne jusqu'au fantôme (28 déc. 15 h).
 3. Faire comprendre que construire fait avancer :
@@ -239,6 +239,15 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 28 décembre 2026 (17 h) — demande de l'auteur : partie « Clarté » des retours du bêta-test
+- Une seule suggestion à la fois : pas d'emplacement « + » pendant une leçon, pas de nouvelle leçon tant que le « + » attend (`PLOT`, `LEC`).
+- Lits : plus le mot « lit » (confondu avec le meuble Lit à acheter) : « Kartié arrive chez toi ! », fenêtre « veut habiter chez toi ! Son nid est déjà prêt… Rien à acheter », dans la maison « Voici le nid de Kartié. Touche où le mettre. ».
+- Lumi d'un autre monde : Basile dit son nom et où le retrouver (plus de « Viens me voir là-bas » sans visage).
+- Visiteurs : apparaissent dans une cachette dégagée et proche du héros (3 meilleures).
+- Maison : gros bouton « Retour à l'île » (`rS`), « Décorer » en second ; caché pendant qu'on place un nid. Toucher la porte (bord avant gauche, là où le héros entre) = sortir.
+- Testé : partie de visite (Kartié) en 390×700 et 740×360, maison, porte, retour ; monde du Lagon ; deux nouvelles parties au robot ; anciennes parties rechargées sans perte ; aucune erreur.
+- Reste : « construire fait avancer » (progression visible, suggestions, « + » de la brume, écran « il te manque », habitants qui guident, phare au bord de l'eau), puis les ressources.
 
 ### 28 décembre 2026 (14 h 54) — construction : retours du bêta-test, partie « Vrais bugs »
 - Dernière entrée programmée = TEST (11 h 54) : séance de construction. Toutes les étapes du plan sont faites sauf K ; le travail est la liste « Retours du bêta-test » de l'auteur, dans l'ordre. Rien touché dans `compte/`, `supabase/`, `parents.html`, pages légales, paiement.
