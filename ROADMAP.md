@@ -145,6 +145,35 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [ ] (joli) Marché en téléphone couché : si l'enfant met beaucoup de petites pièces dans la barre, leurs textes se serrent (« 1 50 c »). Rien de faux, juste peu lisible.
 - [ ] (joli) En arrivant dans un monde fini, un visiteur peut arriver tout de suite : « Un Lumi est arrivé » en même temps que « Une nouvelle île t'attend ! ».
 
+
+### Retours du bêta-test de l'auteur (28 déc., 12 h à 14 h) — à traiter dans cet ordre
+**Paiement : en place et vérifié en réel le 28 déc. (clé live dans Supabase, paiement live remboursé). Ne plus y toucher sans l'auteur.**
+1. Vrais bugs :
+- [ ] Question « 60 − 70 = ? » (réponse 10) : aucun résultat négatif au primaire (chercher le générateur de soustractions).
+- [ ] Mots qui dépassent des boutons et des cases sur téléphone : « Quel est ce mot ? » (systématique), phrases à remettre en ordre (« Le crabe est content »), boutons de la maison ; jeu des paniers (filets) : toucher « adjectif » ne marche pas toujours.
+- [ ] Le « + » de construction ne répond pas toujours ; il doit ouvrir la liste des bâtiments possibles (dessin, nom, rôle, prix, « conseillé »).
+- [ ] Bouton flottant « Jouer » au-dessus des bâtiments (aussi après la nuit des lapins) : le retirer pour les jeux ; touchers en trop sur Jouer (jeux lancés sans le vouloir).
+- [ ] Frites : le crabe touché à grande vitesse n'est pas compté ; tête du héros coupée par le décor à la fin ; client du fond vu de haut, héros de profil.
+- [ ] Poser une fontaine : touchers refusés puis un jeu s'ouvre (bibliothèque) — pendant une pose, jamais d'ouverture de bâtiment.
+- [ ] Noms des bâtiments (la bibliothèque s'appelle « Livres ») : tout vérifier.
+- [ ] Le héros tourne en rond en croisant des habitants ou un obstacle.
+- [ ] Glisser la carte vers le bas impossible quand le héros est loin.
+2. Clarté :
+- [ ] Une seule suggestion à la fois (ex. « agrandir l'île » et « construire une maison » ensemble).
+- [ ] Lits des Lumis : « … cherche un lit » laisse croire qu'il faut acheter un nid par Lumi ; montrer la place libre, rien à acheter s'il y en a une.
+- [ ] Maison : bouton principal selon ce qu'il y a à faire (installer, nourrir, coffre, sinon « Retour à l'île ») ; « Décorer » en secondaire ; sortir aussi en touchant la porte ; perspective des meubles (lit) différente des murs (à mesurer, peut-être à refaire dans l'art kit).
+- [ ] Phrases « Viens me voir là-bas » : qui parle (portrait, nom) et où (caméra + flèche).
+- [ ] Premier Lumi : apparaître dans un endroit dégagé, facile à toucher.
+- [ ] Missions du jour : montrer la récompense de chaque mission.
+- [ ] Fantômes : montrer le geste (glisser pour bouger la lanterne).
+3. Faire comprendre que construire fait avancer :
+- [ ] Progression visible de l'île et des niveaux ; suggestions de construction au bon moment ; « + » de la brume qui explique et ouvre la construction ; écran « il te manque » clair avec le bon jeu (cas de l'école).
+- [ ] Habitants : un toucher = un signe et une phrase utile sur ce qu'il y a à faire (validé par l'auteur).
+- [ ] Phare seulement au bord de l'eau.
+4. Ressources :
+- [ ] Trop de bois gratuit (72 bois, 3 coquillages, 2 pièces) : limiter les coupes, repousse plus lente, plafond ; plus de bois éparpillé après le tutoriel ; source limitée pour coquillages et pièces ; chaîne arbre → scierie → atelier → marché (comme blé → moulin → boulangerie).
+5. Plus tard : vélo sur les grandes îles (gagné en construisant, rapide sur les chemins).
+
 ## Plan des étapes
 
 ### Ordre à suivre et calendrier
