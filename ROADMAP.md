@@ -249,7 +249,8 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Testé : partie de visite (Kartié) en 390×700 et 740×360, maison, porte, retour ; monde du Lagon ; deux nouvelles parties au robot ; anciennes parties rechargées sans perte ; aucune erreur.
 - 17 h 30 : habitants qui guident (`conseil`), toucher la brume ouvre la construction.
 - 17 h 45 : phare au bord de l'eau ; coupes d'arbres limitées.
-- Reste : progression visible de l'île, écran « il te manque » (école), bois éparpillé, coquillages et pièces, chaîne du bois.
+- 18 h 15 : après chaque bâtiment, Basile dit « N bâtiments sur 10, encore X pour chasser la brume » ; « Il te manque » dit que le bouton lance le bon jeu ; plus de bois éparpillé dans les zones qui se découvrent (seulement les 4 du tutoriel) ; coquillages sur la plage du Port (`coqs`, `coqD`, `G.cq` : un par jeu pour apprendre, 3 au plus, un toucher = +1).
+- Reste : pièces (source limitée), chaîne du bois (arbre → scierie → atelier → marché), vélo plus tard.
 
 ### 28 décembre 2026 (14 h 54) — construction : retours du bêta-test, partie « Vrais bugs »
 - Dernière entrée programmée = TEST (11 h 54) : séance de construction. Toutes les étapes du plan sont faites sauf K ; le travail est la liste « Retours du bêta-test » de l'auteur, dans l'ordre. Rien touché dans `compte/`, `supabase/`, `parents.html`, pages légales, paiement.
