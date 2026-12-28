@@ -6,7 +6,9 @@ export const API = Deno.env.get("MOLLIE_API") ?? "https://api.mollie.com/v2";
 export const PRIX = { mois: { valeur: "11.95", intervalle: "1 month", nom: "par mois" }, an: { valeur: "93.00", intervalle: "12 months", nom: "par an" } } as const;
 export type Formule = keyof typeof PRIX;
 
-export const base = () => createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+/* la clé secrète du projet : nouvelle forme (SUPABASE_SECRET_KEYS) ou ancienne (SUPABASE_SERVICE_ROLE_KEY) */
+const cleSecrete = () => { try { const k = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}"); if (k.default) return k.default as string; } catch (_) { /* ancienne forme */ } return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!; };
+export const base = () => createClient(Deno.env.get("SUPABASE_URL")!, cleSecrete(), { auth: { persistSession: false } });
 
 export async function mollie(chemin: string, methode = "GET", corps?: unknown) {
   const cle = Deno.env.get("MOLLIE_KEY");
