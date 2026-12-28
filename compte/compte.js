@@ -39,6 +39,9 @@ async function ailleurs(s){const{data,error}=await s.from('enfants').select('par
 async function debut(){const s=client();if(!s)return;try{const{data:{session},error:x}=await s.auth.getSession();if(!session){if(!x&&navigator.onLine!==false){localStorage.removeItem('lumis-enfant');window.JEU_FIGE=1;location.reload()}return}const{data,error}=await s.from('enfants').select('prenom,annee,limite_min,matieres,rev').eq('id',E.id).maybeSingle();if(error)return;
  if(!data){localStorage.removeItem('lumis-enfant');window.JEU_FIGE=1;return location.reload()}
  Object.assign(E,{prenom:data.prenom,annee:data.annee,limite_min:data.limite_min,matieres:data.matieres});ecrit('lumis-enfant',E);if(data.rev>lit(KR,0))return ailleurs(s);
+ verifie(s);
  const{data:t}=await s.from('jours').select('secondes').eq('enfant',E.id).eq('jour',jour()).maybeSingle();const ici=(J.a[jour()]?.s||0)+(J.e?.j?.[jour()]?.s||0);J.b={[jour()]:t?.secondes||0};J.t={[jour()]:ici};garde()}catch(e){}}
-addEventListener('load',()=>{debut().then(()=>setInterval(pousse,60000))});
+/* l'accès de la famille (place offerte, essai de 3 jours, abonnement) : quand il est fini, l'île attend un adulte. Rien n'est effacé ; sans réseau, on laisse jouer. */
+async function verifie(s){try{const{data,error}=await s.rpc('acces');if(error||!data||data.ok!==false)return;bloque=1;window.JEU_ETAT?.garde();pousse();if(document.getElementById('finJ'))return;const d=document.createElement('div');d.id='finJ';d.innerHTML='<div><h2>Ton île t’attend !</h2><p>'+(data.raison=='fini'&&!data.offre&&!data.paye_jusqu?'L’essai est fini.':'L’abonnement est fini.')+' Demande à un adulte d’ouvrir l’espace parents. Tout est gardé.</p><p><a href="parents.html">Espace parents</a></p></div>';document.body.append(d);window.JEU_ETAT?.voix('Ton île t’attend ! Demande à un adulte.')}catch(e){}}
+addEventListener('load',()=>{debut().then(()=>setInterval(pousse,60000))});setInterval(()=>{const s=client();if(s&&!bloque&&navigator.onLine!==false)verifie(s)},30*60000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pousse()});window.COMPTE.pousse=pousse})();

@@ -130,3 +130,51 @@ return jsonb_build_object('jours',coalesce((select jsonb_agg(jsonb_build_object(
   'resultats',coalesce((select jsonb_agg(jsonb_build_object('jour',jour,'notion',notion,'annee',annee,'essais',essais,'reussis',reussis)) from public.resultats where enfant=p_enfant and jour>=p_depuis),'[]')); end $$;
 revoke all on function public.est_admin(),public.admin_inscrits(),public.admin_suivi(uuid,date) from public,anon;
 grant execute on function public.est_admin(),public.admin_inscrits(),public.admin_suivi(uuid,date) to authenticated;
+
+-- ---------- abonnements (Mollie) ----------
+-- Une famille = un compte parent. Accès au jeu : place offerte (1 an), essai de 3 jours après l'inscription, ou abonnement payé.
+-- Seules les fonctions serveur (clé service_role) écrivent ici ; le parent lit sa ligne.
+create table if not exists public.abonnements(
+  parent uuid primary key references public.parents(id) on delete cascade,
+  client text,
+  sub text,
+  formule text check (formule in ('mois','an')),
+  statut text not null default 'attente' check (statut in ('attente','actif','arrete','echec')),
+  paye_jusqu timestamptz,
+  renonce_le timestamptz,
+  maj timestamptz not null default now());
+create table if not exists public.paiements(
+  id text primary key,
+  parent uuid references public.parents(id) on delete set null,
+  montant numeric(8,2) not null,
+  statut text not null,
+  sequence text,
+  cree_le timestamptz not null default now());
+create index if not exists paiements_parent on public.paiements(parent);
+alter table public.abonnements enable row level security;
+alter table public.paiements enable row level security;
+revoke all on public.abonnements,public.paiements from anon,authenticated;
+grant select on public.abonnements,public.paiements to authenticated;
+drop policy if exists p_abonnements on public.abonnements;
+create policy p_abonnements on public.abonnements for select to authenticated using (parent=(select auth.uid()));
+drop policy if exists p_paiements on public.paiements;
+create policy p_paiements on public.paiements for select to authenticated using (parent=(select auth.uid()));
+-- l'accès de la famille connectée ; un abonnement actif garde 7 jours de marge (un prélèvement SEPA peut prendre quelques jours)
+create or replace function public.acces() returns jsonb language plpgsql stable security definer set search_path='' as $$
+declare u uuid:=auth.uid(); cree timestamptz; o timestamptz; a public.abonnements; fin timestamptz;
+begin
+  if u is null then return jsonb_build_object('ok',false,'raison','connexion'); end if;
+  if exists(select 1 from public.admins where id=u) then return jsonb_build_object('ok',true,'raison','responsable'); end if;
+  select created_at into cree from auth.users where id=u;
+  select prise_le+interval '1 year' into o from public.offre where parent=u;
+  select * into a from public.abonnements where parent=u;
+  fin:=greatest(cree+interval '3 days',coalesce(o,'-infinity'),coalesce(a.paye_jusqu+case when a.statut='actif' then interval '7 days' else interval '0' end,'-infinity'));
+  return jsonb_build_object('ok',fin>now(),'fin',fin,'essai',cree+interval '3 days','offre',o,'statut',a.statut,'formule',a.formule,'paye_jusqu',a.paye_jusqu,
+    'raison',case when o>now() then 'offre' when a.paye_jusqu>now() then 'abonnement' when cree+interval '3 days'>now() then 'essai' else 'fini' end); end $$;
+revoke all on function public.acces() from public,anon;
+grant execute on function public.acces() to authenticated;
+-- on n'efface pas un compte qui a encore un abonnement en cours chez Mollie : l'espace parents l'arrête d'abord
+create or replace function public.effacer_compte() returns void language plpgsql security definer set search_path='' as $$
+begin if auth.uid() is null then raise exception 'non connecté'; end if;
+  if exists(select 1 from public.abonnements where parent=auth.uid() and statut='actif' and sub is not null) then raise exception 'abonnement en cours'; end if;
+  delete from auth.users where id=auth.uid(); end $$;

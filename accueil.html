@@ -9,9 +9,9 @@
 <meta property="og:description" content="Ton enfant croit qu'il joue. Il révise ses maths et son français.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://giantwo.github.io/archipel-des-brumes/accueil/port.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="polices.css">
 <style>
 /* Palette du jeu, une seule direction : pas de mode sombre */
 :root{color-scheme:light;--ink:#102947;--paper:#fff8e8;--sea:#2fa5b5;--deep:#14707f;--sun:#ffc93c;--brick:#a83f28;--sand:#f7dfa4;--wood:#b87845;--night:#1b2a5c;--display:"Baloo 2",Nunito,system-ui,sans-serif}
@@ -284,7 +284,7 @@ footer p{margin:0 0 .5em}
 </div></section>
 </main>
 
-<footer><div class="w"><p><b>L'Archipel des Lumis</b>, le jeu de maths et de français de la 1re à la 6e primaire.</p><p><a href="parents.html?connexion">Se connecter</a> · <a href="parents.html?exemple">Voir un exemple de suivi</a> · <a href="confidentialite.html">Vie privée</a></p></div></footer>
+<footer><div class="w"><p><b>L'Archipel des Lumis</b>, le jeu de maths et de français de la 1re à la 6e primaire.</p><p><a href="parents.html?connexion">Se connecter</a> · <a href="parents.html?exemple">Voir un exemple de suivi</a> · <a href="confidentialite.html">Vie privée et cookies</a> · <a href="conditions.html">Conditions de vente</a> · <a href="mentions-legales.html">Mentions légales</a></p><p>Édité par GNST SRL, Rue Notre-Dame 37, 7140 Morlanwelz (Belgique), BE 1038.440.329.</p></div></footer>
 
 <div class="pouce cache" id="pouce"><a class="btn" id="pouce-b" href="#inscription">Offrir l'aventure à mon enfant</a></div>
 
@@ -341,7 +341,7 @@ const TOT=30,places=n=>{
   for(const e of document.querySelectorAll('.reste'))e.textContent=t;
   if(n){$('o-places').hidden=false;document.querySelector('.jauge i').style.width=Math.round(100*(TOT-n)/TOT)+'%';$('o-btn').textContent=n>1?'Je prends une des '+n+' places':'Je prends la dernière place';return}
   for(const e of document.querySelectorAll('.promo'))e.textContent='Les 30 places offertes sont prises.';
-  $('o-titre').textContent='Les 30 places offertes sont prises';$('o-prix').textContent='11,95 €';$('o-texte').textContent='Par mois, ou 93 € par an. Tu peux créer ton compte dès maintenant.';$('o-btn').textContent='Créer mon compte';
+  $('o-titre').textContent='Les 30 places offertes sont prises';$('o-prix').textContent='11,95 €';$('o-texte').textContent='Par mois, ou 93 € par an. 3 jours d’essai gratuits, sans carte bancaire.';$('o-btn').textContent='Créer mon compte';
 };
 const C=window.COMPTE_CFG||{};
 if(C.url)fetch(C.url+'/rest/v1/rpc/places_offre',{method:'POST',headers:{apikey:C.cle,'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():null).then(places).catch(()=>{});

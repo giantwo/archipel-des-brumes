@@ -209,6 +209,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 28 décembre 2026 (11 h) — demande de l'auteur : abonnements Mollie, pages légales, polices sans Google
+- Choix de l'auteur : abonnement automatique (11,95 € par mois ou 93 € par an), **un par famille**, essai de **3 jours** puis blocage doux, renonciation au droit de rétractation cochée au paiement. Vendeur : GNST SRL (BE 1038.440.329), contact yo@leebr.be.
+- Base (`compte/schema.sql`, fin) : tables `abonnements`, `paiements`, fonction `acces()` (offre 1 an, essai 3 jours, abonnement payé + 7 jours de marge si actif), `effacer_compte` refuse tant qu'un abonnement tourne.
+- Fonctions serveur (`supabase/functions/`) : `abonnement` (commencer, arrêter ; vérifie la session elle-même) et `mollie-webhook` (relit chaque paiement chez Mollie, n'allonge qu'une fois, crée l'abonnement Mollie après le premier paiement). Clé `MOLLIE_KEY` mise par l'auteur dans Supabase, jamais dans le dépôt. Test sans réseau : `deno run -A supabase/functions/test-paiement.ts` (19 vérifications).
+- Espace parents : encadré d'état, page « Abonnement », retour de Mollie, « Mon abonnement » dans Mon compte, arrêt avant d'effacer le compte. Jeu (`compte.js`) : si `acces()` dit non, « Ton île t'attend ! Demande à un adulte. », partie sauvée.
+- Pages `mentions-legales.html`, `conditions.html`, `confidentialite.html` (cookies : aucun cookie de suivi). Polices servies par le site (`polices.css`, en base64 : un seul fichier) : plus aucun appel à Google.
+- **Séances programmées : ne pas toucher à `compte/`, `supabase/`, `parents.html`, aux pages légales ni au paiement.** La version Claude a maintenant 512 fichiers sur 512 : plus aucun fichier nouveau possible, seulement des remplacements.
+
 ### 28 décembre 2026 (8 h 54) — séance TEST : parties chargées, mondes, choix du jeu
 - Dernière entrée = TEST, mais toutes les étapes sont faites sauf K (4 janv.) et la consigne du 27 déc. 12 h 30 interdit les nouveautés : séance TEST et finitions « joli ». Questions 1, 2 et 4 du 26 déc. toujours sans réponse : pas reposées. Aucune image nouvelle dans `art/`. L'auteur a ajouté `CNAME` (domaine archipeldeslumis.leebr.be) : pas touché.
 - Robot refait (bloc-notes) : flèche `#fleche`, indices, fenêtres, **flèche du bord dessinée sur le canvas** (`flB`, à convertir avec `view` et `z`), but de `target()`, sinon au hasard en évitant Sortir. 8 nouvelles parties de la 1re à la 6e en 390×700, 360×600, 740×360, 1024×700 (300 à 600 touchers) : tutoriel fini dans 4, les autres arrêtées par les réponses au hasard (rencontre du Lumi, barque) ; rechargées sans perte, aucune erreur.
