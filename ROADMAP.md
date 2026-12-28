@@ -209,6 +209,12 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 28 décembre 2026 (12 h) — demande de l'auteur : tout le tunnel revu (inspiré de Duolingo, Netflix, Prodigy)
+- Deux chemins séparés. **Nouveau** : accueil → année → essai de 3 questions → « Garder son palais : créer son compte » → `parents.html?neuf` en 3 étapes avec barre de progression (1. email + mot de passe, 2. adresse confirmée, 3. prénom + année + accord) → le jeu s'ouvre sur la création du personnage. **Qui revient** : « Se connecter » → `parents.html?connexion` → « Qui joue ? » dans le jeu (bouton « Espace parents » en haut).
+- Tous les boutons de l'accueil mènent directement au tunnel (plus de formulaire e-mail sur l'accueil, l'année choisie est gardée dans `localStorage.inscription`). Bouton du bas : « Essayer gratuitement ».
+- Étape 2 : si le lien de l'email s'ouvre dans une autre appli (Gmail…), la page d'origine se connecte seule toutes les 15 s et au retour sur l'onglet (`attente`), ou avec « C'est fait, continuer ». Renvoyer l'email, changer d'adresse.
+- Le code à 4 chiffres n'est plus demandé à l'inscription : proposé dans l'espace parents (« Choisir un code »). Plus de bouton « Retour au jeu » sur les écrans de connexion : « ← Accueil ». Dans l'espace parents connecté : « Jouer ▶ ».
+
 ### 28 décembre 2026 (11 h 30) — demande de l'auteur : le parcours d'inscription sur téléphone
 - `accueil.html` (téléphone, ≤ 560 px) : barre du haut sur une ligne (nom + « Se connecter »), logo et enfants plus petits, les six années visibles dès le premier écran ; l'essai (maison, question, trois réponses) tient sur un écran ; le bouton du bas se cache pendant l'essai ; formulaire sans l'image des enfants, lien Facebook lisible. Ordinateur inchangé.
 - `parents.html` : mot de passe de 8 caractères avec « Voir » ; écran « Confirme ton adresse » en trois étapes ; après la confirmation, **un seul écran** (prénom, année déjà choisie sur l'accueil, code à 4 chiffres, accord) puis le jeu s'ouvre directement sur la création du personnage, avec le prénom déjà écrit. Durée de jeu et matières : plus tard dans Réglages.
