@@ -211,6 +211,13 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 28 décembre 2026 (14 h) — demandes de l'auteur : accès payant ou offre des 30, accueil refait
+- Base installée par l'auteur (`compte/schema.sql`, fin) : plus de place offerte automatique ; `prendre_offre(facebook, tel)` ; `acces()` sans essai (offre 1 an ou abonnement payé) ; `admin_inscrits` montre Facebook, téléphone, abonnement. La famille bêta (place n° 1) garde son année.
+- Inscription en **4 étapes** : compte, email, enfant, **accès** (offre des 30 : « je suis dans le groupe Facebook » ou numéro pour WhatsApp ; ou abonnement payé tout de suite chez Mollie). Une famille sans accès qui revient retombe sur l'étape 4.
+- Fonctions Mollie **pas encore installées** (`supabase/functions/`, versions en un fichier pour l'éditeur de Supabase) ni la clé `MOLLIE_KEY` : en attendant, « Payer » dit que le paiement n'est pas ouvert.
+- `accueil.html` refait sur la structure de Mollie : promesse qui tourne (« Le jeu où ton enfant… »), petites notifications d'exemple, année puis essai, onglets « ce qu'il apprend », espace parents en trois points, collection, « prêt en 2 minutes » et confiance, deux cartes de prix (offre / abonnement), questions, grand pied de page. Plus de « 3 jours d'essai » nulle part.
+- Retours du bêta-test de l'auteur (34 points) : liste dans la conversation, à reprendre dans « Problèmes connus » à la prochaine séance de construction.
+
 ### 28 décembre 2026 (11 h 54) — séance TEST : lit des Lumis, voilier devant un bâtiment, partie de visite
 - Dernière séance programmée = TEST (8 h 54), mais les entrées suivantes sont des constructions de l'auteur (comptes, tunnel, polices) : séance TEST. Toutes les étapes sont faites sauf K (4 janv.) ; consigne du 27 déc. 12 h 30 respectée (corriger, pas de nouveauté). Questions 1, 2 et 4 du 26 déc. toujours sans réponse : pas reposées. Aucune image nouvelle dans `art/`.
 - Vérifié d'abord : `index.html` en ligne = celui du dépôt ; `polices.css` en ligne, polices bien chargées (Baloo 2, Nunito) sans Google. La version Claude reste à 512 fichiers.

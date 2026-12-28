@@ -4,229 +4,234 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L'Archipel des Lumis : le jeu de maths et de français du primaire</title>
-<meta name="description" content="Le jeu de maths et de français de la 1re à la 6e primaire : chaque bonne réponse aide ton enfant à rebâtir son village et à retrouver les Lumis.">
+<meta name="description" content="Le jeu de maths et de français de la 1re à la 6e primaire : chaque bonne réponse aide ton enfant à rebâtir son village et à retrouver les Lumis. Toi, tu vois ses progrès.">
 <meta property="og:title" content="L'Archipel des Lumis">
 <meta property="og:description" content="Ton enfant croit qu'il joue. Il révise ses maths et son français.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://giantwo.github.io/archipel-des-brumes/accueil/port.webp">
-
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta property="og:image" content="https://archipeldeslumis.leebr.be/accueil/port.webp">
 <link rel="stylesheet" href="polices.css">
 <style>
-/* Palette du jeu, une seule direction : pas de mode sombre */
-:root{color-scheme:light;--ink:#102947;--paper:#fff8e8;--sea:#2fa5b5;--deep:#14707f;--sun:#ffc93c;--brick:#a83f28;--sand:#f7dfa4;--wood:#b87845;--night:#1b2a5c;--display:"Baloo 2",Nunito,system-ui,sans-serif}
+/* Une seule direction, la palette du jeu. Structure : promesse, preuve (essai), ce qu'on apprend, ce que voit le parent, collection, prêt en 2 minutes, prix, questions. */
+:root{color-scheme:light;--ink:#102947;--paper:#fff8e8;--sea:#2fa5b5;--deep:#14707f;--sun:#ffc93c;--brick:#a83f28;--sand:#f7dfa4;--wood:#b87845;--night:#1b2a5c;--vert:#3f8f1c;--display:"Baloo 2",Nunito,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;color:var(--ink);background:var(--deep);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:78px}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;color:var(--ink);background:var(--paper);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:78px}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
-h1{font-size:clamp(2rem,6.6vw,3.1rem)}
-h2{font-size:clamp(1.7rem,5vw,2.5rem)}
-h3{font-size:1.3rem}
-p{margin:0 0 1em}
-a{color:var(--deep);font-weight:800}
-.w{max-width:1080px;margin:0 auto;padding:0 18px}
-section{padding:56px 0;position:relative}
-.clair{color:var(--paper)}
-.chapo{font-size:1.12rem;max-width:36em}
+h1{font-size:clamp(2rem,6vw,3.4rem)}h2{font-size:clamp(1.65rem,4.6vw,2.6rem)}h3{font-size:1.3rem}
+p{margin:0 0 1em}a{color:var(--deep);font-weight:800}
+.w{max-width:1120px;margin:0 auto;padding:0 18px}
+section{padding:64px 0;position:relative}
 .centre{text-align:center}.centre .chapo{margin-inline:auto}
-.cta{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.cta small{font-size:.95rem}
-
-/* boutons du jeu */
-.btn,.an button,.rep button{font:800 1.2rem/1.15 var(--display);color:var(--ink);background:var(--sun);border:3px solid var(--ink);border-radius:18px;min-height:56px;padding:10px 26px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 5px 0 var(--ink),inset 0 3px 0 #fff9}
-.btn.vert{background:#3f8f1c;color:#fff;text-shadow:0 2px 0 #22540c}
+.chapo{font-size:1.12rem;max-width:38em}
+.sur{display:inline-block;font:800 .82rem/1 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--deep);margin-bottom:10px}
+.clair{color:var(--paper)}.clair .sur{color:var(--sun)}
+.btn{font:800 1.15rem/1.15 var(--display);color:var(--ink);background:var(--sun);border:3px solid var(--ink);border-radius:16px;min-height:56px;padding:10px 24px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 5px 0 var(--ink),inset 0 3px 0 #fff9}
+.btn.vert{background:var(--vert);color:#fff;text-shadow:0 2px 0 #22540c}.btn.blanc{background:#fff}
 .btn:active,.an button:active,.rep button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.lien2{font-weight:800;color:inherit;text-underline-offset:3px}
 :focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px var(--ink)}
 .panneau{background:var(--paper);border:4px solid var(--wood);outline:3px solid var(--ink);border-radius:24px;padding:22px;box-shadow:0 8px 0 3px #10294755}
+[hidden]{display:none!important}
 
 /* barre du haut */
 .haut{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--paper)}
-.haut .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
-.haut span{display:flex;align-items:center;gap:18px}.haut .lien{color:var(--paper);padding:12px 0}
-.haut b{font:800 1.2rem/1 var(--display)}
-.haut .btn{min-height:46px;font-size:1rem;padding:6px 16px;border-radius:14px;box-shadow:0 3px 0 #000}
+.haut .w{display:flex;align-items:center;gap:18px;min-height:62px}
+.haut b{font:800 1.2rem/1 var(--display);margin-right:auto}
+.haut nav{display:flex;gap:20px}.haut nav a,.haut .lien{color:var(--paper);text-decoration:none;font-weight:700}.haut nav a:hover{text-decoration:underline}
+.haut .btn{min-height:44px;font-size:1rem;padding:6px 16px;border-radius:12px;box-shadow:0 3px 0 #000}
+@media(max-width:860px){.haut nav{display:none}}
+@media(max-width:560px){.haut .btn{display:none}.haut .w{min-height:52px;padding:0 14px}.haut .lien{border:2px solid #fff9;border-radius:12px;padding:7px 12px;font-size:.95rem;white-space:nowrap}}
 
-/* accueil */
-.hero{padding:0;background:url(accueil/port.webp) 50% 30%/cover}
-.hero .w{display:flex;flex-direction:column;align-items:center;padding-top:16px;padding-bottom:44px}
-.hero .logo{width:clamp(200px,32vw,330px);filter:drop-shadow(0 6px 0 #10294766)}
-.hero .gosses{width:min(560px,94%);margin:-6px 0 -5px}
-.hero .panneau{width:100%;max-width:800px;text-align:center}
-.hero p{max-width:35em;margin-inline:auto}
-.q{font:800 1.25rem/1.2 var(--display);margin:0 0 12px}
+/* promesse */
+.hero{padding:0;background:linear-gradient(#10294700 55%,#10294766),url(accueil/port.webp) 50% 30%/cover;color:#fff}
+.hero .w{display:grid;gap:18px;padding-top:26px;padding-bottom:40px;align-items:center}
+@media(min-width:900px){.hero .w{grid-template-columns:1.05fr .95fr;padding-top:48px;padding-bottom:64px}}
+.hero .carteH{background:var(--paper);color:var(--ink);border:4px solid var(--wood);outline:3px solid var(--ink);border-radius:26px;padding:24px;box-shadow:0 10px 0 3px #10294766}
+.preuve{display:inline-flex;align-items:center;gap:8px;background:#e9f6ee;color:#1f5d12;border-radius:99px;padding:5px 12px;font-size:.9rem;font-weight:800;margin-bottom:12px}
+.preuve i{width:9px;height:9px;border-radius:50%;background:#3f8f1c;box-shadow:0 0 0 4px #3f8f1c33}
+.hero h1{margin-bottom:.25em}
+.tourne{display:block;color:var(--deep);min-height:1.1em}
+.tourne span{display:inline-block;animation:monte .5s both}
+@keyframes monte{from{opacity:0;transform:translateY(.4em)}}
+.hero .chapo{font-size:1.08rem}
+.q{font:800 1.2rem/1.2 var(--display);margin:4px 0 10px}
 .an{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.an button{flex-direction:column;padding:6px 2px;font-size:1.45rem;min-height:66px}
-.an small{font:700 .85rem/1 Nunito,sans-serif}
-.an button[aria-pressed=true]{background:#3f8f1c;color:#fff}
-@media(max-width:560px){.an{grid-template-columns:repeat(3,minmax(0,1fr))}.hero .panneau{padding:18px 14px}}
+.an button{font:800 1.4rem/1.1 var(--display);color:var(--ink);background:var(--sun);border:3px solid var(--ink);border-radius:16px;min-height:64px;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 5px 0 var(--ink),inset 0 3px 0 #fff9}
+.an small{font:700 .82rem/1 Nunito,sans-serif}
+.an button[aria-pressed=true]{background:var(--vert);color:#fff}
+.sous{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:.93rem;color:#46546b}
+.sous span::before{content:"✓ ";color:var(--vert);font-weight:900}
+.scene3{position:relative;min-height:300px;display:flex;align-items:flex-end;justify-content:center}
+.scene3 .logo{position:absolute;top:64px;left:50%;translate:-50% 0;width:min(300px,62%);filter:drop-shadow(0 6px 0 #10294766)}
+.scene3 .gosses{width:min(560px,100%);margin-top:214px;margin-bottom:-40px}
+.notifs{position:absolute;left:0;right:0;top:0;display:grid;justify-items:center;pointer-events:none}
+.notif{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px #0b1f4455;font-weight:800;font-size:.98rem;animation:notif 3.2s both}
+.notif b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;font-size:1.1rem;flex:none}
+@keyframes notif{0%{opacity:0;transform:translateY(14px) scale(.96)}12%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+@media(max-width:560px){.an{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.an button{min-height:56px;font-size:1.3rem;border-radius:14px}
+ .hero .w{padding-top:14px;padding-bottom:26px;gap:8px}.hero .carteH{padding:16px;order:2}.scene3{order:1;min-height:0}.scene3 .logo{position:static;translate:none;width:150px;margin:0 auto}.scene3 .gosses{display:none}
+ .notifs{position:static;margin-top:8px;min-height:56px}.notif{font-size:.9rem;padding:8px 12px}.hero h1{font-size:1.65rem}.hero .chapo{font-size:.98rem;margin-bottom:.6em;line-height:1.4}.preuve{font-size:.82rem;margin-bottom:8px}.sous{font-size:.86rem;margin-top:10px}}
 
 /* essai */
 .essai{background:var(--sea)}
-.jeu{display:grid;gap:22px;align-items:center}
+.jeu{display:grid;gap:22px;align-items:center;max-width:960px;margin:0 auto}
 @media(min-width:820px){.jeu{grid-template-columns:1fr 1fr}}
-.scene{text-align:center;position:relative}
-.scene img{width:min(400px,86%);margin:0 auto;aspect-ratio:440/430;object-fit:contain;object-position:bottom}
-.scene img.pop{animation:pop .5s}
-@keyframes pop{40%{transform:scale(1.09)}}
+.scene{text-align:center}
+.scene img{width:min(380px,86%);margin:0 auto;aspect-ratio:440/430;object-fit:contain;object-position:bottom}
+.scene img.pop{animation:pop .5s}@keyframes pop{40%{transform:scale(1.09)}}
 .niv{display:inline-block;background:var(--ink);color:#fff;font:800 1.05rem/1.2 var(--display);border-radius:99px;padding:8px 18px;margin-top:8px}
-.quest{font:800 clamp(1.3rem,4vw,1.7rem)/1.25 var(--display);min-height:2.6em;margin:8px 0 14px}
+.quest{font:800 clamp(1.25rem,3.6vw,1.65rem)/1.25 var(--display);min-height:2.6em;margin:8px 0 14px}
 .rep{display:grid;gap:12px}
-.rep button{background:#fff;width:100%}
-.rep button.oui{background:#3f8f1c;color:#fff}.rep button.non{background:#e9dfca;opacity:.75}
+.rep button{font:800 1.2rem/1.15 var(--display);color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:16px;min-height:56px;width:100%;cursor:pointer;box-shadow:0 5px 0 var(--ink)}
+.rep button.oui{background:var(--vert);color:#fff}.rep button.non{background:#e9dfca;opacity:.75}
 .dit{min-height:1.6em;margin:14px 0 0;font-weight:800}
+@media(max-width:819px){.essai{padding:20px 0 28px}.essai h2{font-size:1.45rem;margin-bottom:.2em}.essai .chapo{font-size:.95rem;margin-bottom:.4em}.jeu{gap:8px}.scene{display:flex;align-items:center;justify-content:center;gap:10px}.scene img{width:96px;margin:0}.niv{margin:0;font-size:.95rem;padding:6px 14px}.essai .panneau{padding:14px 16px}.quest{min-height:0;font-size:1.2rem;margin:2px 0 10px}.rep{gap:9px}.rep button{min-height:50px;font-size:1.15rem}.dit{margin-top:8px}}
 
-@media(max-width:819px){.scene img{width:210px}.jeu{gap:14px}.essai{padding:40px 0}.quest{min-height:0}}
+/* ce qu'il apprend : des onglets comme une liste de produits */
+.onglets{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 12px;margin:22px 0 6px;scroll-snap-type:x proximity}
+.onglets::-webkit-scrollbar{display:none}
+.onglets button{flex:none;scroll-snap-align:start;font:800 1rem/1 Nunito,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:99px;padding:12px 18px;min-height:46px;cursor:pointer}
+.onglets button[aria-selected=true]{background:var(--ink);color:#fff}
+.vue{display:grid;gap:22px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:18px;overflow:hidden}
+@media(min-width:820px){.vue{grid-template-columns:.9fr 1.1fr;padding:28px}}
+.vue img{border-radius:16px;border:3px solid var(--ink);aspect-ratio:8/5;object-fit:cover;width:100%}
+.vue ul{padding:0;margin:12px 0 0;list-style:none}.vue li{padding:6px 0 6px 28px;position:relative}.vue li::before{content:"✓";position:absolute;left:0;color:var(--vert);font-weight:900}
 
-/* situations */
-.sable{background:var(--sand)}
-.sit{display:grid;gap:18px;margin-top:26px}
-@media(min-width:760px){.sit{grid-template-columns:1fr 1fr}}
-.sit article{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:end;background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:18px 18px 0 14px;overflow:hidden}
-.sit article div{padding-bottom:16px;align-self:start}
-.sit p{margin:0}
-
-/* carrousel */
-.nuit{background:var(--night)}
-.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(18px,calc((100vw - 1044px)/2)) 18px;scrollbar-width:none}
-.rail::-webkit-scrollbar{display:none}
-.rail figure{flex:0 0 min(84vw,720px);scroll-snap-align:center;margin:0;background:var(--paper);border:4px solid var(--sun);border-radius:22px;overflow:hidden}
-.rail figure img{width:100%;aspect-ratio:8/5;object-fit:cover}
-.rail figcaption{padding:14px 18px 16px}.rail figcaption b{font:800 1.25rem/1.2 var(--display);display:block}
-.nav{display:flex;justify-content:center;align-items:center;gap:16px;color:#fff;font-weight:800}
-.nav button{width:54px;height:54px;border-radius:50%;border:3px solid var(--ink);background:var(--sun);font:800 1.6rem/1 var(--display);color:var(--ink);cursor:pointer}
-
-/* Lumis et îles */
-.lagon{background:var(--deep)}
-.cartes{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 18px}
-.cartes img{flex:0 0 clamp(168px,46vw,200px);width:clamp(168px,46vw,200px);scroll-snap-align:start;border-radius:12px}
-@media(min-width:1000px){.cartes img{flex:1 1 0;width:auto}}
-.iles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin-top:22px;text-align:center;font:800 1.02rem/1.15 var(--display)}
-.iles img{width:min(150px,100%);height:clamp(100px,26vw,150px);object-fit:contain;margin:0 auto 6px}
-@media(min-width:760px){.iles{grid-template-columns:repeat(6,minmax(0,1fr))}.iles img{height:150px}}
-
-/* parents */
-.creme{background:var(--paper)}
-.deux{display:grid;gap:30px;align-items:center}
+/* le parent pilote */
+.creme{background:var(--sand)}
+.trois{display:grid;gap:16px;margin-top:26px}
+@media(min-width:820px){.trois{grid-template-columns:repeat(3,1fr)}}
+.trois article{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:16px;display:grid;grid-template-columns:46px 1fr;gap:2px 14px;align-items:start}.trois h3{margin:0;font-size:1.15rem}
+.trois .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:var(--sun);border:2px solid var(--ink);grid-row:span 2}
+.deux{display:grid;gap:28px;align-items:center}
 @media(min-width:820px){.deux{grid-template-columns:1.1fr .9fr}}
-.tel{border:9px solid var(--ink);border-radius:32px;height:520px;overflow:hidden;max-width:340px;width:100%;margin:0 auto;background:#fff9ec}
-.liste{list-style:none;padding:0;margin:18px 0 0}
-.liste li{padding:12px 0;border-top:2px solid var(--sand)}
-.liste b{font:800 1.15rem/1.2 var(--display);display:block}
+.tel{border:9px solid var(--ink);border-radius:32px;height:500px;overflow:hidden;max-width:300px;width:100%;margin:0 auto;background:#fff9ec}
+
+/* collection */
+.lagon{background:var(--deep)}
+.cartes{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 18px;scrollbar-width:none}
+.cartes::-webkit-scrollbar{display:none}
+.cartes img{flex:0 0 clamp(150px,40vw,190px);width:clamp(150px,40vw,190px);scroll-snap-align:start;border-radius:12px}
+@media(min-width:1000px){.cartes img{flex:1 1 0;width:auto}}
+.iles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin-top:22px;text-align:center;font:800 1rem/1.15 var(--display)}
+.iles img{width:min(140px,100%);height:clamp(92px,24vw,140px);object-fit:contain;margin:0 auto 6px}
+@media(min-width:760px){.iles{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* prêt en 2 minutes */
+.etapes{display:grid;gap:14px;margin:26px 0 0;counter-reset:e}
+@media(min-width:820px){.etapes{grid-template-columns:repeat(3,1fr)}}
+.etapes li{list-style:none;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:18px 18px 18px 70px;position:relative;counter-increment:e}
+.etapes li::before{content:counter(e);position:absolute;left:16px;top:16px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--sun);border:2px solid var(--ink);font:800 1.3rem/1 var(--display)}
+.etapes b{display:block;font:800 1.2rem/1.2 var(--display)}
+.confiance{display:grid;gap:12px;margin-top:26px}
+@media(min-width:820px){.confiance{grid-template-columns:repeat(3,1fr)}}
+.confiance div{border-top:3px solid var(--ink);padding-top:12px}.confiance b{display:block;font:800 1.15rem/1.2 var(--display)}
 
 /* prix */
 .soleil{background:var(--sun)}
-.offre .gros{font:800 clamp(4rem,17vw,7rem)/.9 var(--display);color:var(--brick);margin:0}
-.jauge{height:22px;border:3px solid var(--ink);border-radius:99px;background:var(--paper);overflow:hidden;margin-top:14px;max-width:420px}.jauge i{display:block;height:100%;background:var(--brick)}
-.barre{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin-bottom:14px;font-weight:800}
-.barre i{grid-column:1/-1;height:20px;border-radius:10px;background:var(--wood)}
-.barre i.nous{background:#3f8f1c}
+.prix{display:grid;gap:18px;margin-top:26px;align-items:stretch}
+@media(min-width:820px){.prix{grid-template-columns:1fr 1fr}}
+.prix article{background:var(--paper);border:3px solid var(--ink);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.prix article.vedette{background:#fff;box-shadow:0 0 0 5px var(--vert)}
+.prix .tag{align-self:flex-start;background:var(--vert);color:#fff;border-radius:99px;padding:4px 12px;font-size:.85rem;font-weight:800}
+.prix .gros{font:800 clamp(2.6rem,9vw,3.6rem)/1 var(--display);color:var(--brick);margin:4px 0 0}
+.prix .gros small{font-size:1.1rem;color:var(--ink)}
+.prix ul{padding:0;margin:8px 0 14px;list-style:none}.prix li{padding:4px 0 4px 26px;position:relative}.prix li::before{content:"✓";position:absolute;left:0;color:var(--vert);font-weight:900}
+.prix .btn{margin-top:auto}
+.jauge{height:16px;border:3px solid var(--ink);border-radius:99px;background:var(--paper);overflow:hidden;margin:6px 0 2px}.jauge i{display:block;height:100%;background:var(--brick);width:10%}
+.compare{margin:18px auto 0;max-width:640px;text-align:center;font-size:.95rem}
 
-/* formulaire */
-.port{background:linear-gradient(#14707fbb,#14707fbb),url(accueil/port.webp) 50% 60%/cover}
-form,.merci{display:grid;gap:14px;max-width:620px;margin:0 auto}
-.port .gosses{width:min(540px,96%);margin:0 auto -5px}
-label{display:grid;gap:6px;font-weight:800}
-input:not([type=checkbox]),select{font:700 1rem Nunito,sans-serif;min-height:50px;padding:10px 14px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);width:100%}
-.case{display:flex;gap:10px;align-items:flex-start;font-weight:700}
-.case input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--deep);flex:none}
-.erreur{color:var(--brick);font-weight:800;margin:0}.erreur:empty{display:none}
-[hidden]{display:none!important}
-.fin{font-size:.92rem;margin:0}
+/* questions et bas de page */
 details{background:var(--paper);border:3px solid var(--ink);border-radius:16px;margin-bottom:12px}
-summary{font:800 1.12rem/1.25 var(--display);cursor:pointer;padding:16px 18px}
+summary{font:800 1.1rem/1.25 var(--display);cursor:pointer;padding:16px 18px}
 details p{margin:0;padding:0 18px 16px}
-footer{background:var(--ink);color:var(--paper);padding:26px 0;font-size:.95rem}footer a{color:var(--paper)}
-footer p{margin:0 0 .5em}
+.fin{font-size:.92rem;margin:0}
+.dernier{background:linear-gradient(#14707fdd,#14707fdd),url(accueil/port.webp) 50% 60%/cover;color:#fff}
+footer{background:var(--ink);color:var(--paper);padding:40px 0 30px;font-size:.95rem}
+footer a{color:var(--paper);font-weight:700;text-decoration:none}footer a:hover{text-decoration:underline}
+.cols{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:820px){.cols{grid-template-columns:1.4fr repeat(3,1fr)}}
+.cols h4{font:800 1rem/1.2 var(--display);margin:0 0 8px;color:var(--sun)}.cols ul{list-style:none;padding:0;margin:0}.cols li{margin:6px 0}
+.legal{border-top:1px solid #ffffff33;margin-top:26px;padding-top:16px;font-size:.85rem;opacity:.85}
 
 /* bouton toujours à portée de pouce */
 .pouce{position:fixed;inset:auto 0 0;z-index:30;background:var(--ink);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;transition:transform .25s}
 .pouce .btn{width:100%;max-width:520px;font-size:1.1rem;min-height:54px}
 .pouce.cache{transform:translateY(110%);visibility:hidden}
 @media(min-width:820px){.pouce{display:none}body{padding-bottom:0}}
-@media(max-width:819px){.haut .btn{display:none}.haut .w{min-height:50px}html{scroll-padding-top:64px}}
-
-/* téléphone : l'année à choisir dès le premier écran, l'essai tient sur un écran */
-@media(max-width:560px){
- .haut .w{min-height:50px;padding:0 14px}.haut .haut-offre{display:none!important}.haut b{font-size:1.08rem}
- .haut .lien{border:2px solid #fff9;border-radius:12px;padding:7px 12px;font-size:.95rem;text-decoration:none;white-space:nowrap}
- .hero .w{padding-top:8px;padding-bottom:22px}.hero .logo{width:142px}.hero .gosses{width:min(270px,74%);margin:-4px 0 -4px}
- .hero h1{font-size:1.55rem;margin-bottom:.3em}.hero .chapo{font-size:.98rem;margin-bottom:.6em;line-height:1.4}
- .hero .q{font-size:1.15rem;margin-bottom:10px}.an{gap:8px}.an button{min-height:56px;font-size:1.3rem;border-radius:14px}
- .hero .panneau>p:last-child{font-size:.9rem;margin-top:12px!important;line-height:1.35}
- .essai{padding:18px 0 26px}.essai h2{font-size:1.45rem;margin-bottom:.2em}.essai .chapo{font-size:.95rem;margin-bottom:.4em}
- .jeu{gap:8px}.scene{display:flex;align-items:center;justify-content:center;gap:10px}.scene img{width:96px;margin:0}.niv{margin:0;font-size:.95rem;padding:6px 14px}
- .essai .panneau{padding:14px 16px}.quest{font-size:1.2rem;margin:2px 0 10px}.rep{gap:9px}.rep button{min-height:50px;font-size:1.15rem}.dit{margin-top:8px}
- section{padding:40px 0}.port .gosses{display:none}.port .chapo{font-size:1rem}
- .port .fb{font-size:.92rem}
-}
+@media(max-width:560px){section{padding:44px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<header class="haut"><div class="w"><b>L'Archipel des Lumis</b><span><a class="lien" href="parents.html?connexion">Se connecter</a><span class="haut-offre" style="display:inline-flex;align-items:center;gap:12px"><small style="color:#fff;font-size:14px;line-height:1.2;max-width:14rem;text-align:right">Les 30 premières familles : 1re année offerte</small><a class="btn" href="parents.html?neuf" data-go>Essayer gratuitement</a></span></span></div></header>
+<header class="haut"><div class="w"><b>L'Archipel des Lumis</b><nav aria-label="Sections"><a href="#apprend">Ce qu'il apprend</a><a href="#parents">Pour les parents</a><a href="#prix">Prix</a></nav><a class="lien" href="parents.html?connexion">Se connecter</a><a class="btn" href="parents.html?neuf" data-go>Créer son compte</a></div></header>
 
 <main>
+<!-- 1. La promesse, puis un premier « oui » facile : son année -->
 <section class="hero"><div class="w">
-  <img class="logo" src="accueil/logo.webp" width="640" height="398" alt="L'Archipel des Lumis">
-  <img class="gosses" src="accueil/enfants.webp" width="1000" height="388" alt="Cinq jeunes explorateurs entourés de Lumis">
-  <div class="panneau">
-    <h1>Ton enfant croit qu'il joue. Il révise ses maths et son français.</h1>
-    <p class="chapo">Chaque bonne réponse l'aide à rebâtir son village et à retrouver des créatures magiques, les Lumis.</p>
-    <p class="q" id="q-an">Il ou elle est en quelle année ?</p>
+  <div class="carteH">
+    <span class="preuve"><i></i><span class="reste-h">1re année offerte aux 30 premières familles</span></span>
+    <h1>Le jeu où ton enfant <span class="tourne" id="tourne"><span>révise ses tables</span></span></h1>
+    <p class="chapo">Chaque bonne réponse l'aide à rebâtir son île et à retrouver les Lumis. Toi, tu vois où ça avance et où ça coince.</p>
+    <p class="q" id="q-an">Essaie : il ou elle est en quelle année ?</p>
     <div class="an" id="annees" role="group" aria-labelledby="q-an"></div>
-    <p style="margin:18px 0 0"><b class="promo">Première année offerte aux 30 premières familles.</b> <span class="reste"></span> Sans carte bancaire.</p>
+    <div class="sous"><span>Maths et français</span><span>Sans publicité</span><span>1re à 6e primaire</span></div>
+  </div>
+  <div class="scene3" aria-hidden="true">
+    <img class="logo" src="accueil/logo.webp" width="640" height="398" alt="">
+    <img class="gosses" src="accueil/enfants.webp" width="1000" height="388" alt="">
+    <div class="notifs" id="notifs"></div>
   </div>
 </div></section>
 
+<!-- 2. La preuve : trois vraies questions, la maison grandit -->
 <section class="essai" id="essai"><div class="w">
   <div class="centre clair"><h2 id="t-essai">Essaie trois questions de 3e primaire</h2>
   <p class="chapo">Réponds comme ton enfant le ferait. À chaque bonne réponse, sa maison grandit.</p></div>
   <div class="jeu">
     <div class="scene"><img id="maison" src="accueil/maison-1.webp" width="440" height="433" alt="La maison du village"><span class="niv" id="niv">Maison niveau 1</span></div>
     <div class="panneau">
-      <div id="tour" aria-live="polite">
-        <span id="num"></span>
-        <p class="quest" id="quest"></p>
-        <div class="rep" id="rep"></div>
-        <p class="dit" id="dit"></p>
-      </div>
+      <div id="tour" aria-live="polite"><span id="num"></span><p class="quest" id="quest"></p><div class="rep" id="rep"></div><p class="dit" id="dit"></p></div>
       <div id="bravo" hidden tabindex="-1">
         <h3 style="font-size:1.8rem">Et voilà un palais !</h3>
         <p id="bravo-t"></p>
-        <a class="btn vert" style="width:100%" href="parents.html?neuf" data-go>Garder son palais : créer son compte</a><p class="fin" style="margin-top:10px;text-align:center">Gratuit, sans carte bancaire. 2 minutes.</p>
+        <a class="btn vert" style="width:100%" href="parents.html?neuf" data-go>Garder son palais : créer son compte</a>
+        <p class="fin" style="margin-top:10px;text-align:center">2 minutes. <span class="reste-p">1re année offerte aux 30 premières familles.</span></p>
       </div>
     </div>
   </div>
 </div></section>
 
-<section class="sable"><div class="w">
-  <div class="centre"><h2>Tu reconnais quelqu'un ?</h2></div>
-  <div class="sit">
-    <article><img src="accueil/gust.webp" width="200" height="273" alt=""><div><h3>« Encore des exercices ? »</h3><p>Ici, un calcul sert à réparer un ponton ou à traverser la rivière. L'exercice a enfin une raison d'être.</p></div></article>
-    <article><img src="accueil/maite.webp" width="200" height="247" alt=""><div><h3>« Je peux avoir la tablette ? »</h3><p>Oui, et sans regret : pas de publicité, et c'est toi qui fixes la durée de jeu.</p></div></article>
-    <article><img src="accueil/basile.webp" width="200" height="263" alt=""><div><h3>« J'ai tout compris ! »</h3><p>Vraiment tout ? L'espace parents te montre, matière par matière, ce qui est solide et ce qui coince.</p></div></article>
-    <article><img src="accueil/odile.webp" width="200" height="250" alt=""><div><h3>« C'est trop facile. » « C'est trop dur. »</h3><p>Les questions suivent son année, de la 1re à la 6e primaire, et le jeu adapte la difficulté.</p></div></article>
-  </div>
-  <div class="cta"><a class="btn vert" href="parents.html?neuf" data-go>C'est pour mon enfant, je l'inscris</a></div>
+<!-- 3. Ce qu'il apprend : tout le programme, un jeu -->
+<section id="apprend"><div class="w">
+  <span class="sur">Le programme, en jouant</span>
+  <h2>Maths et français, de la 1re à la 6e primaire</h2>
+  <p class="chapo">Les questions suivent son année et s'adaptent à ses réussites. Chaque épreuve sert à quelque chose sur son île.</p>
+  <div class="onglets" role="tablist" id="onglets"></div>
+  <div class="vue" id="vue" role="tabpanel"></div>
 </div></section>
 
-<section class="nuit"><div class="w centre clair"><h2>Regarde ce qui l'attend</h2><p class="chapo">De vraies images du jeu. Fais-les glisser.</p></div>
-  <div class="rail" id="rail" tabindex="0" role="group" aria-label="Captures du jeu">
-    <figure><img src="accueil/jeu-ile.webp" width="1200" height="750" alt="Le village vu du ciel avec palais, port et phare"><figcaption><b>Son île, son village</b>À construire, agrandir et décorer comme bon lui semble.</figcaption></figure>
-    <figure><img loading="lazy" src="accueil/jeu-barque.webp" width="1200" height="750" alt="Le jeu de la barque avec la question 6 fois 2"><figcaption><b>La barque</b>6 × 2 ? Il faut ramer vers la bonne réponse.</figcaption></figure>
-    <figure><img loading="lazy" src="accueil/jeu-francais.webp" width="1200" height="750" alt="Question : un rideau, des… ?"><figcaption><b>Le mot juste</b>Un rideau, des rideaux : le français passe tout seul.</figcaption></figure>
-    <figure><img loading="lazy" src="accueil/jeu-marche.webp" width="1200" height="750" alt="Le jeu du marché avec pièces et billets"><figcaption><b>Le marché</b>Payer le poisson avec les bonnes pièces.</figcaption></figure>
-    <figure><img loading="lazy" src="accueil/jeu-nuit.webp" width="1200" height="750" alt="Le village la nuit, avec lanternes et lapins"><figcaption><b>La nuit des lapins</b>Une pause d'action : rallumer les lanternes sans se faire attraper.</figcaption></figure>
-    <figure><img loading="lazy" src="accueil/jeu-carte.webp" width="1200" height="750" alt="La carte de l'archipel et ses îles"><figcaption><b>La carte de l'archipel</b>Une fois le village prêt, cap sur les autres mondes.</figcaption></figure>
+<!-- 4. Le parent pilote -->
+<section class="creme" id="parents"><div class="w deux">
+  <div>
+    <span class="sur">L'espace parents</span>
+    <h2>Ton enfant s'amuse. Toi, tu vois ses progrès.</h2>
+    <p class="chapo">Fini le « Ça a été, l'école ? » « Oui. » Ici, tu sais ce qui est solide, ce qui coince, et quoi faire à la maison.</p>
+    <div class="trois" style="grid-template-columns:1fr">
+      <article><div class="ico">📈</div><h3>Ses progrès, matière par matière</h3><p class="fin">Huit matières suivies, avec un conseil simple quand une notion coince.</p></article>
+      <article><div class="ico">⏱️</div><h3>Le temps de jeu que tu choisis</h3><p class="fin">Une limite par jour, ou une partie minutée lancée par toi. Le jeu prévient 5 minutes avant.</p></article>
+      <article><div class="ico">🛡️</div><h3>Aucune pub, aucun achat dans le jeu</h3><p class="fin">Pas de nom de famille, pas de photo, pas d'école demandés. Données en Europe.</p></article>
+    </div>
+    <p style="margin-top:18px"><a class="lien2" href="parents.html?exemple">Voir un exemple de suivi →</a></p>
   </div>
-  <div class="nav"><button id="prec" aria-label="Image précédente">‹</button><span id="pos">1 / 6</span><button id="suiv" aria-label="Image suivante">›</button></div>
-  <div class="cta clair w"><a class="btn" href="parents.html?neuf" data-go>Je veux ça pour mon enfant</a></div>
-</section>
+  <div><div class="tel"><img loading="lazy" src="accueil/suivi.webp" width="800" height="1583" alt="Espace parents : temps de jeu, jours joués et résultats par matière"></div><p class="fin centre" style="margin-top:10px">Exemple avec une enfant inventée.</p></div>
+</div></section>
 
+<!-- 5. Pourquoi il y revient : la collection -->
 <section class="lagon"><div class="w clair">
-  <div class="centre"><h2>104 Lumis à retrouver, six mondes à explorer</h2><p class="chapo">Lequel sera son préféré ? C'est souvent pour en retrouver un de plus qu'on fait encore un calcul.</p></div>
+  <div class="centre"><span class="sur">Pourquoi il y revient</span><h2>104 Lumis à retrouver, six mondes à explorer</h2><p class="chapo">C'est souvent pour retrouver un Lumi de plus qu'on fait encore un calcul.</p></div>
   <div class="cartes" tabindex="0" role="group" aria-label="Cartes de Lumis">
     <img loading="lazy" src="accueil/braise.webp" width="432" height="594" alt="Braise, dragon-salamandre">
     <img loading="lazy" src="accueil/axolune.webp" width="432" height="594" alt="Axolune, axolotl des coraux">
@@ -239,68 +244,76 @@ footer p{margin:0 0 .5em}
     <div><img loading="lazy" src="accueil/ile-lagon.webp" alt="">Lagon Lumineux</div><div><img loading="lazy" src="accueil/ile-glaces.webp" alt="">Hautes Glaces</div><div><img loading="lazy" src="accueil/ile-ciel.webp" alt="">Îles Célestes</div>
     <div><img loading="lazy" src="accueil/ile-bois.webp" alt="">Bois Clairs</div><div><img loading="lazy" src="accueil/ile-feu.webp" alt="">Terres de Feu</div><div><img loading="lazy" src="accueil/ile-brumes.webp" alt="">Brumes Anciennes</div>
   </div>
-  <div class="cta"><a class="btn" href="parents.html?neuf" data-go>Commencer sa collection</a></div>
 </div></section>
 
-<section class="creme"><div class="w deux">
-  <div>
-    <h2>Ton enfant s'amuse. Toi, tu vois ses progrès.</h2>
-    <p class="chapo">Fini le « Ça a été, l'école ? » « Oui. » Ici, tu sais où ça avance et où ça coince.</p>
-    <ul class="liste">
-      <li><b>Huit matières suivies</b>Calcul, fractions, mesures, géométrie, problèmes, lecture, orthographe et conjugaison.</li>
-      <li><b>Un temps de jeu que tu choisis</b>Tu fixes la limite, le jeu la respecte.</li>
-      <li><b>Aucune publicité</b>Et ni nom de famille, ni photo, ni école demandés.</li>
-    </ul>
-    <div class="cta" style="align-items:flex-start"><a class="btn vert" href="parents.html?neuf" data-go>Suivre les progrès de mon enfant</a></div>
-  </div>
-  <div><div class="tel"><img loading="lazy" src="accueil/suivi.webp" width="800" height="1583" alt="Espace parents : temps de jeu, jours joués et résultats par matière"></div><p class="fin centre" style="margin-top:10px">Exemple avec une enfant inventée.</p></div>
-</div></section>
-
-<section class="soleil offre"><div class="w deux">
-  <div>
-    <h2 id="o-titre">Sa première année est offerte</h2>
-    <p class="gros" id="o-prix">0 €</p>
-    <div id="o-places" hidden><div class="jauge"><i></i></div><p class="reste" style="font-weight:800;margin:8px 0 0"></p></div>
-    <p class="chapo" id="o-texte" style="margin-top:14px">Pour les 30 premières familles, au lieu de 93 €. En échange, tu nous donnes ton avis une fois par mois, en 2 minutes. Le groupe WhatsApp est facultatif.</p>
-    <div class="cta" style="align-items:flex-start"><a class="btn vert" href="parents.html?neuf" data-go id="o-btn">Je prends une des 30 places</a><small>Sans carte bancaire. Tu arrêtes quand tu veux.</small></div>
-    <img loading="lazy" src="accueil/groupe.webp" width="900" height="626" alt="Deux enfants et leurs Lumis" style="width:min(400px,100%);margin-top:22px">
-  </div>
-  <div class="panneau">
-    <h3>Et ensuite, par mois</h3>
-    <div class="barre"><span>Un prof, 1 h par semaine</span><span>70 à 120 €</span><i></i></div>
-    <div class="barre"><span>Netflix</span><span>16,99 €</span><i style="width:18%"></i></div>
-    <div class="barre"><span>L'Archipel des Lumis</span><span>11,95 €</span><i class="nous" style="width:13%"></i></div>
-    <p>Ou <b>93 € par an</b>, soit 7,75 € par mois (-35 %).</p>
-    <p class="fin">Le jeu complète l'école et les cours, il ne les remplace pas. Tarif d'un prof : estimation d'après des annonces en ligne.</p>
+<!-- 6. Prêt en 2 minutes, sans piège -->
+<section><div class="w">
+  <span class="sur">Prêt en 2 minutes</span>
+  <h2>Ton enfant joue ce soir</h2>
+  <ol class="etapes" style="padding:0">
+    <li><b>Ton compte</b>Un e-mail et un mot de passe. Un seul compte pour toute la famille.</li>
+    <li><b>Son prénom et son année</b>Un surnom suffit. Huit enfants au plus, chacun son île.</li>
+    <li><b>Il joue</b>Sur téléphone, tablette ou ordinateur, sans rien installer.</li>
+  </ol>
+  <div class="confiance">
+    <div><b>Sans engagement</b>Tu arrêtes l'abonnement en un clic, dans l'espace parents.</div>
+    <div><b>Une vraie personne derrière le jeu</b>Une question ? Écris à <a href="mailto:yo@leebr.be">yo@leebr.be</a>, c'est le créateur du jeu qui répond.</div>
+    <div><b>Fait en Belgique</b>Édité par GNST SRL, à Morlanwelz. Paiement sécurisé par Mollie.</div>
   </div>
 </div></section>
 
-<section class="port" id="inscription" aria-labelledby="titre-form"><div class="w">
-  <div class="centre clair"><h2 id="titre-form">Son île l'attend</h2><p class="chapo">Ton e-mail, un mot de passe, son prénom : ton enfant joue dans 2 minutes.</p><p class="chapo fb"><a style="color:#fff" href="https://www.facebook.com/groups/29662419270104944" target="_blank" rel="noopener">Tu viens du groupe Facebook ? Inscris-toi ici aussi.</a></p></div>
-  <img class="gosses" loading="lazy" src="accueil/enfants.webp" width="1000" height="388" alt="">
-  <form id="form-inscription" class="panneau" novalidate>
-    <label>Mon enfant est en
-      <select id="annee" name="annee"><option value="">Choisis son année</option><option value="1">1re primaire</option><option value="2">2e primaire</option><option value="3">3e primaire</option><option value="4">4e primaire</option><option value="5">5e primaire</option><option value="6">6e primaire</option></select>
-    </label>
-    <p id="erreur" class="erreur" role="alert"></p>
-    <button class="btn vert" type="submit" id="envoi">Créer son compte gratuit</button>
-    <p class="fin centre"><span class="promo">Première année offerte aux 30 premières familles.</span> <span class="reste"></span> Sans carte bancaire. <a href="confidentialite.html">Quelles données sont gardées ?</a></p>
-  </form>
+<!-- 7. Le prix, clair -->
+<section class="soleil" id="prix"><div class="w">
+  <div class="centre"><span class="sur" style="color:var(--ink)">Prix</span><h2>Choisis comment commencer</h2></div>
+  <div class="prix">
+    <article class="vedette" id="carte-offre">
+      <span class="tag">Offre de lancement</span>
+      <h3>Les 30 premières familles</h3>
+      <p class="gros">0 € <small>la 1re année</small></p>
+      <div id="o-places" hidden><div class="jauge"><i></i></div><p class="fin reste-o"></p></div>
+      <ul><li>Tout le jeu, pour tous tes enfants</li><li>En échange : ton avis une fois par mois, dans le groupe Facebook ou sur WhatsApp</li><li>Ensuite 11,95 € par mois, ou tu arrêtes</li></ul>
+      <a class="btn vert" href="parents.html?neuf" data-go>Je prends une place</a>
+    </article>
+    <article>
+      <h3>Abonnement</h3>
+      <p class="gros">11,95 € <small>par mois</small></p>
+      <p class="fin">ou <b>93 € par an</b>, soit 7,75 € par mois (-35 %).</p>
+      <ul><li>Tout le jeu, pour tous tes enfants</li><li>L'espace parents et le suivi</li><li>Sans engagement</li></ul>
+      <a class="btn blanc" href="parents.html?neuf" data-go>Créer son compte</a>
+    </article>
+  </div>
+  <p class="compare">Pour comparer : un cours particulier d'une heure par semaine coûte environ 70 à 120 € par mois (estimation d'après des annonces en ligne). Le jeu complète l'école et les cours, il ne les remplace pas.</p>
 </div></section>
 
-<section class="sable"><div class="w" style="max-width:760px">
+<!-- 8. Les dernières questions -->
+<section class="creme"><div class="w" style="max-width:760px">
   <h2 class="centre">Encore une question ?</h2>
-  <details><summary>Mon enfant doit-il avoir un compte ?</summary><p>Non. Tu crées ton compte parent, puis un profil par enfant. Un prénom ou un surnom suffit.</p></details>
-  <details><summary>Que se passe-t-il après la première année ?</summary><p>Nous t'écrivons avant la fin pour te laisser choisir : 11,95 € par mois, 93 € par an, ou arrêter.</p></details>
-  <details><summary>Puis-je arrêter quand je veux ?</summary><p>Oui. Tu gardes l'accès jusqu'à la fin de la période déjà commencée.</p></details>
-  <details><summary>Que gardez-vous sur mon enfant ?</summary><p>Un prénom ou un surnom, son année, sa partie, son temps de jeu et ses résultats. Tu peux tout télécharger ou tout effacer depuis ton espace.</p></details>
-  <div class="cta"><a class="btn vert" href="parents.html?neuf" data-go>C'est décidé, on embarque</a><img loading="lazy" src="accueil/bateau.webp" width="420" height="371" alt="" style="width:220px"></div>
+  <details><summary>Mon enfant doit-il avoir un compte ?</summary><p>Non. Tu crées ton compte parent, puis une île par enfant. Un prénom ou un surnom suffit.</p></details>
+  <details><summary>Comment marche l'offre des 30 familles ?</summary><p>La première année est gratuite. En échange, tu nous donnes ton avis une fois par mois : tu rejoins le groupe Facebook, ou tu donnes ton numéro pour être ajouté au groupe WhatsApp. Avant la fin de l'année, nous t'écrivons pour te laisser choisir : 11,95 € par mois, 93 € par an, ou arrêter.</p></details>
+  <details><summary>Puis-je arrêter quand je veux ?</summary><p>Oui, en un clic dans l'espace parents. Tu gardes l'accès jusqu'à la fin de la période déjà payée.</p></details>
+  <details><summary>Sur quels appareils ?</summary><p>Téléphone, tablette ou ordinateur, dans le navigateur. La partie suit l'enfant d'un appareil à l'autre.</p></details>
+  <details><summary>Que gardez-vous sur mon enfant ?</summary><p>Un prénom ou un surnom, son année, sa partie, son temps de jeu et ses résultats. Tu peux tout télécharger ou tout effacer depuis ton espace. <a href="confidentialite.html">En savoir plus</a></p></details>
+</div></section>
+
+<section class="dernier" id="inscription"><div class="w centre">
+  <h2>Son île l'attend</h2>
+  <p class="chapo" style="margin-inline:auto">Ton compte en 2 minutes, et ton enfant commence ce soir.</p>
+  <a class="btn" href="parents.html?neuf" data-go>Créer son compte</a>
+  <p class="fin" style="margin-top:14px"><span class="reste-p">1re année offerte aux 30 premières familles.</span> Déjà inscrit ? <a style="color:#fff" href="parents.html?connexion">Se connecter</a></p>
 </div></section>
 </main>
 
-<footer><div class="w"><p><b>L'Archipel des Lumis</b>, le jeu de maths et de français de la 1re à la 6e primaire.</p><p><a href="parents.html?connexion">Se connecter</a> · <a href="parents.html?exemple">Voir un exemple de suivi</a> · <a href="confidentialite.html">Vie privée et cookies</a> · <a href="conditions.html">Conditions de vente</a> · <a href="mentions-legales.html">Mentions légales</a></p><p>Édité par GNST SRL, Rue Notre-Dame 37, 7140 Morlanwelz (Belgique), BE 1038.440.329.</p></div></footer>
+<footer><div class="w">
+  <div class="cols">
+    <div><b style="font:800 1.3rem/1 var(--display)">L'Archipel des Lumis</b><p style="margin-top:10px">Le jeu de maths et de français de la 1re à la 6e primaire.</p></div>
+    <div><h4>Le jeu</h4><ul><li><a href="#essai">Essayer 3 questions</a></li><li><a href="#apprend">Ce qu'il apprend</a></li><li><a href="#prix">Prix</a></li></ul></div>
+    <div><h4>Parents</h4><ul><li><a href="parents.html?neuf" data-go>Créer un compte</a></li><li><a href="parents.html?connexion">Se connecter</a></li><li><a href="parents.html?exemple">Exemple de suivi</a></li></ul></div>
+    <div><h4>Informations</h4><ul><li><a href="conditions.html">Conditions de vente</a></li><li><a href="confidentialite.html">Vie privée et cookies</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="mailto:yo@leebr.be">Contact</a></li></ul></div>
+  </div>
+  <p class="legal">© 2026 GNST SRL · Rue Notre-Dame 37, 7140 Morlanwelz (Belgique) · BE 1038.440.329. Aucun cookie publicitaire ni de mesure d'audience.</p>
+</div></footer>
 
-<div class="pouce cache" id="pouce"><a class="btn" id="pouce-b" href="parents.html?neuf" data-go>Essayer gratuitement</a></div>
+<div class="pouce cache" id="pouce"><a class="btn" href="parents.html?neuf" data-go>Créer son compte</a></div>
 
 <script src="compte/config.js"></script>
 <script>
@@ -315,9 +328,20 @@ const QU={
  4:[['On range 15 pommes par paquets de 3. Combien de paquets ?','5',['12','4']],['Même sens que « maison » ?','demeure',['jardin','route']],['Le bateau part à 12 h 45. Le voyage dure 1 heure. Il arrive à… ?','13 h 45',['13 h 15','12 h 46']]],
  5:[['Maïté achète 6 poires à 2 €. Elle paie avec 20 €. Combien lui rend-on ?','8 €',['12 €','14 €']],['Hier, Gust… (regarder)','a regardé',['regardera','regarde']],['5,8 × 100 = ?','580',['58','5 800']]],
  6:[['Un vélo coûte 140 €. Il y a 20 % de réduction. Il coûte maintenant… ?','112 €',['120 €','28 €']],['Les clés que j’ai… ?','perdues',['perdu','perdus']],['5 + 4 × 6 = ?','29',['54','34']]]};
-const MAIS=[[1,'Maison niveau 1'],[3,'Maison niveau 3'],[5,'Maison niveau 5'],[8,'Le palais, niveau 8']];
-let an=3,tour=0;
 
+const MAIS=[[1,'Maison niveau 1'],[3,'Maison niveau 3'],[5,'Maison niveau 5'],[8,'Le palais, niveau 8']];
+let an=3,tour=0,choisi=0;
+
+/* la promesse qui tourne, comme « La plateforme pour… » */
+const TOURNE=['révise ses tables','apprend à conjuguer','compte la monnaie','lit l’heure','construit son île'];let ti=0;
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!calme)setInterval(()=>{ti=(ti+1)%TOURNE.length;const s=document.createElement('span');s.textContent=TOURNE[ti];$('tourne').replaceChildren(s)},2600);
+/* ce qui arrive dans le jeu, en petites notifications (exemples) */
+const NOT=[['#e9f6ee','✓','Zoé : 9 calculs justes sur 10'],['#fff1c9','🏰','Le palais passe au niveau 3'],['#efe7ff','✨','Nouveau Lumi : Braise !'],['#dff3f6','📖','« Un cheval, des chevaux » : réussi']];let ni=0;
+const notif=()=>{const [c,i,t]=NOT[ni++%NOT.length],d=document.createElement('div');d.className='notif';const b=document.createElement('b');b.style.background=c;b.textContent=i;d.append(b,t);$('notifs').replaceChildren(d)};
+notif();if(!calme)setInterval(notif,3300);
+
+/* l'essai */
 const maison=anime=>{const [n,t]=MAIS[tour],m=$('maison');m.src='accueil/maison-'+n+'.webp';$('niv').textContent=t;m.classList.remove('pop');if(anime){void m.offsetWidth;m.classList.add('pop')}};
 const question=()=>{
   const [q,v,autres]=QU[an][tour];
@@ -329,43 +353,41 @@ const question=()=>{
     $('dit').textContent='Bravo ! La maison grandit.';tour++;maison(true);
     const mienne=an;setTimeout(()=>{if(mienne!==an||tour===0)return;if(tour<3)question();else{$('tour').hidden=true;$('bravo').hidden=false;$('bravo-t').textContent='Trois questions de '+AN[an]+' primaire, et la maison est devenue un palais. Il reste toute une île à construire avec ton enfant.';$('bravo').focus({preventScroll:true})}},1100)};return b}));
 };
-const libelle=()=>{$('envoi').textContent='Créer son compte gratuit'};
-const essai=a=>{an=a;tour=0;$('t-essai').textContent='Essaie trois questions de '+AN[a]+' primaire';$('tour').hidden=false;$('bravo').hidden=true;maison();question();for(const b of $('annees').children)b.setAttribute('aria-pressed',b.dataset.a==$('annee').value)};
-$('annees').append(...[1,2,3,4,5,6].map(a=>{const b=document.createElement('button');b.type='button';b.dataset.a=a;b.setAttribute('aria-pressed','false');const s=document.createElement('small');s.textContent='primaire';b.append(AN[a],s);b.onclick=()=>{$('annee').value=a;$('annee').dispatchEvent(new Event('input',{bubbles:true}));$('annee').dispatchEvent(new Event('change'));$('essai').scrollIntoView()};return b}));
-$('annee').addEventListener('change',()=>{libelle();essai(+$('annee').value||3)});
+const essai=a=>{an=a;tour=0;$('t-essai').textContent='Essaie trois questions de '+AN[a]+' primaire';$('tour').hidden=false;$('bravo').hidden=true;maison();question();for(const b of $('annees').children)b.setAttribute('aria-pressed',+b.dataset.a===choisi)};
+$('annees').append(...[1,2,3,4,5,6].map(a=>{const b=document.createElement('button');b.type='button';b.dataset.a=a;b.setAttribute('aria-pressed','false');const s=document.createElement('small');s.textContent='primaire';b.append(AN[a],s);b.onclick=()=>{choisi=a;essai(a);$('essai').scrollIntoView()};return b}));
 essai(3);
 for(const [n] of MAIS)new Image().src='accueil/maison-'+n+'.webp';
 
-/* carrousel */
-const rail=$('rail'),vues=[...rail.children];
-const ici=()=>{const c=rail.scrollLeft+rail.clientWidth/2;let k=0,d=1e9;vues.forEach((f,i)=>{const e=Math.abs(f.offsetLeft-rail.offsetLeft+f.offsetWidth/2-c);if(e<d){d=e;k=i}});return k};
-const va=k=>{const f=vues[(k+vues.length)%vues.length];rail.scrollTo({left:f.offsetLeft-rail.offsetLeft-(rail.clientWidth-f.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-rail.addEventListener('scroll',()=>{$('pos').textContent=(ici()+1)+' / '+vues.length},{passive:true});
-$('prec').onclick=()=>va(ici()-1);$('suiv').onclick=()=>va(ici()+1);
-rail.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();va(ici()+1)}if(e.key=='ArrowLeft'){e.preventDefault();va(ici()-1)}});
+/* ce qu'il apprend */
+const MAT=[
+ ['Calcul','accueil/jeu-barque.webp','Le jeu de la barque avec la question 6 fois 2','Le calcul mental, en ramant','6 × 2 ? Il rame vers la bonne bouée. Les questions montent avec son niveau.',['Additions, soustractions, tables','Doubles, moitiés, compléments à 10, 100…','Fractions et grands nombres en 5e et 6e']],
+ ['Français','accueil/jeu-francais.webp','Question : un rideau, des… ?','Le mot juste, sans dictée','Un rideau, des rideaux : le pluriel, le féminin, la conjugaison passent tout seuls.',['Orthographe et pluriels','Conjugaison et phrases à remettre en ordre','Lecture et compréhension']],
+ ['Argent et mesures','accueil/jeu-marche.webp','Le jeu du marché avec pièces et billets','Payer au marché, lire l’heure','Il paie le poisson avec les bonnes pièces, rend la monnaie, lit l’heure du bateau.',['Monnaie et rendu','Heures et durées','Mesures et recettes']],
+ ['Problèmes','accueil/jeu-ile.webp','Le village vu du ciel avec palais, port et phare','Des problèmes qui servent','Combien de planches pour réparer le ponton ? Chaque problème fait avancer son île.',['Problèmes de la vie de l’île','Aires et plans en fin de primaire','Un indice si ça coince']],
+ ['Et la récréation','accueil/jeu-nuit.webp','Le village la nuit, avec lanternes et lapins','Des pauses d’action','La nuit des lapins, les fantômes, la livraison : quelques minutes pour souffler, puis on reprend.',['Jeux courts et sans pub','Gagnés en répondant juste','Toujours au doigt, sur téléphone']]];
+const onglet=k=>{[...$('onglets').children].forEach((b,i)=>b.setAttribute('aria-selected',i==k));const [n,src,alt,t,p,l]=MAT[k],img=new Image();img.src=src;img.alt=alt;img.width=1200;img.height=750;img.loading='lazy';
+ const d=document.createElement('div');d.innerHTML='<h3></h3><p class="fin"></p><ul></ul>';d.querySelector('h3').textContent=t;d.querySelector('p').textContent=p;d.querySelector('ul').append(...l.map(x=>{const li=document.createElement('li');li.textContent=x;return li}));$('vue').replaceChildren(img,d)};
+$('onglets').append(...MAT.map((m,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=m[0];b.onclick=()=>onglet(k);return b}));onglet(0);
 
-/* le bouton du bas : caché sur l'accueil, pendant l'essai et sur le formulaire */
+/* le bouton du bas : caché sur la promesse, pendant l'essai, sur les prix et à la fin */
 const vus=new Set(),oeil=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?vus.add(e.target):vus.delete(e.target);$('pouce').classList.toggle('cache',vus.size>0)},{threshold:.12});
-oeil.observe(document.querySelector('.hero'));oeil.observe($('inscription'));oeil.observe($('essai'));
+for(const s of ['.hero','#essai','#prix','#inscription'])oeil.observe(document.querySelector(s));
 
 /* Places de l'offre : le vrai nombre, compté par la base. Sans réponse, la page n'affiche aucun chiffre. */
 const TOT=30,places=n=>{
   if(!Number.isInteger(n)||n<0||n>TOT)return;
-  const t=n>1?'Il reste '+n+' places.':n?'Il reste 1 place.':'';
-  for(const e of document.querySelectorAll('.reste'))e.textContent=t;
-  if(n){$('o-places').hidden=false;document.querySelector('.jauge i').style.width=Math.round(100*(TOT-n)/TOT)+'%';$('o-btn').textContent=n>1?'Je prends une des '+n+' places':'Je prends la dernière place';return}
-  for(const e of document.querySelectorAll('.promo'))e.textContent='Les 30 places offertes sont prises.';
-  $('o-titre').textContent='Les 30 places offertes sont prises';$('o-prix').textContent='11,95 €';$('o-texte').textContent='Par mois, ou 93 € par an. Sans engagement : tu arrêtes quand tu veux.';$('o-btn').textContent='Créer mon compte';
+  if(n){const t=n>1?'Il reste '+n+' places offertes':'Il reste 1 place offerte';for(const e of document.querySelectorAll('.reste-h'))e.textContent='1re année offerte · '+n+(n>1?' places restantes':' place restante');for(const e of document.querySelectorAll('.reste-p'))e.textContent=t+'.';
+   $('o-places').hidden=false;document.querySelector('.jauge i').style.width=Math.round(100*(TOT-n)/TOT)+'%';document.querySelector('.reste-o').textContent=t+' sur 30.';return}
+  $('carte-offre').hidden=true;for(const e of document.querySelectorAll('.reste-h'))e.textContent='Maths et français, sans publicité';for(const e of document.querySelectorAll('.reste-p'))e.textContent='';
+  document.querySelector('.prix').style.gridTemplateColumns='minmax(0,520px)';document.querySelector('.prix').style.justifyContent='center';
 };
 const C=window.COMPTE_CFG||{};
 if(C.url)fetch(C.url+'/rest/v1/rpc/places_offre',{method:'POST',headers:{apikey:C.cle,'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():null).then(places).catch(()=>{});
 
-/* Inscription : tous les boutons mènent au tunnel de l'espace parents, qui reprend l'année choisie ici. */
-const garde=()=>{try{const a=+$('annee').value;localStorage.setItem('inscription',JSON.stringify(a?{annee:a}:{}))}catch(x){}};
+/* Inscription : tous les boutons mènent au tunnel de l'espace parents, qui reprend l'année choisie dans l'essai. */
+const garde=()=>{try{localStorage.setItem('inscription',JSON.stringify(choisi?{annee:choisi}:{}))}catch(x){}};
 for(const l of document.querySelectorAll('a[data-go]'))l.addEventListener('click',garde);
-$('form-inscription').addEventListener('submit',e=>{e.preventDefault();garde();location.href='parents.html?neuf'});
 }
 </script>
-
 </body>
 </html>
