@@ -169,9 +169,9 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 3. Faire comprendre que construire fait avancer :
 - [ ] Progression visible de l'île et des niveaux ; suggestions de construction au bon moment ; « + » de la brume qui explique et ouvre la construction ; écran « il te manque » clair avec le bon jeu (cas de l'école).
 - [x] Habitants : un toucher = l'habitant s'arrête et dit la chose utile à faire maintenant (`conseil` : Lumi à installer, « + », ce qui manque et quel jeu, bâtiment à améliorer, bateau). Toucher la brume ouvre la construction (28 déc. 17 h 30).
-- [ ] Phare seulement au bord de l'eau.
+- [x] Phare seulement au bord de l'eau (Port : 2 cases au plus de l'eau, dans `canB0` ; un phare déjà posé ne bouge pas). 28 déc. 17 h 45.
 4. Ressources :
-- [ ] Trop de bois gratuit (72 bois, 3 coquillages, 2 pièces) : limiter les coupes, repousse plus lente, plafond ; plus de bois éparpillé après le tutoriel ; source limitée pour coquillages et pièces ; chaîne arbre → scierie → atelier → marché (comme blé → moulin → boulangerie).
+- [~] Trop de bois gratuit (fait le 28 déc. 17 h 45 : 2 coupes par jeu pour apprendre, 4 d'avance au plus, plus de coupe au-delà de 40 bois, hache cachée quand on ne peut pas couper ; `coupes`, `BOISMAX`, `G.ct`. Reste : bois éparpillé après le tutoriel, coquillages et pièces, chaîne du bois) (72 bois, 3 coquillages, 2 pièces) : limiter les coupes, repousse plus lente, plafond ; plus de bois éparpillé après le tutoriel ; source limitée pour coquillages et pièces ; chaîne arbre → scierie → atelier → marché (comme blé → moulin → boulangerie).
 5. Plus tard : vélo sur les grandes îles (gagné en construisant, rapide sur les chemins).
 
 ## Plan des étapes
@@ -248,7 +248,8 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Maison : gros bouton « Retour à l'île » (`rS`), « Décorer » en second ; caché pendant qu'on place un nid. Toucher la porte (bord avant gauche, là où le héros entre) = sortir.
 - Testé : partie de visite (Kartié) en 390×700 et 740×360, maison, porte, retour ; monde du Lagon ; deux nouvelles parties au robot ; anciennes parties rechargées sans perte ; aucune erreur.
 - 17 h 30 : habitants qui guident (`conseil`), toucher la brume ouvre la construction.
-- Reste : « construire fait avancer » (progression visible, écran « il te manque » de l'école, phare au bord de l'eau), puis les ressources.
+- 17 h 45 : phare au bord de l'eau ; coupes d'arbres limitées.
+- Reste : progression visible de l'île, écran « il te manque » (école), bois éparpillé, coquillages et pièces, chaîne du bois.
 
 ### 28 décembre 2026 (14 h 54) — construction : retours du bêta-test, partie « Vrais bugs »
 - Dernière entrée programmée = TEST (11 h 54) : séance de construction. Toutes les étapes du plan sont faites sauf K ; le travail est la liste « Retours du bêta-test » de l'auteur, dans l'ordre. Rien touché dans `compte/`, `supabase/`, `parents.html`, pages légales, paiement.
