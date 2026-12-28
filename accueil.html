@@ -355,7 +355,7 @@ const TOT=30,places=n=>{
   for(const e of document.querySelectorAll('.reste'))e.textContent=t;
   if(n){$('o-places').hidden=false;document.querySelector('.jauge i').style.width=Math.round(100*(TOT-n)/TOT)+'%';$('o-btn').textContent=n>1?'Je prends une des '+n+' places':'Je prends la dernière place';return}
   for(const e of document.querySelectorAll('.promo'))e.textContent='Les 30 places offertes sont prises.';
-  $('o-titre').textContent='Les 30 places offertes sont prises';$('o-prix').textContent='11,95 €';$('o-texte').textContent='Par mois, ou 93 € par an. 3 jours d’essai gratuits, sans carte bancaire.';$('o-btn').textContent='Créer mon compte';
+  $('o-titre').textContent='Les 30 places offertes sont prises';$('o-prix').textContent='11,95 €';$('o-texte').textContent='Par mois, ou 93 € par an. Sans engagement : tu arrêtes quand tu veux.';$('o-btn').textContent='Créer mon compte';
 };
 const C=window.COMPTE_CFG||{};
 if(C.url)fetch(C.url+'/rest/v1/rpc/places_offre',{method:'POST',headers:{apikey:C.cle,'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():null).then(places).catch(()=>{});
