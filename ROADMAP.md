@@ -253,6 +253,17 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 29 décembre 2026 (soir) — lot « Finitions » livré par l'auteur et branché
+- Outil : `outils/kit_finitions.py <dossier des zips décompressés>` refait tout (planches, index, maison2.js, kit2.js, cartes).
+- A meubles : 37 dessins dans `maison2.js` (mêmes noms `h_*`, + `h_balle`). `KM[k].a` (point d'appui) et `.e` (emprise) : `sprM` les pose à l'échelle de la grille, appui au centre de l'emprise (le facteur `s` d'avant ne compte plus, sauf la plante qui grandit). Objets de mur peints pour le mur de gauche (`.mur`) : `sprC` défait la pente de `murT` (`MURM`) et les retourne sur le mur du fond ; vignettes du catalogue à plat (`MURM=null`).
+- B : Duplo, Kartié, Tiktak, Brumette redessinés (`L0`–`L3` dans `kit2.js`) ; cartes `cartes/duplo|kartie|tiktak|brumette.webp` (`LUM[i].ca`, retour au dessin d'avant si le fichier manque). Portraits « content / surpris » livrés mais pas encore utilisés. À revoir par l'auteur : le monde écrit sur les cartes (Duplo « Lagon », Kartié « Bois », Tiktak « Brumes », Brumette « Célestes ») ne suit pas leur famille dans le jeu.
+- C : frites (clients de trois quarts, chariot, crabe, mouton, tronc, friterie) aux mêmes chemins `art/corrections/frites_*` ; versions « content » dans `art/finitions/` (pas encore montrées).
+- D : niveaux 2 à 8 de Célestes, Feu, Bois, Brumes en planches `art/mondes/niveaux_<monde>.webp` (même règle `r` que le lot 2).
+- E : Port, une planche par bâtiment (`art/finitions/port_*.webp` ; friterie et beffroi à la place de `art/port3/port_*_n1.webp`). Cinq niveaux pour friterie, potager, beffroi et les dix grands bâtiments (`PNV`, `pNom`, `portB` jusqu'à k=19). `taiB` : même échelle à tous les niveaux, socle qui grandit au plus de 8 % par niveau (`s`, `b` dans l'index). Pièges, enclos et bateau de pêche du lot : pas encore branchés (le piège est animé en pièces). `port_tas_buches` remplace `bois_tas_buches`.
+- F + G : véhicules des six mondes, coquillages (3 dessins sur la plage), planches, jouet en bois (produit de l'atelier à la place du voilier), icônes, dans la planche `art/ressources/prod_sac_farine.webp`.
+- Artifact plein (512 fichiers) : il reçoit A, B (sans les cartes), C, E friterie/beffroi, F, G ; les autres niveaux restent sur le site seulement (le jeu retombe sur le niveau 1 sans erreur).
+- Vérifié : Port niveaux 1 et 5, Feu et Célestes niveaux 1 et 5, maison avec tous les meubles (390 et 430 de large), fiche de Duplo, carte des mondes, jeu des frites, partie ancienne sans perte (22/60/40/133), deux robots (téléphone et tablette couchée) sans erreur.
+
 ### 29 décembre 2026 — demande d'art kit « lot Finitions » envoyée à l'auteur
 - Document : https://claude.ai/artifact/DtZKZiCGYU2zhBe4zJNxMu (Claude Docs). Lots, dans l'ordre : A meubles de la maison dans la perspective 2:1 des intérieurs (37 images, noms `h_*` actuels), B les quatre premiers Lumis (Duplo, Kartié, Tiktak, Brumette) dans le style des 100 autres (`lumi_<nom>`, `_carte`, `_content`, `_surpris`), C clients des frites vus de 3/4 (`frites_client_<n>_attend|_content`), D niveaux 2-5 de Célestes, Bois, Feu, Brumes (format du lot 2), E Port ancien style (friterie, beffroi, potager, 10 bâtiments, enclos, piège, bateau de pêche, bûches), F véhicules `world_<monde>_vehicule`, G coquillages de plage, planches, jouet en bois.
 - À l'arrivée d'un lot : le ranger en planches (limite de 512 fichiers dans la version Claude), le brancher, vérifier comme le dit la dernière section du document.
