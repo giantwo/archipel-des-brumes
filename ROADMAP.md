@@ -150,9 +150,9 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (gênant, en ligne seulement) Bulles du potager (pommes, carottes, citrouille), blé porté et bulle du champ : leurs images n'étaient pas en ligne (limite de 512 fichiers). Corrigé le 28 déc. 21 h : rangées avec les planches dans la planche `art/ressources/prod_sac_farine.webp` (agrandie, la farine garde sa place). Restent hors ligne : les éléments des quatre jeux d'arcade retirés.
 - [x] (bloquant en couché) Tutoriel, « Qui se cache là ? » : en 740×360 et 640×360, la flèche du bord se dessinait sur le marché ; la toucher ouvrait le marché au lieu d'aller au Lumi (les robots restaient bloqués à chaque fois). Corrigé le 29 déc. 0 h : la flèche du bord passe avant tout ce qui est dessous.
 - [x] (gênant) Leçon « Coupe un arbre » proposée avec 40 bois ou plus (ou sans coupe disponible) : l'enfant touchait l'arbre et Basile disait « réserve pleine », la flèche restait. Corrigé le 29 déc. 0 h : la leçon attend qu'on puisse vraiment couper.
-- [ ] (joli) Maison, nid du Lumi : la flèche au-dessus de « OK » cache le compteur de bois.
+- [x] (joli) Maison, nid du Lumi : la flèche au-dessus de « OK » cachait le compteur de bois. Corrigé le 29 déc. 9 h : une flèche qui tomberait sur un compteur (`.rs`, `#res`) se met sous le bouton, pointe vers le haut.
 - [ ] (joli) La bulle de Basile (en bas, quelques secondes) peut couvrir un bâtiment : le toucher à cet endroit ne l'ouvre pas.
-- [ ] (joli) En arrivant dans un monde fini, un visiteur peut arriver tout de suite : « Un Lumi est arrivé » en même temps que « Une nouvelle île t'attend ! ».
+- [x] (joli) En arrivant dans un monde fini, un visiteur pouvait arriver tout de suite (« Un Lumi est arrivé » en même temps que « Une nouvelle île t'attend ! »). Corrigé le 29 déc. 9 h : aucun visiteur pendant la minute qui suit un voyage (`arrT`).
 
 
 ### Retours du bêta-test de l'auteur (28 déc., 12 h à 14 h) — à traiter dans cet ordre
@@ -249,6 +249,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 29 décembre 2026 (8 h 54) — séance TEST : nouvelles parties, partie de visite, deux finitions
+- Dernière entrée = TEST (0 h), mais il n'y a plus rien à construire (tout est fait sauf K ; vélo et suite en attente des réponses de l'auteur aux questions du 29 déc. 0 h, **pas reposées**) : séance TEST et finitions « joli » sûres, comme prévu.
+- Robot refait (bloc-notes : `lib.py` avec toucher par CDP, `robot.py`, `visite.py`) : 7 nouvelles parties en 390×700 (deux), 360×600, 740×360, 640×360 et 1024×700, de 240 à 480 touchers, rechargées au milieu sans rien perdre ; tutoriel fini dans 5 (les deux autres encore à la barque, réponses au hasard). Aucune erreur dans la console.
+- Partie de visite (7 îles : 22 bâtiments au Port, 60 dans les mondes, 40 Lumis, 133 décorations) en 390×700, 740×360 et 1024×700 : Kartié → Montre-moi → Entrer → nid → OK → Retour à l'île, jeux, carte, voyages (Lagon, Glaces, Feu) ; sauvée et rechargée identique.
+- Corrigé (joli) : flèche sur le compteur de bois dans la maison ; visiteur juste à l'arrivée dans un monde (vérifié : aucun visiteur juste après le voyage, un visiteur possible ensuite).
+- Publié : `index.html` (version 1798532209-43b1). Aucune image nouvelle.
+- Reste : K (4 janv.) ; jeux et refuges des mondes sur le fond du Port (question à l'auteur) ; autres « joli » ouverts. Prochaine séance : construction impossible → finitions « joli » sûres ou TEST.
 
 ### 29 décembre 2026 (0 h) — séance TEST : tutoriel en couché, chaîne du bois, « Il te manque »
 - Dernière entrée = construction (20 h 54) : séance TEST. Toutes les étapes sont faites sauf K (4 janv.) ; les retours du bêta-test sont tous traités, sauf le vélo (« plus tard »).
