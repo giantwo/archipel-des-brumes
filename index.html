@@ -68,6 +68,8 @@ body:has(#mer) #toast{display:none}@media(max-height:480px){#mer .bat{bottom:36%
 #cards,#rc,.ray{touch-action:pan-y;overscroll-behavior-x:contain}
 #ask>div{position:relative}#ask .fx{position:absolute;top:6px;right:6px;width:44px;height:44px;min-height:0;padding:0;border-radius:50%!important;font:800 22px/1 Nunito,sans-serif;border:3px solid var(--ink)!important;border-image:none!important;background:#fff6df!important;color:var(--ink);z-index:2}
 #ro{left:50%!important;top:64px!important;transform:translateX(-50%)!important}
+/* téléphone debout : Retourner / Ranger / OK sur toute la largeur, sans écraser leurs mots ni chevaucher Sortir (TEST du 29 déc. 15 h) ; OK suffit pour sortir de la pose */
+@media(max-width:600px) and (orientation:portrait){body:has(#ro:not([hidden])) #quit{visibility:hidden}#ov.mai #ro{left:8px!important;right:8px;transform:none!important;justify-content:center;gap:8px}#ov.mai #ro button{font-size:17px;min-height:50px;padding:4px 14px;white-space:nowrap}}
 #conf button{white-space:nowrap}
 body:has(#conf:not([hidden])) #toast{display:none!important}
 @media(max-width:560px){#conf{gap:4px;padding-left:4px;padding-right:4px}#conf button{font-size:17px!important;min-height:50px!important;border-width:18px 18px 20px 18px!important;flex:1 1 0;max-width:150px}}
@@ -2313,12 +2315,14 @@ function partir(n){const a=G.ile||0;if(n===a)return;const neuf=!ouvI(n);G.iles=G
  Object.assign(G,{ext:[],trn:0},s||{bat:[],deco:[],deb:[],fin:0,abi:[],proj:null,trn:1},{ile:n,vis:null});
  setTool(null);surIle();rangeUneFois();WK=[];restat();paintGround();const[x,y]=quai();G.px=x+.5;G.py=y+.5;sync();path=[];goal=null;trail=[];pan=[0,0];cam=I(G.px,G.py,20);walkers();hud();save();
  const nom=nomIle(n);say('Basile',neuf?['Bienvenue sur '+nom+' !','La brume cache l’île. Construis pour la chasser !']:['Te revoilà sur '+nom+' !'])}
-function traversee(n){const t=document.createElement('div');t.id='trav';const im=new Image;im.src=KIT.voilier;im.alt='';const p=document.createElement('p');p.textContent='En route vers '+nomIle(n)+' !';t.append(im,p);document.body.append(t);
+function traversee(n){const t=document.createElement('div');t.id='trav';const vh=n>=1&&n<=6&&'world_'+MID[n-1]+'_vehicule',im=vh&&AI[vh]?imA(vh):new Image;if(!(vh&&AI[vh]))im.src=KIT.voilier;im.alt='';/* le véhicule du monde, comme au premier voyage */const p=document.createElement('p');p.textContent='En route vers '+nomIle(n)+' !';t.append(im,p);document.body.append(t);
  beep(392,494,587,784);speak(p.textContent);arrT=performance.now();keys?.clear?.();path=[];setTimeout(()=>partir(n),1300);setTimeout(()=>{t.classList.add('fin');setTimeout(()=>t.remove(),700)},2400)}
 /* la carte : le village et les six mondes, tous visibles */
 const uA=id=>window.ART?.images?.[id]?.f||'',MID=['lagon','glaces','ciel','bois','feu','brumes'],MNC=['Lagon Lumineux','Hautes Glaces','Îles Célestes','Bois Clairs','Terres de Feu','Brumes Anciennes'];
 const MPH=['Des jardins de corail dans l’eau turquoise.','Un château de cristal sous les aurores.','Des îles qui flottent dans les nuages.','Une forêt d’arbres géants.','Des volcans et une grande forge.','De vieilles pierres pleines de magie.'];
-const imA=(id,cl)=>{const i=new Image;i.src=uA(id);i.alt='';i.className=cl||'';return i};
+/* une image rangée dans une planche (champ c) : seulement son morceau, jamais toute la planche (TEST du 29 déc. 15 h : véhicule du voyage, leçons du potager, des planches et des bâtiments du Port) */
+const PLF={};for(const k in AI)if(AI[k].f)PLF[AI[k].f]=(PLF[AI[k].f]||0)+1;/* fichiers partagés par plusieurs images = planches */
+const imA=(id,cl)=>{const i=new Image;i.alt='';i.className=cl||'';const a=AI[id];if(a?.c&&PLF[a.f]>1){const put=()=>{const c=IM['@'+id];if(!c)return;try{i.src=c.toDataURL?c.toDataURL():c.src}catch(e){}};if(aim(id))put();else aimP(id).then(put)}else i.src=uA(id);return i};
 function voyage(){$('mond')?.remove();tq=[];$('toast').hidden=true;keys?.clear?.();path=[];const N=nIles(),a=G.ile||0,pr=choixOK(),ch=pr&&N<7,d=document.createElement('div');d.id='mond';d.setAttribute('role','dialog');d.setAttribute('aria-label','La carte des mondes');d.style.backgroundImage='url('+uA('fond_carte_archipel')+')';
  const h=document.createElement('h2'),g=document.createElement('div'),x=document.createElement('button');h.textContent=ch?'Choisis ta nouvelle île !':'Où veux-tu aller ?';g.className='g';x.className='croix';x.textContent='✕';x.setAttribute('aria-label','Fermer');x.onclick=()=>d.remove();
  const T=(img,nom,cl,ic,f)=>{const b=document.createElement('button'),t=document.createElement('b');b.className=cl;t.textContent=nom;b.append(imA(img,'w'),t);if(ic)b.append(imA(ic,'ic'));b.onclick=f;g.append(b)};
