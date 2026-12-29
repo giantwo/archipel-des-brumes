@@ -155,6 +155,11 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (bloquant en couché) « Le plan » en téléphone couché (740×360, 640×360) : Effacer et **Valider** étaient sous le bord de l'écran, impossible de finir le jeu. Corrigé le 29 déc. midi : en couché, consigne, message et boutons à gauche, quadrillage à droite à la hauteur de l'écran. Vérifié pour tous les jeux pour apprendre (22 écrans × 6 années) en 740×360, 640×360, 360×600, 390×700, 1024×600 : plus aucun bouton hors de l'écran.
 - [x] (gênant) Fiche d'un Lumi (album « Mes Lumis ») : la carte était si grande que « Viens avec moi ! », « Dans l'équipe ! » et « Fermer » sortaient de la fenêtre en téléphone couché (et « Fermer » en debout et sur tablette). Corrigé le 29 déc. midi : carte à gauche et boutons à droite en couché et sur tablette couchée, carte plus petite sur petit téléphone debout.
 - [x] (joli) Maison en téléphone couché : la bulle « Merci ! Maintenant, j'habite ici. » cachait « Retour à l'île ». Corrigé le 29 déc. midi : bulle à gauche, sous la pièce.
+- [x] (gênant) Images rangées en planche montrées dans une page (`imA`) : au premier voyage lointain, **toute la planche** (farine, pommes, véhicules…) s'affichait à la place du véhicule ; pareil dans les fenêtres « Nouveau ! » des récoltes, des planches et des bâtiments du Port (cinq niveaux côte à côte). Corrigé le 29 déc. 15 h : `imA` ne montre que le morceau (`c`) quand le fichier est partagé (`PLF`).
+- [x] (joli) Trajet rapide vers un monde : le voilier pour tous. Maintenant le véhicule du monde (ballon des Célestes, barque de feu…), voilier pour le Port et les îles lointaines.
+- [x] (gênant) Maison, téléphone debout : pendant la pose d'un meuble, « Retourner », « Ranger », « OK » étaient serrés (mots coupés : « Retourne », « Range ») et « Retourner » passait sur « Sortir ». Corrigé le 29 déc. 15 h : rangée sur toute la largeur, « Sortir » caché pendant la pose (OK la termine).
+- [ ] (joli) Maison : un objet de mur (tableau, horloge) arrive par-dessus un vitrail peint du kit ; l'enfant peut le glisser ailleurs.
+- [ ] (version Claude seulement) 106 fichiers de `art/index.json` ne sont pas en ligne (limite de 512 fichiers) : niveaux du Port du lot Finitions, niveaux 2 à 8 de Célestes, Bois, Feu, Brumes, quelques décors. En ligne, le jeu retombe sur l'ancien dessin, mais la console montre des erreurs 404 (13 au Port de la partie de visite). Le site (GitHub Pages) a tout. Possible : regrouper ces planches dans un fichier déjà en ligne, à décider avec l'auteur.
 - [x] (joli) En arrivant dans un monde fini, un visiteur pouvait arriver tout de suite (« Un Lumi est arrivé » en même temps que « Une nouvelle île t'attend ! »). Corrigé le 29 déc. 9 h : aucun visiteur pendant la minute qui suit un voyage (`arrT`).
 
 
@@ -252,6 +257,15 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 29 décembre 2026 (14 h 54) — séance TEST : le lot « Finitions » au doigt
+- Dernière entrée = branchement du lot « Finitions » (construction) : séance TEST, centrée sur ce lot. Tout le plan est fait sauf K ; questions du 29 déc. 0 h toujours sans réponse : pas reposées.
+- Robot refait (bloc-notes : `lib.py` toucher, glisser et pincer par CDP, `suit` = fenêtre, flèche `#fleche`, flèche du bord `flB` ; `robot.py`). 6 nouvelles parties (1re à 6e) en 390×700 (deux), 360×600, 740×360, 640×360, 1024×700 : tutoriel fini dans les six, rechargées au milieu sans perte. Partie de visite au hasard (360 touchers) en 390×700, 360×600, 740×360, 1024×700 : rechargée sans perte ; un robot a ouvert une île lointaine et y a construit. Aucune erreur dans la console.
+- Vérifié au doigt : Kartié → Montre-moi → Entrer → nid → OK (quatre formats) ; Décorer, achat et pose de canapé, aquarium, tableau, horloge (meubles du lot : bonne perspective) ; fiches de Duplo, Kartié, Tiktak, Brumette ; Friterie → Jouer → livraison (clients du lot) → Sortir ; voyages vers Célestes et Feu ; coquillage ramassé (+1) ; Port dézoomé (niveaux du lot) ; partie de visite sauvée et rechargée identique (7 îles, 22 bâtiments au Port, niveaux, 40 Lumis, 514 objets).
+- Trouvé et corrigé : planche entière montrée au premier voyage et dans les leçons (gênant), boutons de pose de la maison en téléphone debout (gênant), véhicule du trajet rapide (joli). Voir « Problèmes connus ».
+- Copie « comme en ligne » (seulement les 512 fichiers de la version Claude) : le jeu marche, mais 13 erreurs 404 au Port (images du lot pas en ligne, limite de 512) : noté.
+- Publié : `index.html` (version 1798555454-3858). Aucune image nouvelle (les véhicules sont déjà dans la planche en ligne).
+- Reste : K (4 janv.) ; réponses de l'auteur ; place dans la version Claude pour les images du lot. Prochaine séance : construction impossible → finitions « joli » sûres ou TEST (mondes, enclos et pièges au doigt).
 
 ### 29 décembre 2026 (soir) — lot « Finitions » livré par l'auteur et branché
 - Outil : `outils/kit_finitions.py <dossier des zips décompressés>` refait tout (planches, index, maison2.js, kit2.js, cartes).
