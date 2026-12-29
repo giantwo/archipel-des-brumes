@@ -163,7 +163,8 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (joli) En arrivant dans un monde fini, un visiteur pouvait arriver tout de suite (« Un Lumi est arrivé » en même temps que « Une nouvelle île t'attend ! »). Corrigé le 29 déc. 9 h : aucun visiteur pendant la minute qui suit un voyage (`arrT`).
 - [x] (gênant) Fenêtre d'un bâtiment (Jouer / Améliorer) en petit téléphone debout 360×600 : le bouton Améliorer était coupé en bas, **le prix ne se voyait pas** (bouton de 160 px de haut, texte sur trois lignes). En tablette 1024×700, « Sortir » coupé. Corrigé le 29 déc. 21 h : fenêtre plus compacte (dessin plus petit, boutons moins épais, « Améliorer » sur une ligne et le prix dessous) pour les écrans debout de 660 px de haut au plus et les tablettes de 661 à 760 px de haut.
 - [x] (joli) Piège et enclos : la 1re fois, la fenêtre « Carottes mauves » s'ouvrait sans la botte de carottes (image pas encore chargée). Corrigé le 29 déc. 21 h : `menuBat` attend les images (`avecArt`) avant d'ouvrir le piège et l'enclos.
-- [ ] (joli) Pendant que la caméra montre un but (après « Montre-moi ! », environ 4 s), glisser la carte ne sert à rien : elle revient vers le but puis vers le héros.
+- [x] (joli) Pendant que la caméra montre un but (après « Montre-moi ! », environ 4 s), glisser la carte ne servait à rien : elle revenait vers le but puis vers le héros. Corrigé le 30 déc. 0 h : glisser arrête ce vol (`vol=null` au début du glissé), la vue reste où l'enfant l'a mise ; pareil après « Une nouvelle terre sort de l'eau » (`v0`).
+- [x] (joli) Jeu des frites : les clients « contents » du lot Finitions n'étaient pas montrés. Fait le 30 déc. 0 h : le client servi sautille, content, 1,2 s (`heu`, `q_kc1..3`), puis le suivant arrive. Images rangées sous `art/corrections/frites_client_<n>.webp` (déjà en ligne) par `outils/regrouper_frites.py` : aucun fichier nouveau.
 
 
 ### Retours du bêta-test de l'auteur (28 déc., 12 h à 14 h) — à traiter dans cet ordre
@@ -260,6 +261,13 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 30 décembre 2026 (0 h, séance de 29 déc. 23 h 54) — construction sans étape à construire : deux finitions sûres
+- Dernière entrée = TEST (20 h 54) : séance de construction. Tout le plan est fait sauf K (4 janv.) ; questions du 29 déc. 0 h toujours sans réponse : pas reposées. Version en ligne vérifiée identique au dépôt avant de commencer (sauf `compte/`, voulu).
+- Fait : (1) jeu des frites, le client servi devient « content » (image de l'auteur du lot Finitions, jusque-là inutilisée) et sautille avant que le suivant arrive ; (2) glisser la carte pendant que la caméra montre un but rend la main à l'enfant (« glisser = regarder »). Voir « Problèmes connus ».
+- Testé au doigt (toucher et glisser par CDP, bloc-notes `lib.py`, `t2`–`t5`) en 390×700, 360×600, 740×360, 1024×700 : deux livraisons par format (client content vu sur les captures, bonne image), « Montre-moi ! » puis glissé (la vue reste 3,5 s après) ; partie de visite (7 îles, 22 bâtiments au Port, 10 par monde, 40 Lumis) jouée 70 touchers au hasard, sauvée et rechargée identique dans les quatre formats ; nouvelle partie (2e) jusqu'au ponton avec un glissé pendant le tutoriel. Copie « comme en ligne » (les 512 fichiers) : clients contents chargés, aucune 404 du jeu. Aucune erreur dans la console.
+- Publié : `index.html`, `art/index.js`, `art/index.json`, `art/corrections/frites_client_1..3.webp` (version 1798585880-dbd8, toujours 512 fichiers).
+- Reste : K (4 janv.) ; réponses de l'auteur ; portraits « content / surpris » des quatre premiers Lumis encore inutilisés. Prochaine séance : TEST (maison en Décorer en 360×600, jeux des mondes, nouvelle partie jusqu'à la fin du tutoriel).
 
 ### 29 décembre 2026 (20 h 54) — séance TEST : mondes au doigt, piège et enclos
 - Dernière entrée = construction (17 h 54) : séance TEST. Tout le plan est fait sauf K (4 janv.) ; questions du 29 déc. 0 h toujours sans réponse : pas reposées. Version en ligne vérifiée identique au dépôt avant de commencer.
