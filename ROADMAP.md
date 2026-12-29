@@ -159,7 +159,7 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (joli) Trajet rapide vers un monde : le voilier pour tous. Maintenant le véhicule du monde (ballon des Célestes, barque de feu…), voilier pour le Port et les îles lointaines.
 - [x] (gênant) Maison, téléphone debout : pendant la pose d'un meuble, « Retourner », « Ranger », « OK » étaient serrés (mots coupés : « Retourne », « Range ») et « Retourner » passait sur « Sortir ». Corrigé le 29 déc. 15 h : rangée sur toute la largeur, « Sortir » caché pendant la pose (OK la termine).
 - [ ] (joli) Maison : un objet de mur (tableau, horloge) arrive par-dessus un vitrail peint du kit ; l'enfant peut le glisser ailleurs.
-- [ ] (version Claude seulement) 106 fichiers de `art/index.json` ne sont pas en ligne (limite de 512 fichiers) : niveaux du Port du lot Finitions, niveaux 2 à 8 de Célestes, Bois, Feu, Brumes, quelques décors. En ligne, le jeu retombe sur l'ancien dessin, mais la console montre des erreurs 404 (13 au Port de la partie de visite). Le site (GitHub Pages) a tout. Possible : regrouper ces planches dans un fichier déjà en ligne, à décider avec l'auteur.
+- [x] (version Claude seulement) Images du lot Finitions pas en ligne (limite de 512 fichiers), erreurs 404 dans la console. Corrigé le 29 déc. 18 h : `outils/regrouper_enligne.py` colle chaque planche sous une image déjà en ligne (hôte : vieux `bat_*_n1_avant` des dix grands bâtiments, `port3/port_potager_n1`, `port3/port_bateau_peche`, anciennes pièces `pieces/piece_*` pour les niveaux des quatre mondes et les deux paysages du titre). Champ `hote` dans l'index ; le titre lit ces paysages par `aimP` (`toBlob`). Restent hors ligne seulement des images que le jeu ne demande pas (vues arrière, éléments des jeux d'arcade retirés, quelques décors du kit Port). Pour un prochain lot : même méthode, jamais de fichier nouveau.
 - [x] (joli) En arrivant dans un monde fini, un visiteur pouvait arriver tout de suite (« Un Lumi est arrivé » en même temps que « Une nouvelle île t'attend ! »). Corrigé le 29 déc. 9 h : aucun visiteur pendant la minute qui suit un voyage (`arrT`).
 
 
@@ -257,6 +257,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 29 décembre 2026 (17 h 54) — construction : les images du lot « Finitions » en ligne
+- Dernière entrée = TEST (14 h 54) : séance de construction. Plus d'étape à construire (tout est fait sauf K, 4 janv.) ; questions du 29 déc. 0 h toujours sans réponse : pas reposées. Travail choisi : le problème connu « 106 fichiers pas en ligne », parce qu'en ligne le Port et quatre mondes montraient encore les anciens dessins au lieu des images de l'auteur, avec des erreurs 404.
+- Mesuré d'abord sur une copie « comme en ligne » (les 512 fichiers de la version Claude) : 13 fichiers manquants au Port, un par monde pour Célestes, Bois, Feu, Brumes, et le paysage du titre deux jours sur trois.
+- Fait : 18 planches collées sous 18 images déjà en ligne (voir « Problèmes connus »), `art/index.json` et `index.js` mis à jour, titre qui lit ses paysages dans la planche. Aucun fichier nouveau, aucun fichier retiré ; les fichiers d'origine restent dans le dépôt.
+- Testé : 419 images comparées une à une entre l'ancien site et la copie en ligne (mêmes tailles et mêmes couleurs) ; Port et les six mondes de la partie de visite en 390×700, 360×600, 740×360, 1024×700 : **zéro erreur 404, zéro erreur dans la console** ; captures regardées (potager niveau 3, bûches, Astrolabe des Célestes niveau 5, paysage « horloge » du titre en debout et en couché) ; partie de visite (7 îles) sauvée et rechargée identique dans les quatre formats ; nouvelle partie (1re) jusqu'au début du tutoriel sans erreur.
+- Publié : `index.html`, `art/index.js`, `art/index.json` et les 18 images hôtes (version 1798564430-d24a) ; vérifié après coup que les 512 fichiers en ligne sont ceux du dépôt (sauf `compte/`, voulu).
+- Reste : K (4 janv.) ; réponses de l'auteur. Prochaine séance : TEST (mondes au doigt avec leurs nouveaux niveaux, enclos et pièges).
 
 ### 29 décembre 2026 (14 h 54) — séance TEST : le lot « Finitions » au doigt
 - Dernière entrée = branchement du lot « Finitions » (construction) : séance TEST, centrée sur ce lot. Tout le plan est fait sauf K ; questions du 29 déc. 0 h toujours sans réponse : pas reposées.
