@@ -137,7 +137,7 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (joli) Boutons des fenêtres : « Montre-moi ! » coupé en deux (« ! » seul en dessous) en 360 px ; en couché, « Gagner des coquillages » coupé au bord. Corrigé le 28 déc. 0 h (`boite`) : espace insécable avant « ! » et « ? », un bouton court reste sur une ligne si la place suffit, un mot trop long rapetisse (13 px au plus petit).
 - [x] (joli) La fenêtre « … n'a pas encore de lit » pouvait s'ouvrir pendant le chargement de la maison (« Entre dans ta maison » alors qu'on y entre). Corrigé : rien pendant `#charge` (aussi pour les leçons, `calme`).
 - [ ] (joli) En couché, les icônes des boutons « Gagner du bois… » (fenêtre « Il te manque ») sont écrasées à presque rien ; les remettre à leur taille fait déborder le texte. Laissé tel quel.
-- [ ] (joli) En couché, la consigne du haut (deux lignes) cache le haut du bâtiment qui est juste au-dessus du héros : le toucher à cet endroit ne l'ouvre pas (le reste du bâtiment marche).
+- [x] (joli) En couché, la consigne du haut (deux lignes) cache le haut du bâtiment qui est juste au-dessus du héros : le toucher à cet endroit ne l'ouvre pas. Corrigé le 29 déc. midi : la consigne n'a pas d'action, elle laisse passer les touchers (`#goal` `pointer-events:none`).
 - [ ] (joli) Refuges des mondes : derrière la pièce, le fond est celui du Port (même remarque que les jeux des mondes).
 - [x] (gênant) Partie chargée avec un Lumi sans lit : un visiteur arrivait avant la fenêtre « … n'a pas encore de lit » (Basile « Va vite le chercher ! » sous la consigne « Entre dans ta maison »). Corrigé le 28 déc. 9 h : pas de visiteur tant que cette fenêtre n'a pas été montrée (`visiteur`).
 - [x] (gênant) Dans un monde, le voilier du ponton (13,21) cachait la moitié d'un bâtiment posé juste derrière (champignon des Bois Clairs dans la partie de visite) : toucher le milieu du bâtiment ouvrait la carte, surtout quand le but était le bateau. Corrigé le 28 déc. midi : le voilier ne prend que les touchers sur sa coque (70 px au-dessus de son pied) quand un bâtiment est touché derrière lui.
@@ -146,12 +146,15 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [ ] (joli) Une leçon (« Nouveau ! ») peut s'ouvrir par-dessus l'écran d'une maison si elle a été décidée juste avant d'entrer (vu une fois en test, en ouvrant un refuge par le code). Fenêtre normale, sans blocage.
 - [ ] (joli) Téléphone couché 740×360 : la « flèche du bord » qui montre la maison se dessine presque au milieu de l'écran (peu de hauteur entre la consigne et les boutons) ; elle montre la bonne direction et se touche.
 - [ ] (joli) Potager, « 9 tomates et encore 9 » : chaque groupe passe à la ligne (8 + 1) sur tablette ; lisible.
-- [ ] (joli) En couché, le héros est vers le haut de l'écran : un bâtiment juste derrière lui passe sous la consigne et son toucher prend la consigne (vu avec la scierie). Même cas que plus haut.
+- [x] (joli) En couché, le héros est vers le haut de l'écran : un bâtiment juste derrière lui passe sous la consigne et son toucher prend la consigne (vu avec la scierie). Corrigé avec le cas plus haut (29 déc. midi).
 - [x] (gênant, en ligne seulement) Bulles du potager (pommes, carottes, citrouille), blé porté et bulle du champ : leurs images n'étaient pas en ligne (limite de 512 fichiers). Corrigé le 28 déc. 21 h : rangées avec les planches dans la planche `art/ressources/prod_sac_farine.webp` (agrandie, la farine garde sa place). Restent hors ligne : les éléments des quatre jeux d'arcade retirés.
 - [x] (bloquant en couché) Tutoriel, « Qui se cache là ? » : en 740×360 et 640×360, la flèche du bord se dessinait sur le marché ; la toucher ouvrait le marché au lieu d'aller au Lumi (les robots restaient bloqués à chaque fois). Corrigé le 29 déc. 0 h : la flèche du bord passe avant tout ce qui est dessous.
 - [x] (gênant) Leçon « Coupe un arbre » proposée avec 40 bois ou plus (ou sans coupe disponible) : l'enfant touchait l'arbre et Basile disait « réserve pleine », la flèche restait. Corrigé le 29 déc. 0 h : la leçon attend qu'on puisse vraiment couper.
 - [x] (joli) Maison, nid du Lumi : la flèche au-dessus de « OK » cachait le compteur de bois. Corrigé le 29 déc. 9 h : une flèche qui tomberait sur un compteur (`.rs`, `#res`) se met sous le bouton, pointe vers le haut.
 - [ ] (joli) La bulle de Basile (en bas, quelques secondes) peut couvrir un bâtiment : le toucher à cet endroit ne l'ouvre pas.
+- [x] (bloquant en couché) « Le plan » en téléphone couché (740×360, 640×360) : Effacer et **Valider** étaient sous le bord de l'écran, impossible de finir le jeu. Corrigé le 29 déc. midi : en couché, consigne, message et boutons à gauche, quadrillage à droite à la hauteur de l'écran. Vérifié pour tous les jeux pour apprendre (22 écrans × 6 années) en 740×360, 640×360, 360×600, 390×700, 1024×600 : plus aucun bouton hors de l'écran.
+- [x] (gênant) Fiche d'un Lumi (album « Mes Lumis ») : la carte était si grande que « Viens avec moi ! », « Dans l'équipe ! » et « Fermer » sortaient de la fenêtre en téléphone couché (et « Fermer » en debout et sur tablette). Corrigé le 29 déc. midi : carte à gauche et boutons à droite en couché et sur tablette couchée, carte plus petite sur petit téléphone debout.
+- [x] (joli) Maison en téléphone couché : la bulle « Merci ! Maintenant, j'habite ici. » cachait « Retour à l'île ». Corrigé le 29 déc. midi : bulle à gauche, sous la pièce.
 - [x] (joli) En arrivant dans un monde fini, un visiteur pouvait arriver tout de suite (« Un Lumi est arrivé » en même temps que « Une nouvelle île t'attend ! »). Corrigé le 29 déc. 9 h : aucun visiteur pendant la minute qui suit un voyage (`arrT`).
 
 
@@ -249,6 +252,15 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 29 décembre 2026 (11 h 54) — séance de construction sans étape à construire → TEST et corrections
+- Dernière entrée = TEST (8 h 54), donc construction ; mais tout est fait sauf K (4 janv.), et le vélo et la suite attendent les réponses de l'auteur aux questions du 29 déc. 0 h (**pas reposées**). Séance TEST, corrections seulement.
+- Robot refait (bloc-notes : `robot.py` toucher par CDP, `visite.py`, `box.py`, `plan.py`, `debord.py` qui ouvre les 22 écrans pour apprendre dans les six années et cherche les boutons hors de l'écran). 9 nouvelles parties en 390×700, 360×600, 740×360, 640×360, 1024×700 (120 à 450 touchers), rechargées au milieu sans perte ; tutoriel fini dans 7. Partie de visite (7 îles) au hasard en 390×700, 740×360, 1024×700 : voyage dans un monde, Lumi trouvé, rechargée sans perte. Aucune erreur dans la console.
+- Trouvé et corrigé : (bloquant en couché) Valider du « Plan » hors de l'écran ; (gênant) boutons de la fiche d'un Lumi hors de la fenêtre ; (joli) bulle de la maison sur « Retour à l'île » en couché ; (joli) consigne du haut qui prenait les touchers des bâtiments dessous. Voir « Problèmes connus ».
+- Vérifié au doigt : Kartié → Montre-moi → Entrer → nid → OK → Retour à l'île (740×360, 390×700, 1024×700) ; Mon île → Mes Lumis → Solaro → Viens avec moi (740×360, 390×700) ; 2 nouvelles parties après correction (740×360 et 390×700) jusqu'à la fin du tutoriel.
+- Publié : `index.html` (version 1798544513-382a). Aucune image nouvelle.
+- Reste : K (4 janv.) ; réponses de l'auteur ; « joli » encore ouverts. Prochaine séance : TEST (couvrir les mondes, la maison en Décorer, les pièges et l'enclos au doigt).
+
 
 ### 29 décembre 2026 (8 h 54) — séance TEST : nouvelles parties, partie de visite, deux finitions
 - Dernière entrée = TEST (0 h), mais il n'y a plus rien à construire (tout est fait sauf K ; vélo et suite en attente des réponses de l'auteur aux questions du 29 déc. 0 h, **pas reposées**) : séance TEST et finitions « joli » sûres, comme prévu.
