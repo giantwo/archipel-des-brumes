@@ -253,6 +253,10 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 
 ## Journal
 
+### 29 décembre 2026 — demande d'art kit « lot Finitions » envoyée à l'auteur
+- Document : https://claude.ai/artifact/DtZKZiCGYU2zhBe4zJNxMu (Claude Docs). Lots, dans l'ordre : A meubles de la maison dans la perspective 2:1 des intérieurs (37 images, noms `h_*` actuels), B les quatre premiers Lumis (Duplo, Kartié, Tiktak, Brumette) dans le style des 100 autres (`lumi_<nom>`, `_carte`, `_content`, `_surpris`), C clients des frites vus de 3/4 (`frites_client_<n>_attend|_content`), D niveaux 2-5 de Célestes, Bois, Feu, Brumes (format du lot 2), E Port ancien style (friterie, beffroi, potager, 10 bâtiments, enclos, piège, bateau de pêche, bûches), F véhicules `world_<monde>_vehicule`, G coquillages de plage, planches, jouet en bois.
+- À l'arrivée d'un lot : le ranger en planches (limite de 512 fichiers dans la version Claude), le brancher, vérifier comme le dit la dernière section du document.
+
 ### 29 décembre 2026 (11 h 54) — séance de construction sans étape à construire → TEST et corrections
 - Dernière entrée = TEST (8 h 54), donc construction ; mais tout est fait sauf K (4 janv.), et le vélo et la suite attendent les réponses de l'auteur aux questions du 29 déc. 0 h (**pas reposées**). Séance TEST, corrections seulement.
 - Robot refait (bloc-notes : `robot.py` toucher par CDP, `visite.py`, `box.py`, `plan.py`, `debord.py` qui ouvre les 22 écrans pour apprendre dans les six années et cherche les boutons hors de l'écran). 9 nouvelles parties en 390×700, 360×600, 740×360, 640×360, 1024×700 (120 à 450 touchers), rechargées au milieu sans perte ; tutoriel fini dans 7. Partie de visite (7 îles) au hasard en 390×700, 740×360, 1024×700 : voyage dans un monde, Lumi trouvé, rechargée sans perte. Aucune erreur dans la console.
