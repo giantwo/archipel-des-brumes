@@ -161,6 +161,9 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [ ] (joli) Maison : un objet de mur (tableau, horloge) arrive par-dessus un vitrail peint du kit ; l'enfant peut le glisser ailleurs.
 - [x] (version Claude seulement) Images du lot Finitions pas en ligne (limite de 512 fichiers), erreurs 404 dans la console. Corrigé le 29 déc. 18 h : `outils/regrouper_enligne.py` colle chaque planche sous une image déjà en ligne (hôte : vieux `bat_*_n1_avant` des dix grands bâtiments, `port3/port_potager_n1`, `port3/port_bateau_peche`, anciennes pièces `pieces/piece_*` pour les niveaux des quatre mondes et les deux paysages du titre). Champ `hote` dans l'index ; le titre lit ces paysages par `aimP` (`toBlob`). Restent hors ligne seulement des images que le jeu ne demande pas (vues arrière, éléments des jeux d'arcade retirés, quelques décors du kit Port). Pour un prochain lot : même méthode, jamais de fichier nouveau.
 - [x] (joli) En arrivant dans un monde fini, un visiteur pouvait arriver tout de suite (« Un Lumi est arrivé » en même temps que « Une nouvelle île t'attend ! »). Corrigé le 29 déc. 9 h : aucun visiteur pendant la minute qui suit un voyage (`arrT`).
+- [x] (gênant) Fenêtre d'un bâtiment (Jouer / Améliorer) en petit téléphone debout 360×600 : le bouton Améliorer était coupé en bas, **le prix ne se voyait pas** (bouton de 160 px de haut, texte sur trois lignes). En tablette 1024×700, « Sortir » coupé. Corrigé le 29 déc. 21 h : fenêtre plus compacte (dessin plus petit, boutons moins épais, « Améliorer » sur une ligne et le prix dessous) pour les écrans debout de 660 px de haut au plus et les tablettes de 661 à 760 px de haut.
+- [x] (joli) Piège et enclos : la 1re fois, la fenêtre « Carottes mauves » s'ouvrait sans la botte de carottes (image pas encore chargée). Corrigé le 29 déc. 21 h : `menuBat` attend les images (`avecArt`) avant d'ouvrir le piège et l'enclos.
+- [ ] (joli) Pendant que la caméra montre un but (après « Montre-moi ! », environ 4 s), glisser la carte ne sert à rien : elle revient vers le but puis vers le héros.
 
 
 ### Retours du bêta-test de l'auteur (28 déc., 12 h à 14 h) — à traiter dans cet ordre
@@ -257,6 +260,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 29 décembre 2026 (20 h 54) — séance TEST : mondes au doigt, piège et enclos
+- Dernière entrée = construction (17 h 54) : séance TEST. Tout le plan est fait sauf K (4 janv.) ; questions du 29 déc. 0 h toujours sans réponse : pas reposées. Version en ligne vérifiée identique au dépôt avant de commencer.
+- Robot refait (bloc-notes : `lib.py` toucher et glisser par CDP, `voir(k)` glisse la carte jusqu'à un bâtiment, `JS_NEAR` = bâtiment le plus proche du centre ; la carte des mondes est `#mond`, la fenêtre d'un bâtiment est `#ask`).
+- Au doigt, partie de visite, en 390×700, 360×600, 740×360, 1024×700 : piège complet (toucher le piège → Carottes mauves → Oui → la cage tombe → « Un lapin ! » → Dans le sac → toucher l'enclos → 7 lapins) ; enclos ; voyages vers Célestes, Bois Clairs, Feu, Brumes avec leurs niveaux du lot Finitions ; fenêtre d'un bâtiment de chaque monde et Améliorer (prix, niveau suivant dessiné). Partie de visite sauvée et rechargée identique (7 îles, bâtiments par île, 40 Lumis). Robot au hasard 160 touchers dans les quatre formats (partie de visite) et deux nouvelles parties (360×600, 740×360) rechargées au milieu. Aucune erreur dans la console, aucune erreur 404.
+- Trouvé et corrigé : Améliorer coupé en 360×600 (gênant), Sortir coupé en 1024×700, images du piège à la 1re ouverture (joli). Noté : caméra qui reprend la main après « Montre-moi ! » (joli).
+- Publié : `index.html` (version 1798576056-52ce). Aucune image nouvelle (celles du piège et de l'enclos étaient déjà en ligne).
+- Reste : K (4 janv.) ; réponses de l'auteur. Prochaine séance : construction impossible → finitions « joli » sûres ou TEST (maison en Décorer en 360×600, jeux des mondes, nouvelle partie jusqu'à la fin du tutoriel).
 
 ### 29 décembre 2026 (17 h 54) — construction : les images du lot « Finitions » en ligne
 - Dernière entrée = TEST (14 h 54) : séance de construction. Plus d'étape à construire (tout est fait sauf K, 4 janv.) ; questions du 29 déc. 0 h toujours sans réponse : pas reposées. Travail choisi : le problème connu « 106 fichiers pas en ligne », parce qu'en ligne le Port et quatre mondes montraient encore les anciens dessins au lieu des images de l'auteur, avec des erreurs 404.
