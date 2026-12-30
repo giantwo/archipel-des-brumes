@@ -1,4 +1,7 @@
 """Allège les grandes images cachées dans kit2.js et arcade2.js (30 déc. 2026).
+30 déc. 18 h : aussi les anciens dessins des bâtiments du village (bpot, bbou…), qui ne servent
+plus qu'en secours pendant que les images de art/ (port_*, world_*) arrivent : 1,6 fois leur taille d'affichage.
+Pas xm3, xw3, xm4, xf4 : xm3 et xw3 servent d'images dans les jeux pour apprendre.
 Ces images (fonds des anciens jeux) sont décodées en entier au démarrage alors que le jeu
 montre à leur place les images de art/ (fond_educatif_*, fond_arcade_*). On les garde en
 secours, mais en plus petit : même clé, même rapport largeur/hauteur.
@@ -9,7 +12,9 @@ from PIL import Image
 R = '/home/claude/archipel-des-brumes/'
 # clé : largeur maximale en pixels
 CIBLES = {
-    'kit2.js': {'d0': 420, 'd1': 420, 'd2': 420, 'kids': 320, 'logo': 320},
+    'kit2.js': {'d0': 420, 'd1': 420, 'd2': 420, 'kids': 320, 'logo': 320,
+                'bpot': 394, 'bbou': 394, 'bliv': 394, 'beco': 384, 'bpha': 328, 'bmar': 328, 'bfri': 256,
+                'xw4': 320, 'xf3': 288},
     'arcade2.js': {'q_d_l': 836, 'q_d_c': 836, 'q_d_f': 836, 'q_d_b': 836, 'q_d_m': 836},
 }
 D = json.JSONDecoder()
