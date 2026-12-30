@@ -171,6 +171,7 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (gênant) La flèche du bord (but hors de vue) prenait les touchers dans un rayon de 46 px, même sur un bâtiment dessous : en couché, toucher le beffroi juste à côté de la flèche emmenait à la maison. Corrigé le 30 déc. 15 h : priorité seulement sur la flèche elle-même (`Math.max(30,24/z)`, environ 25 px) ; à côté, le bâtiment dessous garde son toucher ; sans rien dessous, 60 px comme avant.
 - [x] (joli) À l'ouverture d'une partie, un visiteur pouvait arriver tout de suite (Basile « Un Lumi est arrivé sur l'île ! » par-dessus « Une nouvelle île t'attend ! »). Corrigé le 30 déc. 18 h : pas de visiteur la première minute après l'ouverture du jeu (`arrT=0`), comme après un voyage.
 - [ ] (joli) Maison en Décorer sur petit téléphone 360×600 : la pièce fait environ 190 px de haut au-dessus du catalogue ; utilisable, objet posé et glissé sans peine.
+- [x] (gênant sur téléphone lent) Carte des mondes, 1re ouverture : fond turquoise vide avec seulement les noms, les images (1 Mo) arrivaient ensuite (vu en tablette). Corrigé le 30 déc. 21 h : ses 16 images sont chargées quand l'île est calme, après la maison et les jeux (`carteP`, dans `pre`) ; si l'enfant ouvre la carte avant, « Un instant… » (4 s au plus) puis la carte entière (`carteOK`). Mesuré en réseau lent (400 Ko/s) : 2 s d'attente, puis les 16 images d'un coup.
 
 
 ### Retours du bêta-test de l'auteur (28 déc., 12 h à 14 h) — à traiter dans cet ordre
@@ -267,6 +268,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 30 décembre 2026 (20 h 54) — séance TEST : nouvelles parties, partie de visite, carte des mondes
+- Dernière entrée = construction (17 h 54) : séance TEST. Tout le plan est fait sauf K (4 janv.) ; questions du 29 déc. 0 h toujours sans réponse : pas reposées. Version en ligne vérifiée = dernière publication (1798650876-f028). L'outil `add_repo` n'était pas disponible, le dépôt était déjà là (`git pull`).
+- Robot refait (bloc-notes : `lib.py` toucher et glisser par CDP ; `rob.py` touche la flèche `#fleche`, l'aide qui brille, la flèche du bord `flB`, les boutons des fenêtres, le but de `target()` ; dans un jeu, presque jamais Sortir). Attention : `#ask` est en `position:fixed`, `offsetParent` est nul, tester la taille ; un toucher pendant que la caméra vole vers un but peut tomber à côté (pas un défaut du jeu).
+- Nouvelles parties au doigt : 2e (390×700), 4e (740×360), 6e (640×360), 1re (1024×700) et quatre courtes (1re à 6e) : tutoriel fini dans les parties longues (m = 8, trois bâtiments), rechargées au milieu sans perte. Partie de visite au hasard (200 touchers) en 390×700, 360×600, 740×360, 1024×700 : un Lumi trouvé, voyages, sauvée et rechargée identique (22 bâtiments au Port, 10 par monde, 40 ou 41 Lumis, décorations). Parcours dirigé au doigt en 360×600 et 1024×700 : bâtiment → Jouer (paie et ouvre le jeu) → réponses → Sortir ; Améliorer → « Ça coûte » → Oui ; Voyager → carte ; maison → Entrer → Décorer → Fini. Aucune erreur dans la console, aucune 404.
+- Trouvé et corrigé : carte des mondes vide à la 1re ouverture (gênant sur téléphone lent). Vérifié après : réseau lent (« Un instant… » 2 s puis carte complète), réseau normal (images déjà prêtes, carte immédiate), bateau du ponton en 740×360.
+- Publié : `index.html` (version 1798662944-5832). Aucune image nouvelle (celles de la carte étaient déjà en ligne).
+- Reste : K (4 janv.) ; réponses de l'auteur ; `kit2.js` (4,4 Mo) encore chargé avant le titre. Prochaine séance : construction (finitions sûres ou allègement).
 
 ### 30 décembre 2026 (17 h 54) — construction : jeu plus léger (dessins de secours), pas de visiteur à l'ouverture
 - Dernière entrée = TEST (14 h 54) : séance de construction. Tout le plan est fait sauf K (4 janv.) ; questions du 29 déc. 0 h toujours sans réponse : pas reposées. Version en ligne vérifiée identique au dépôt avant de commencer (sauf `compte/`, voulu). L'outil `add_repo` n'était pas disponible, le dépôt était déjà là (`git pull`).
