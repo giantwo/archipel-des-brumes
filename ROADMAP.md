@@ -73,6 +73,7 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - **Sauvegardes** : les îles 1 à 6 déjà commencées (`G.iles`, `G.ile`) deviennent les six mondes avec leurs bâtiments ; les îles 7 et plus restent visitables. Ne rien effacer.
 
 ### Problèmes connus
+- [ ] (gênant, signalé par l'auteur le 30 déc.) **Jeu lourd sur téléphone** (« ça buggait en 5G »). Mesuré (téléphone moyen simulé : 15 Mbit/s, processeur 4× plus lent, partie de visite) : 28,7 Mo et 28 s avant de jouer. Allégé le 30 déc. : 22,7 Mo et 23 s ; 14,4 → 10,6 Mo à l'écran titre. Reste lourd : `kit2.js` (4,9 Mo) et `lumis3.js` (2,8 Mo) sont des images en base64 toutes décodées au démarrage (environ 100 Mo de mémoire), et le sol de l'île est un dessin de 10 millions de points repeint à chaque lot d'images. Prochaine étape possible : sortir ces images en fichiers chargés à la demande (à décider avec l'auteur).
 - [ ] (gênant, prioritaire pour l'auteur) « pas aussi fantastique que dans les art kits » : à chaque étape, comparer la capture du jeu avec les `scene_*` et réduire l'écart (décors riches, lumière, profondeur, monuments visibles). Dans les mondes, les bâtiments du village jurent encore avec le décor : à remplacer avec M3 et M4.
 - [ ] (à vérifier) Tablette en double résolution avec les quatre terres achetées : 43 images par seconde en test, contre 60 sur téléphone.
 - [x] (gênant) Jeux éducatifs sur téléphone : corrigé le 26 déc. 12 h (classe `qz` : tout tient sur l'écran, réponses en bas, mode couché en deux colonnes).
@@ -261,6 +262,11 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 30 décembre 2026 (matin) — demande de l'auteur : le jeu est lourd sur téléphone
+- Fait, sans rien changer à ce qu'on voit : (1) fonds des anciens jeux cachés dans `kit2.js` et `arcade2.js` réduits (le jeu montre ceux de `art/` ; ils restent en secours) : `outils/alleger_kits.py`, −1,5 Mo à télécharger, environ 60 Mo de mémoire en moins ; (2) maison et jeux (4 Mo) téléchargés seulement 6 s après que l'île est prête et calme, plus au démarrage (`pre`) ; chargés tout de suite si l'enfant y va avant ; (3) 1er jeu des frites : `remplF` attend le kit des jeux ; (4) sol de l'île : 10 millions de points sur téléphone au lieu de 15,5, ancien sol libéré tout de suite, fleurs dessinées une fois puis recopiées, un niveau de bâtiment ne repeint plus le sol, images du sol groupées (450 ms).
+- Mesuré : 28,7 → 22,7 Mo et 28 → 23 s avant de jouer (téléphone moyen simulé) ; une peinture du sol −17 % ; île identique sur les captures (avant / après côte à côte).
+- Testé : frites (1er jeu sans kit préchargé, images de l'auteur) en 390×700, 360×600, 740×360, 1024×700 ; maison ouverte sans préchargement ; Montre-moi + glisser ; partie de visite 70 touchers au hasard et rechargée identique (390×700, 740×360, 1024×700) ; copie « comme en ligne » sans 404 ; aucune erreur dans la console. Publié : `index.html`, `kit2.js`, `arcade2.js` (version 1798606489-e187).
 
 ### 30 décembre 2026 (0 h, séance de 29 déc. 23 h 54) — construction sans étape à construire : deux finitions sûres
 - Dernière entrée = TEST (20 h 54) : séance de construction. Tout le plan est fait sauf K (4 janv.) ; questions du 29 déc. 0 h toujours sans réponse : pas reposées. Version en ligne vérifiée identique au dépôt avant de commencer (sauf `compte/`, voulu).
