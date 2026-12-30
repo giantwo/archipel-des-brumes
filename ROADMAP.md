@@ -167,7 +167,8 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (joli) Pendant que la caméra montre un but (après « Montre-moi ! », environ 4 s), glisser la carte ne servait à rien : elle revenait vers le but puis vers le héros. Corrigé le 30 déc. 0 h : glisser arrête ce vol (`vol=null` au début du glissé), la vue reste où l'enfant l'a mise ; pareil après « Une nouvelle terre sort de l'eau » (`v0`).
 - [x] (joli) Jeu des frites : les clients « contents » du lot Finitions n'étaient pas montrés. Fait le 30 déc. 0 h : le client servi sautille, content, 1,2 s (`heu`, `q_kc1..3`), puis le suivant arrive. Images rangées sous `art/corrections/frites_client_<n>.webp` (déjà en ligne) par `outils/regrouper_frites.py` : aucun fichier nouveau.
 - [x] (joli) Flèche jaune sur un bouton de fenêtre (ex. « Entrer » de la maison pour le nid d'un Lumi) : elle se posait au-dessus du bouton et cachait le texte (« Niveau max⬇um ! »). Corrigé le 30 déc. 9 h : dessous, pointe vers le haut, s'il n'y a pas d'autre bouton dessous ; sinon (tablette, « Sortir » dessous) à gauche, pointe vers la droite (classe `cote`).
-- [ ] (joli) Tablette basse 1024×600 : « Le coffre de ta maison donne 9 au lieu de / 2. » (le « 2. » seul sur la 2e ligne).
+- [x] (joli) Tablette basse 1024×600 : « Le coffre de ta maison donne 9 au lieu de / 2. » (le « 2. » seul sur la 2e ligne). Corrigé le 30 déc. 15 h (espace insécable).
+- [x] (gênant) La flèche du bord (but hors de vue) prenait les touchers dans un rayon de 46 px, même sur un bâtiment dessous : en couché, toucher le beffroi juste à côté de la flèche emmenait à la maison. Corrigé le 30 déc. 15 h : priorité seulement sur la flèche elle-même (`Math.max(30,24/z)`, environ 25 px) ; à côté, le bâtiment dessous garde son toucher ; sans rien dessous, 60 px comme avant.
 - [ ] (joli) Maison en Décorer sur petit téléphone 360×600 : la pièce fait environ 190 px de haut au-dessus du catalogue ; utilisable, objet posé et glissé sans peine.
 
 
@@ -265,6 +266,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 30 décembre 2026 (14 h 54) — séance TEST : nouvelles parties jusqu'au bout du tutoriel, jeux, flèche du bord
+- Dernière entrée = construction (11 h 54) : séance TEST. Tout le plan est fait sauf K (4 janv.) ; questions du 29 déc. 0 h toujours sans réponse : pas reposées. Version en ligne vérifiée identique au dépôt avant de commencer (1798629263-a02f). L'outil `add_repo` n'était pas disponible, le dépôt était déjà là.
+- Robot refait (bloc-notes : `lib.py` toucher et glisser par CDP ; attention, `#fleche` est en `position:fixed`, donc `offsetParent` est toujours nul : tester la taille ; `voir(k)` attend que la caméra soit arrêtée ; un toucher sur un bâtiment fait d'abord marcher le héros, la fenêtre arrive après : attendre `#ask`, puis 0,9 s avant de toucher dedans).
+- Nouvelles parties au doigt, **tutoriel fini dans 8 sur 8** : 390×700 (6e, 3e, 2e), 360×600 (1re), 740×360 (6e, 2e, 4e), 640×360 (5e), 1024×700 (4e), rechargées au milieu sans perte ; deux continuées 170 touchers après le tutoriel (jeux, lettres, mots, plan, caisses). Partie de visite au hasard (100 à 120 touchers) en 390×700, 360×600, 740×360, 1024×700 : voyages (dont une île lointaine), réglages, jeux ; sauvée et rechargée identique. Jeux d'arcade au doigt (livraison, caisses, miroirs) en 390×700, 740×360, 1024×700. Aucune erreur dans la console, aucune 404.
+- Trouvé et corrigé : flèche du bord qui prenait le toucher d'un bâtiment voisin (gênant) ; « 2. » seul sur sa ligne (joli). Vérifié après : beffroi ouvert depuis le phare en 740×360, flèche touchée = maison ; tutoriel fini en 740×360, 640×360, 390×700.
+- Publié : `index.html` (version 1798642807-9a37). Aucune image nouvelle.
+- Reste : K (4 janv.) ; réponses de l'auteur ; `kit2.js` (4,9 Mo) encore chargé avant le titre. Prochaine séance : construction (rien à construire : finitions sûres ou allègement).
 
 ### 30 décembre 2026 (11 h 54) — construction : écran titre plus rapide sur téléphone
 - Dernière entrée = TEST (8 h 54) : séance de construction. Tout le plan est fait sauf K (4 janv.) ; questions du 29 déc. 0 h toujours sans réponse : pas reposées. Version en ligne vérifiée identique au dépôt avant de commencer. L'outil `add_repo` n'était pas disponible, le dépôt était déjà là.
