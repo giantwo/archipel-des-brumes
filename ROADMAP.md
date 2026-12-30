@@ -166,6 +166,9 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (joli) Piège et enclos : la 1re fois, la fenêtre « Carottes mauves » s'ouvrait sans la botte de carottes (image pas encore chargée). Corrigé le 29 déc. 21 h : `menuBat` attend les images (`avecArt`) avant d'ouvrir le piège et l'enclos.
 - [x] (joli) Pendant que la caméra montre un but (après « Montre-moi ! », environ 4 s), glisser la carte ne servait à rien : elle revenait vers le but puis vers le héros. Corrigé le 30 déc. 0 h : glisser arrête ce vol (`vol=null` au début du glissé), la vue reste où l'enfant l'a mise ; pareil après « Une nouvelle terre sort de l'eau » (`v0`).
 - [x] (joli) Jeu des frites : les clients « contents » du lot Finitions n'étaient pas montrés. Fait le 30 déc. 0 h : le client servi sautille, content, 1,2 s (`heu`, `q_kc1..3`), puis le suivant arrive. Images rangées sous `art/corrections/frites_client_<n>.webp` (déjà en ligne) par `outils/regrouper_frites.py` : aucun fichier nouveau.
+- [x] (joli) Flèche jaune sur un bouton de fenêtre (ex. « Entrer » de la maison pour le nid d'un Lumi) : elle se posait au-dessus du bouton et cachait le texte (« Niveau max⬇um ! »). Corrigé le 30 déc. 9 h : dessous, pointe vers le haut, s'il n'y a pas d'autre bouton dessous ; sinon (tablette, « Sortir » dessous) à gauche, pointe vers la droite (classe `cote`).
+- [ ] (joli) Tablette basse 1024×600 : « Le coffre de ta maison donne 9 au lieu de / 2. » (le « 2. » seul sur la 2e ligne).
+- [ ] (joli) Maison en Décorer sur petit téléphone 360×600 : la pièce fait environ 190 px de haut au-dessus du catalogue ; utilisable, objet posé et glissé sans peine.
 
 
 ### Retours du bêta-test de l'auteur (28 déc., 12 h à 14 h) — à traiter dans cet ordre
@@ -262,6 +265,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 30 décembre 2026 (8 h 54) — séance TEST : partie de visite au doigt, maison, voyages, nouvelles parties
+- Dernière entrée = construction (allègement du matin) : séance TEST. Tout le plan est fait sauf K (4 janv.) ; questions du 29 déc. 0 h toujours sans réponse : pas reposées. Version en ligne vérifiée identique au dépôt avant de commencer (sauf `compte/`, voulu). L'outil `add_repo` n'était pas disponible, le dépôt était déjà là (`git pull`).
+- Robot refait (bloc-notes : `lib.py` toucher et glisser par CDP, `GUIDE` = flèche `#fleche` (classes `bas` et `cote`), bouton de `#ask`, flèche du bord `flB`, but de `target()` ; `t4.py` parcours, `t7.py` Décorer, `rob.py` au hasard). Attention : les textes des boutons ont des espaces insécables (« Retour à l'île »), les normaliser avant de chercher.
+- Au doigt, partie de visite, en 390×700, 360×600, 740×360, 1024×700 : Kartié → Montre-moi → Entrer → nid → OK → Retour à l'île ; boulangerie ou potager → Jouer → question → Sortir ; carte des mondes → voyage (Feu, Glaces) ; Décorer → Table → Oui → glisser → OK → Fini (360×600 et 740×360) ; sauvée et rechargée identique (7 îles, 22 bâtiments au Port, 10 par monde, 40 Lumis). Robot au hasard 90 touchers (1024×700, 740×360) : un Lumi trouvé, rechargé. Nouvelles parties 1re, 2e, 4e, 6e (360×600, 390×700, 740×360, 1024×700) rechargées au milieu ; tutoriel fini en 1re (les autres arrêtées par le robot dans la barque et la création du personnage, pas par le jeu). Aucune erreur dans la console, aucune 404.
+- Trouvé et corrigé : la flèche sur le bouton d'une fenêtre cachait le texte (joli). Notés : deux « joli » (voir « Problèmes connus »). Rien de bloquant ni de gênant trouvé.
+- Publié : `index.html` (version 1798618801-dff6). Aucune image nouvelle.
+- Reste : K (4 janv.) ; réponses de l'auteur ; problème connu « jeu lourd » (sortir les images de `kit2.js` et `lumis3.js`, à décider avec l'auteur). Prochaine séance : construction impossible → finitions sûres ou TEST (jeux des mondes, piège, nouvelle partie jusqu'au bout du tutoriel en 6e).
 
 ### 30 décembre 2026 (matin) — demande de l'auteur : le jeu est lourd sur téléphone
 - Fait, sans rien changer à ce qu'on voit : (1) fonds des anciens jeux cachés dans `kit2.js` et `arcade2.js` réduits (le jeu montre ceux de `art/` ; ils restent en secours) : `outils/alleger_kits.py`, −1,5 Mo à télécharger, environ 60 Mo de mémoire en moins ; (2) maison et jeux (4 Mo) téléchargés seulement 6 s après que l'île est prête et calme, plus au démarrage (`pre`) ; chargés tout de suite si l'enfant y va avant ; (3) 1er jeu des frites : `remplF` attend le kit des jeux ; (4) sol de l'île : 10 millions de points sur téléphone au lieu de 15,5, ancien sol libéré tout de suite, fleurs dessinées une fois puis recopiées, un niveau de bâtiment ne repeint plus le sol, images du sol groupées (450 ms).
