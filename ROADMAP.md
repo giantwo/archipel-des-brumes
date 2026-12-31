@@ -173,6 +173,13 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [ ] (joli) Maison en Décorer sur petit téléphone 360×600 : la pièce fait environ 190 px de haut au-dessus du catalogue ; utilisable, objet posé et glissé sans peine.
 - [x] (gênant sur téléphone lent) Carte des mondes, 1re ouverture : fond turquoise vide avec seulement les noms, les images (1 Mo) arrivaient ensuite (vu en tablette). Corrigé le 30 déc. 21 h : ses 16 images sont chargées quand l'île est calme, après la maison et les jeux (`carteP`, dans `pre`) ; si l'enfant ouvre la carte avant, « Un instant… » (4 s au plus) puis la carte entière (`carteOK`). Mesuré en réseau lent (400 Ko/s) : 2 s d'attente, puis les 16 images d'un coup.
 
+- [x] (gênant) Préparer le véhicule d'un voyage lointain : « Non » dans la fenêtre « Ça coûte » fermait tout, retour sur l'île sans la liste (l'enfant devait repasser par Voyager → carte → monde). Corrigé le 31 déc. 9 h : « Non » revient à la liste (`achat` reçoit `non`). Pareil pour Améliorer : « Non » revient à la fenêtre du bâtiment (Jouer / Améliorer).
+- [x] (joli) Améliorer le monument (et les bâtiments qui demandent la matière du monde) : la fenêtre « Ça coûte » ne montrait que bois, coquillages, pièces, pas la matière (8 verres marins) pourtant payée ; dans le bouton Améliorer, l'image de la matière était écrasée à 16 px. Corrigé le 31 déc. 9 h : matière dans le prix (`plus`), image à sa taille ; quatre prix sur une ligne en 360×600 (texte un peu plus petit, passe à la ligne si besoin).
+- [x] (joli) Nouveau monde, premier bâtiment : pendant que la caméra montre la brume qui s'en va, la flèche jaune se posait sur la bulle de Basile (« Regarde : la brume s'en va ! »), et la toucher ne faisait rien. Corrigé le 31 déc. 9 h : pas de flèche pendant ce vol (`vol`) ni quand la bulle est sur la place ; elle revient sur le « + » ensuite.
+- [ ] (joli) Traversée d'un voyage lointain : les questions s'affichent sur le décor du Port (quai, phare) au lieu de la mer ; « Prépare le bateau » aussi pour le ballon ou la barque de feu.
+- [ ] (joli) Liste des bâtiments : la flèche jaune au-dessus de la première carte cache le milieu de l'onglet « Bâtiments ».
+
+
 
 ### Retours du bêta-test de l'auteur (28 déc., 12 h à 14 h) — à traiter dans cet ordre
 **Paiement : en place et vérifié en réel le 28 déc. (clé live dans Supabase, paiement live remboursé). Ne plus y toucher sans l'auteur.**
@@ -268,6 +275,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 31 décembre 2026 (9 h) — séance TEST : voyage lointain, nouveau monde, terres et monument
+- Dernière entrée = construction (0 h) : séance TEST. Tout le plan est fait sauf K (4 janv.) ; questions du 29 déc. 0 h toujours sans réponse : pas reposées. Version en ligne vérifiée = dernière publication (1798672317-9791). L'outil `add_repo` n'était pas disponible, le dépôt était déjà là (`git fetch` + `checkout -B main origin/main`).
+- Robot refait (bloc-notes : `lib.py` toucher et glisser par CDP, `JS_GUIDE` = flèche `#fleche`, `.hint`, bouton vert de `#ask`, flèche du bord, but de `target()` ; `voir(j,expr)` glisse la carte jusqu'à un objet ; `pas()` au hasard). Attention : `touche('Construire')` trouve d'abord la consigne du haut qui contient ce mot, viser `#cOk` ; un toucher sur un objet lointain fait d'abord marcher le héros, la fenêtre arrive plusieurs secondes après.
+- Au doigt : premier voyage lointain (partie de visite réduite au Port, Lagon, Glaces) vers les Célestes (390×700) et le Feu (740×360) : préparation (coque, voile, goûter, cadeau), trois étapes avec questions et « Sortir », arrivée en grand, « Débarquer » ; puis trois premiers bâtiments du monde en suivant seulement la flèche (390×700, 740×360, 1024×700) ; « Le plan » s'ouvre bien. Lagon : panneau à vendre → « Agrandir l'île » → Oui (terre achetée) ; monument → Améliorer → Non → Améliorer → Oui (niveau 4). Glaces en 740×360 : monument au maximum. Rechargé après chaque parcours : îles, terres, niveaux, Lumis identiques. Trois nouvelles parties au robot (2e 390×700, 4e 740×360, 6e 1024×700, 150 touchers) rechargées au milieu et à la fin sans perte. Aucune erreur dans la console, aucune 404.
+- Trouvé et corrigé : « Non » qui fermait la préparation du véhicule (gênant) ; matière absente du prix et écrasée (joli) ; flèche sur la bulle de Basile pendant le vol de caméra (joli). Notés : décor du Port pendant la traversée, flèche sur l'onglet « Bâtiments » (joli).
+- Publié : `index.html` (version 1798706197-5d31). Aucune image nouvelle.
+- Reste : K (4 janv.) ; réponses de l'auteur ; jeux des mondes sur les fonds du Port (question 1) ; `kit2.js` (4,4 Mo) encore chargé avant le titre. Prochaine séance : construction (finitions sûres).
 
 ### 31 décembre 2026 (0 h, séance du 30 déc. 23 h 54) — construction : le paysage de chaque monde derrière son refuge
 - Dernière entrée = TEST (20 h 54) : séance de construction. Tout le plan est fait sauf K (4 janv.) ; questions du 29 déc. 0 h toujours sans réponse : pas reposées. Version en ligne vérifiée identique au dépôt (sha256 de `index.html`). L'outil `add_repo` n'était pas disponible, le dépôt était déjà là (`git fetch` + `reset` sur `origin/main`).
