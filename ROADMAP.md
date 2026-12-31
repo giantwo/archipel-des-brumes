@@ -183,6 +183,12 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (joli) Voyage vers les Hautes Glaces : le traîneau passait « de grosses vagues » sur la mer. Corrigé le 31 déc. 15 h : banquise blanche et bleue, ciel d'hiver (`#mer[data-w=glaces]`), étapes « tempête de neige », « brouillard », « la glace craque » (`EVG`), questions titrées La tempête, Le brouillard, Les crevasses.
 - [x] (joli) « ! » ou « ? » seul sur sa ligne dans la bulle du voyage (« En route vers l'île du Lagon Lumineux / ! ») et dans les questions (« Continue : 0, 250, 500, … / ? »). Corrigé : espace insécable (`txt` du voyage, `#qt` de `question`).
 - [x] (joli) Carte des mondes en couché 740×360 : « Brumes Anciennes » sur deux lignes. Corrigé le 31 déc. 18 h : en couché, noms sur une ligne (texte jusqu'à 13 px).
+- [x] (gênant en couché) La barque, téléphone couché (740×360, 640×360) : la bouée qui attend s'arrêtait derrière le héros dans sa barque, la réponse du couloir de la barque (au départ celui du milieu) était cachée. Corrigé le 31 déc. 21 h : barque plus petite en couché, la bouée attend juste au-dessus d'elle (`sY` dans `barque`) ; debout et tablette inchangés (mesuré).
+- [x] (joli) Carte des mondes en 640×360 : « Lagon Lumineux » et « Brumes Anciennes » débordaient (« Brumes Ancienne » collé à « Îles lointaines ») : la règle de 18 h était écrasée par une règle plus bas. Corrigé le 31 déc. 21 h (`body #mond .g b`, 13 px en 640, 15 px en 740).
+- [x] (joli) La barque : « = ? » seul sur la 2e ligne (« la moitié de 220 / = ? »). Corrigé : espaces insécables.
+- [x] (gênant, petit téléphone couché 568×320) Écran titre : « Continuer » sous le bord de l'écran. Corrigé le 31 déc. 21 h : sous 340 px de haut, boutons d'année plus fins ; sous 330 px, sans le logo. 667×320 et 740×340 : tout tient aussi.
+- [x] (joli) Changer de tenue (menu) en 360×600 : « Au hasard » et « C'est bon ! » l'un sous l'autre, la rangée des bottes cachée dessous. Corrigé : sur une ligne (`.pn .row`).
+- [ ] (joli, 568×320 seulement) Missions du jour : la fenêtre défile, « Retour » est en bas ; la croix ✕ en haut ferme.
 
 
 
@@ -280,6 +286,14 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 31 décembre 2026 (21 h, séance de 20 h 54) — séance TEST : barque, carte, petits téléphones couchés
+- Dernière entrée = construction (18 h) : séance TEST. Tout le plan est fait sauf K (4 janv.) ; questions du 29 déc. 0 h toujours sans réponse : pas reposées. Version en ligne vérifiée = dernière publication (1798736671-df73). L'outil `add_repo` n'était pas disponible, le dépôt était déjà là, à jour avec `origin/main`.
+- Robot refait (bloc-notes : `lib.py` toucher et glisser par CDP, `guide()` = flèche `#fleche` (classes `bas`, `cote`), bouton vert de `#ask`, `.hint` ; `isle()` = flèche du bord `flB` ou but de `target()` ; `rob.py` au hasard avec rechargement au milieu et à la fin ; dans la barque, il choisit la bonne bouée 8 fois sur 10, sinon il y reste longtemps). Attention : la carte des mondes n'est pas dans `#ask` ; un toucher sur le bateau l'ouvre bien (vérifié trois fois de suite).
+- Au doigt : partie de visite au hasard (160 à 250 touchers) en 390×700, 740×360, 360×600, 1024×700, 640×360, 568×320 : voyages, île lointaine ouverte (8 îles), jeux, missions ; sauvée et rechargée identique à chaque fois. Nouvelles parties : tutoriel fini en 360×600 (4e), 568×320 (3e), 740×360 (6e), 640×360 (1re) ; 390×700 (2e) jusqu'aux fleurs ; rechargées au milieu et à la fin sans perte. Barque jouée jusqu'au bout (essai « Touche le 5 » puis questions) en 740×360. Création du personnage (quatre onglets) en 360×600 et 390×700. Aucune erreur dans la console, aucune 404.
+- Trouvé et corrigé : réponse cachée par la barque en couché (gênant) ; « Continuer » hors de l'écran en 568×320 (gênant sur ce petit format) ; noms de la carte en 640×360, « = ? » seul, boutons de la tenue (joli). Noté : missions du jour en 568×320 (joli).
+- Publié : `index.html` (version 1798749895-7ad3). Aucune image nouvelle.
+- Reste : K (4 janv.) ; réponses de l'auteur ; `kit2.js` (4,4 Mo) encore chargé avant le titre. Prochaine séance : construction (finitions sûres).
 
 ### 31 décembre 2026 (18 h, séance de 17 h 54) — construction : les jeux des mondes sur le paysage du monde
 - Dernière entrée = TEST (15 h) : séance de construction. Tout le plan est fait sauf K (4 janv.) ; questions du 29 déc. 0 h toujours sans réponse : pas reposées. Version en ligne vérifiée = dernière publication (1798728435-9d58, `index.html` identique au dépôt). L'outil `add_repo` n'était pas disponible, le dépôt était déjà là (`git fetch` + `checkout main` + `reset` sur `origin/main`).
