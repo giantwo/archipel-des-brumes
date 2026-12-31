@@ -104,7 +104,7 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (gênant en couché) Fenêtre « Il te manque » : bouton coupé en bas en 740×360 ; compteurs cachés par la consigne. Corrigé le 26 déc. 21 h.
 - [ ] (joli) Téléphone couché très étroit (640×360) : consigne un peu plus petite (27 déc.), elle passe encore sur deux lignes ; les boutons de gauche restent sous la barre (tout est visible).
 - [x] (gênant en couché) Bulle de Basile : elle cachait une large bande au milieu de l'île. Plus petite en couché depuis le 27 déc. 0 h (68 px de haut au lieu de 86, portrait réduit).
-- [ ] (à vérifier) Jeux dans les mondes : ils ouvrent bien partout, mais leurs fonds sont ceux du Port (en attente de la question 1 à l'auteur).
+- [x] (joli) Jeux pour apprendre dans les mondes : leurs fonds étaient ceux du Port. Corrigé le 31 déc. 18 h : paysage du monde (`scene_<monde>`, déjà en ligne) sous un voile bleu (dans `screen`, `sm`) ; le ponton (`d0`, planches sur l'eau) et les jeux d'arcade gardent leur décor ; îles lointaines : Port. La question 1 (jeux propres aux mondes) reste ouverte.
 - [x] (joli) Bouton flottant « Entrer » parfois posé sur la barre de construction ouverte (tablette). Corrigé le 27 déc. 9 h : jamais plus bas que le haut de la barre (`actB`).
 - [x] (gênant) Tutoriel : après la pose de la maison, la caméra part montrer la brume ; un toucher sur Maïté ou le marché pendant ce vol ouvrait la maison. Corrigé le 27 déc. 9 h : un toucher pendant ce vol (`vol.z`) ramène la caméra, sans rien ouvrir ; et le but de la flèche (personnage, Lumi) passe avant un bâtiment dessiné devant lui (pas pour un bâtiment, sinon le palais prendrait les touchers des voisins).
 - [ ] (joli) Les couleurs de cheveux et de peau de la création font 36 px sur téléphone (moins que 44) ; elles restent faciles à toucher, à surveiller.
@@ -182,7 +182,7 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (gênant) Debout à côté du bateau (après avoir fermé la carte avec ✕), toucher le bateau ouvrait la carte et le même toucher choisissait aussitôt le monde sous le doigt : la carte se refermait (monde où l'on est) ou partait vers un autre monde sans que l'enfant l'ait choisi. Corrigé le 31 déc. 15 h : la carte des mondes et la liste des îles lointaines ignorent les touchers pendant 0,45 s après leur ouverture (même garde que `#ask`, `dataset.t`).
 - [x] (joli) Voyage vers les Hautes Glaces : le traîneau passait « de grosses vagues » sur la mer. Corrigé le 31 déc. 15 h : banquise blanche et bleue, ciel d'hiver (`#mer[data-w=glaces]`), étapes « tempête de neige », « brouillard », « la glace craque » (`EVG`), questions titrées La tempête, Le brouillard, Les crevasses.
 - [x] (joli) « ! » ou « ? » seul sur sa ligne dans la bulle du voyage (« En route vers l'île du Lagon Lumineux / ! ») et dans les questions (« Continue : 0, 250, 500, … / ? »). Corrigé : espace insécable (`txt` du voyage, `#qt` de `question`).
-- [ ] (joli) Carte des mondes en couché 740×360 : « Brumes Anciennes » sur deux lignes, étiquette plus haute que les autres.
+- [x] (joli) Carte des mondes en couché 740×360 : « Brumes Anciennes » sur deux lignes. Corrigé le 31 déc. 18 h : en couché, noms sur une ligne (texte jusqu'à 13 px).
 
 
 
@@ -280,6 +280,13 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 31 décembre 2026 (18 h, séance de 17 h 54) — construction : les jeux des mondes sur le paysage du monde
+- Dernière entrée = TEST (15 h) : séance de construction. Tout le plan est fait sauf K (4 janv.) ; questions du 29 déc. 0 h toujours sans réponse : pas reposées. Version en ligne vérifiée = dernière publication (1798728435-9d58, `index.html` identique au dépôt). L'outil `add_repo` n'était pas disponible, le dépôt était déjà là (`git fetch` + `checkout main` + `reset` sur `origin/main`).
+- Fait : les jeux pour apprendre lancés dans un monde montrent le paysage de ce monde (Lagon, Glaces, Célestes, Bois, Feu, Brumes) au lieu du Port, comme les refuges et « On joue où ? » ; carte des mondes en couché : noms sur une ligne. Aucune image nouvelle (`scene_*` déjà en ligne, vérifié avec `list_files`).
+- Testé au doigt (bloc-notes : `lib.py` toucher par CDP ; `t3.py` = Continuer → Voyager → carte → monde → Jouer → chaque jeu → Sortir ; partie de visite avec `G.lv.litN` déjà vus) : Lagon (390×700), Feu (740×360), Brumes (1024×700), captures regardées, textes lisibles sur les paysages sombres. Partie de visite : voyage aux Glaces, sauvée, rechargée identique (7 îles, 22 bâtiments au Port, 40 Lumis). Nouvelle partie 2e en 360×600 (début du tutoriel). Aucune erreur dans la console, aucune 404.
+- Publié : `index.html` (version 1798736671-df73).
+- Reste : K (4 janv.) ; réponses de l'auteur ; `kit2.js` (4,4 Mo) encore chargé avant le titre. Prochaine séance : TEST.
 
 ### 31 décembre 2026 (15 h, séance de 14 h 54) — séance TEST : premiers voyages lointains, bateau, jeux, nouvelles parties
 - Dernière entrée = construction (12 h) : séance TEST. Tout le plan est fait sauf K (4 janv.) ; questions du 29 déc. 0 h toujours sans réponse : pas reposées. Version en ligne vérifiée = dernière publication (1798715557-7f07, `index.html` identique au dépôt). L'outil `add_repo` n'était pas disponible, le dépôt était déjà là (`git fetch` + `checkout main` + `pull`).
