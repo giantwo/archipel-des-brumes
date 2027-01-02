@@ -125,7 +125,7 @@ Mots de l'auteur : « chaque monde doit nécessiter un voyage lointain, mais cha
 - [x] (gênant) Anciennes parties rangées : la fenêtre « Île agrandie ! » attendait que tous les Lumis soient logés (jamais dans la partie de visite). Elle vient maintenant dès que l'île est calme.
 - [x] (joli) « Le plan » : « Périmètre » et « : 16 m » coupés sur deux lignes (espaces insécables).
 - [ ] (à vérifier sur un vrai téléphone) Ouvrir la pose d'un bâtiment repeint tout le sol (la caméra recule) : 0,25 s en test sur téléphone simulé, 0,5 s en tablette. Peut se sentir sur un vieux téléphone.
-- [ ] (joli) Pose : si l'enfant glisse le bâtiment sous la brume, il disparaît sous les nuages ; la flèche et « Touche sous la flèche » le ramènent.
+- [x] (joli) Pose : si l'enfant glisse le bâtiment sous la brume, il disparaissait sous les nuages. Corrigé le 2 janv. midi : s'il touche une zone de brume encore là (sur terre ou sur la mer), il est redessiné par-dessus les nuages, un peu transparent (dans `draw`, juste après la brume) ; la flèche et « Touche sous la flèche » le ramènent comme avant. Vérifié au doigt en 390×700, 740×360, 1024×700.
 - [x] (gênant) Flèche au bord de l'écran (but hors de vue) : la toucher ne faisait rien, et toucher la brume dans sa direction non plus (« Construis pour chasser la brume ! ») ; le robot restait bloqué sur « Entre dans ta maison ! » après le tutoriel. Corrigé le 27 déc. 18 h : toucher la flèche du bord = y aller (`flB`).
 - [x] (gênant en couché) Cette flèche du bord passait sous la consigne du haut (« Kartié cherche un lit ! »). Corrigé : jamais plus haut que le bas de `#goal` (`goalB`).
 - [x] (gênant) « Kartié n'a pas encore de lit » : un visiteur arrivait juste après, la caméra et la flèche partaient vers lui. Corrigé : pas de visiteur pendant 2 minutes après cette fenêtre tant qu'un Lumi n'a pas de lit (`litT`).
@@ -295,6 +295,13 @@ Coche ce qui est fait. Si une étape déborde, termine-la proprement (testée, p
 - Dessins au canvas : `pl` (polygone), `ln` (ligne), `el` (ellipse), `rr` (rectangle arrondi), `box` (boîte iso), `kimg(c,clé,x,y,échelle)`, `I(x,y,z)` (projection iso : `[(x-y)*48,(x+y)*24-z]`), encre `LN`.
 
 ## Journal
+
+### 2 janvier 2027 (midi, séance de 11 h 54) — construction : finition sûre (pose sous la brume)
+- Dernière entrée = TEST (9 h) : séance de construction. Tout le plan est fait sauf K (4 janv.) ; consigne du 27 déc. 12 h 30 respectée (finitions seulement). Questions du 29 déc. 0 h toujours sans réponse : pas reposées. Version en ligne vérifiée = dernière publication (1798879043-2956). L'outil `add_repo` n'était pas disponible, le dépôt était déjà là (`git fetch` + `checkout main` + `reset` sur `origin/main`).
+- Fait : pendant la pose, un bâtiment glissé sous la brume reste visible par-dessus les nuages, un peu transparent (voir « Problèmes connus »).
+- Testé au doigt (bloc-notes : `p1.py` partie de visite réduite à 3 bâtiments au Port → Continuer → Construire → potager → glisser dans la brume de gauche → glisser en arrière → Construire ; `p2.py` partie de visite complète → Continuer → rechargement) : 390×700, 740×360, 1024×700, captures regardées (potager visible dans la brume, revenu sur l'herbe, Construire ouvre « Le plan » comme prévu) ; partie de visite (7 îles, 22 bâtiments au Port, 10 par monde, 40 Lumis, 133 décorations, 6 lapins) rechargée identique en 390×700, 360×600, 740×360, 1024×700. Aucune erreur dans la console (avec `--allow-file-access-from-files` ; sans, le titre signale `toBlob` en `file://`, pas en ligne).
+- Publié : `index.html` (version 1798887898-a2c4). Aucune image nouvelle.
+- Reste : K (4 janv.) ; réponses de l'auteur ; `kit2.js` (4,4 Mo) encore chargé avant le titre. Prochaine séance : TEST.
 
 ### 2 janvier 2027 (9 h, séance de 8 h 54) — séance TEST : parties de visite au hasard, nouvelles parties, titres des jeux
 - Dernière entrée = construction (0 h) : séance TEST. Tout le plan est fait sauf K (4 janv.) ; questions du 29 déc. 0 h toujours sans réponse : pas reposées. Version en ligne vérifiée = dépôt (sha256 de `index.html` dans `list_files`, 1798844929-7e15 ; seuls `compte/compte.js` et `compte/config.js` diffèrent, comme avant). L'outil `add_repo` n'était pas disponible, le dépôt était déjà là (`git fetch` + `checkout main` + `pull`).
