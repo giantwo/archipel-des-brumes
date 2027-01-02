@@ -219,7 +219,7 @@ body:has(#conf:not([hidden])) #toast{display:none!important}
 .buoy{position:absolute;top:0;left:0;width:33.33%;display:grid;place-items:center;pointer-events:none}
 .buoy span{background:var(--paper);border:4px solid var(--brick);border-radius:40px;padding:8px 14px;font:800 clamp(23px,5vw,32px)/1 Nunito,system-ui,sans-serif}
 .buoy.bad span{border-color:#8793a5;opacity:.5}.buoy.good span{background:var(--sun)}
-#riv .hl{box-shadow:inset 0 0 0 7px var(--sun)}
+#riv .hl{box-shadow:inset 0 0 0 7px var(--sun)}#riv .hl{animation:rivH .8s infinite alternate}@keyframes rivH{to{box-shadow:inset 0 0 0 7px #fff;background:#52b9c6}}/* la barque, essai : le couloir du 5 brille (test du 2 janv. 18 h) */
 #boat{position:absolute;bottom:10px;left:0;width:33.33%;transition:transform .18s;pointer-events:none;display:grid;place-items:center}
 #boat canvas{width:150px;height:120px}@media(orientation:landscape) and (max-height:500px){#boat canvas{width:100px;height:80px}#boat{bottom:4px}}
 /* marché */
@@ -2857,7 +2857,7 @@ setInterval(()=>{if(mode!='play'||REAL||!G.le)return;if(LEC&&(!LEC.c()||alogee()
 /* un Lumi sans lit : on explique, puis on montre la maison */
 /* un Lumi sans lit : pas de visiteur pendant 2 minutes, pour ne pas donner deux buts à la fois */
 var litT=-1e9;
-setInterval(()=>{if(mode!='play'||REAL||G.m<8||!has(0)||tool!=null||vol||!$('ask').hidden||!$('ov').hidden||!$('charge').hidden||!$('toast').hidden||$('mond')||$('mer')||$('trav'))return;const l=alogee()[0];if(l==null)return;G.lv=G.lv||{};if(G.lv['lit'+l])return;G.lv['lit'+l]=1;litT=performance.now();save();hud();const n=LUM[l].n;speak(n+' veut habiter chez toi ! Son nid est prêt dans ta maison. Tu choisis juste sa place.');boite(n,clone(LUM[l].c),[n+' veut habiter chez toi !','Son nid est déjà prêt : entre dans ta maison et choisis sa place. Rien à acheter.'],[['Montre-moi !',()=>{const o=batS(0);if(o)panV(o)},'vert']])},700);
+setInterval(()=>{if(mode!='play'||REAL||G.m<8||!has(0)||tool!=null||vol||!$('ask').hidden||!$('ov').hidden||!$('charge').hidden||!$('toast').hidden||$('mond')||$('mer')||$('trav'))return;const l=alogee()[0];if(l==null)return;G.lv=G.lv||{};if(G.lv['lit'+l])return;G.lv['lit'+l]=1;litT=performance.now();save();hud();const n=LUM[l].n;speak(n+' veut habiter chez toi ! Son nid est prêt dans ta maison. Tu choisis juste sa place.');boite(n,clone(LUM[l].c),[n+' veut habiter chez toi !','Son nid est déjà prêt : entre dans ta maison et choisis sa place. Rien à acheter.'],[['Montre-moi !',()=>{const o=batS(0);if(o)panV(o)},'vert']])},700);
 /* un toucher en trop juste après l'ouverture d'une fenêtre ne lance rien (beta-test : jeux lancés sans le vouloir) */
 addEventListener('click',e=>{for(const id of['ask','ov','mond','ilg']){const o=id=='ilg'?document.querySelector('.ilg'):$(id);if(o&&!o.hidden&&o.contains(e.target)&&e.target.closest('button')&&performance.now()-(+o.dataset.t||0)<(id=='ask'?600:id=='ov'?350:450)){/* carte des mondes : le toucher qui l'ouvre (bateau tout près) ne choisit pas un monde à la place de l'enfant (test du 31 déc.) */e.stopPropagation();e.preventDefault();return}}},true);
 /* mots trop longs pour leur bouton (beta-test, 28 déc.) : sur téléphone, les réponses passent l'une sous l'autre ; sinon le texte rapetisse (13 px au plus petit) */
